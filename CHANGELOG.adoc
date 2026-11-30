@@ -186,6 +186,13 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Changed
 
+* **The ultraplan marks the shared receipt generator done.** With
+  hyperpolymath/mathesis#122 merged, the nodes `receipt-generator` and
+  `superseded-manifests-option` are done. The generator checks the evidence:
+  `scripts/grade-receipt.sh`, the run ledger and the generated receipt are
+  tracked files, and the registry derives THY-1 at `PWG-2ii`. The tree now has
+  14 done nodes of 52, and 15 can be started, among them `ci-recorder` and
+  `receipts-campaign`.
 * **The receipt of Mathesis is generated from a run ledger.** Mathesis adopts
   the shared generator of standards (`scripts/proof-receipt.sh`, PROOF-POLICY
   §8.5.1) through `scripts/grade-receipt.sh`, a file of hooks, and

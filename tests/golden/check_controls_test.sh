@@ -89,4 +89,29 @@ else
   echo "PASS: unaudited report: an idris2 run writes no 'axioms: none' report"
 fi
 
+# A report is written whole or not at all. A lean on PATH passes 60 gated
+# modules and their audits, so the report runs past 4 KiB while every other file
+# the run writes stays under it. Capped at 4 KiB, with SIGXFSZ ignored so that
+# the write fails rather than kills, the run must fail and leave no report under
+# any name. Uncapped, the same run must write the whole report.
+d=$(copy partial)
+lean_dir="$d/verification/proofs/lean4"
+rm -f "$lean_dir"/*.lean
+{ echo '# control: 60 gated modules'
+  for i in $(seq -w 1 60); do echo "verification/proofs/lean4|M$i.lean|gated| control"; touch "$lean_dir/M$i.lean"; done
+} >"$lean_dir/MANIFEST"
+mkdir -p "$t/lean-bin" "$t/lean-capped" "$t/lean-whole"
+printf '#!/bin/sh\n[ "$1" = --version ] && { echo "Lean (version 4.29.0, control)"; exit 0; }\necho "GATE-AUDIT-DONE 1 0"\n' >"$t/lean-bin/lean"
+chmod +x "$t/lean-bin/lean"
+if out=$( (trap '' XFSZ; ulimit -f 4; PATH="$t/lean-bin:$PATH" PROOF_REPORT_DIR="$t/lean-capped" bash "$d/scripts/check-proofs.sh" lean4) 2>&1); then
+  echo "FAIL: partial report: a run whose report write failed passed"; fail=1
+elif [ -n "$(ls -A "$t/lean-capped")" ] || [[ "$out" != *"could not be written whole"* ]]; then
+  printf 'FAIL: partial report: left %s, or failed for another reason:\n%s\n' "$(ls -A "$t/lean-capped" | tr '\n' ' ')" "$(tail -3 <<<"$out")"; fail=1
+elif ! PATH="$t/lean-bin:$PATH" PROOF_REPORT_DIR="$t/lean-whole" bash "$d/scripts/check-proofs.sh" lean4 >/dev/null 2>&1 ||
+     [ "$(wc -c <"$t/lean-whole/lean4")" -le 4096 ] || ! grep -q '; M60.lean: axioms: none' "$t/lean-whole/lean4"; then
+  echo "FAIL: partial report: the uncapped control run did not write a whole report over 4 KiB"; fail=1
+else
+  echo "PASS: partial report: a report whose write fails is never left under any name"
+fi
+
 exit "$fail"

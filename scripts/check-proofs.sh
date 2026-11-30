@@ -420,6 +420,14 @@ if [ -n "${PROOF_REPORT_DIR:-}" ]; then
   [ -n "$version" ] || { echo "FAIL: no version in '$TOOL_VERSION', so the receipt report cannot name the checker" >&2; exit 1; }
   [ -z "$unaudited" ] || { echo "FAIL: no axiom audit inspected$unaudited ($PROVER has none here), so no receipt report can record 'axioms: none'" >&2; exit 1; }
   [ -n "$reported" ] || { echo "FAIL: no gated module passed, so there is nothing for a receipt to record" >&2; exit 1; }
-  printf '%s %s\nnone\ncheck-proofs.sh %s: RESULT: PASS%s\n' "$CMD" "$version" "$PROVER" "$reported" >"$PROOF_REPORT_DIR/$PROVER"
+  # Written whole or not at all: the report takes its name only once every byte
+  # is written, so a write that fails part way (a full disk) leaves no report.
+  report_tmp="$(mktemp "$PROOF_REPORT_DIR/.$PROVER.XXXXXX")"
+  if ! { printf '%s %s\nnone\ncheck-proofs.sh %s: RESULT: PASS%s\n' "$CMD" "$version" "$PROVER" "$reported" >"$report_tmp" &&
+         mv -f -- "$report_tmp" "$PROOF_REPORT_DIR/$PROVER"; }; then
+    rm -f -- "$report_tmp"
+    echo "FAIL: the receipt report could not be written whole to $PROOF_REPORT_DIR/$PROVER" >&2
+    exit 1
+  fi
   echo "receipt report: $PROOF_REPORT_DIR/$PROVER"
 fi

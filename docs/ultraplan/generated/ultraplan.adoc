@@ -13,7 +13,7 @@ never typed. A node marked done carries evidence the generator checks: a file, a
 claim grade that the registry derives, or an accepted decision record. The value marks
 are judgements, written down so they can be argued with.
 
-Census of the tree: 12 done, 2 active (at most 3), 36 open, 2 blocked, 0 dropped, of 52 nodes. 13 can be started now.
+Census of the tree: 14 done, 1 active (at most 3), 35 open, 2 blocked, 0 dropped, of 52 nodes. 15 can be started now.
 
 toc::[]
 
@@ -34,9 +34,11 @@ counts the live nodes that depend on it, directly or through others.
 |xref:census-workflow[⏰ Census on a schedule] |engineering |M |2 |A scheduled census workflow as the one writer of the census rows &#40;WO 5&#46;3&#41;&#44; so refreshes stop arriving by hand and unrecorded&#46;
 |xref:forecast-13wk[📅 Thirteen&#45;week forecast] |economics |M |2 |A synthetic thirteen&#45;week cash forecast on the proved cohort model &#40;E&#45;4&#46;1&#41;&#44; the first worked decision of the applied shelf&#46;
 |xref:s4-s5-verdict[🌦️ S&#45;4 and S&#45;5&#58; honest cash verdicts] |maths |M |2 |A sound three&#45;valued cash verdict over intervals&#44; where missing means unbounded &#40;S&#45;4&#41;&#44; and more uncertainty never strengthens a verdict &#40;S&#45;5&#41;&#46; Reuses residual&#45;evidence&#45;types at a pin&#59; pass is PWG&#45;3 &#40;E&#45;4&#46;2&#41;&#46;
+|xref:ci-recorder[🤖 CI records its own runs] |engineering |M |1 |A trusted publisher that writes each green run&#39;s ledger rows to the repository&#44; so no human copies rows&#46; The piece standards PR 1675 leaves open&#46; _(estate&#58;metadatastician&#47;standards)_
 |xref:dossier[🗂️ Theorem dossier] |maths |S |1 |The eight&#45;item dossier for each theorem &#40;Line 0&#41;&#44; scored first on THY&#45;1&#44; five januskey theorems and two each of secret&#45;types and lintel &#40;E&#45;0&#41;&#46; Its home &#40;here or standards&#44; R&#45;5&#41; is still open&#46;
 |xref:file-transport-bugs[🐛 File the transport reproducers] |ecosystem |S |1 |File the THY&#45;1 reproducers upstream &#40;E&#45;2&#46;4&#41;&#58; the Agda2Dedukti crash and option gaps&#44; and Lambdapi dropping rules&#46; Filing is the owner&#39;s act&#46; _(upstream&#58;Deducteam&#47;agda2dedukti)_
 |xref:pinned-image[📦 Proof lanes in a pinned image] |engineering |M |1 |Run the three proof lanes in a container image pinned by digest&#44; the condition PROOF&#45;POLICY now sets for PWG&#45;1 &#40;standards&#35;1625&#41;&#46; The Guix shell alone does not qualify&#46;
+|xref:receipts-campaign[📣 Receipts campaign] |ecosystem |L |1 |Home repositories re&#45;record their receipts &#40;WO 5&#46;1&#41;&#58; secret&#45;types and lintel for the reader they fail&#44; resource&#45;algebra for its Lean leg&#46; Takes the ungraded theorems towards a grade&#46; _(estate&#58;hyperpolymath&#47;secret&#45;types)_
 |xref:s2-monotone[📈 S&#45;2&#58; evaluation is monotone] |maths |S |1 |Positive evaluation of status is monotone&#46; It holds for each ordered resource algebra&#44; so it can be proved once against the kernel now&#44; whatever X&#45;PF1 decides &#40;R&#45;3&#41;&#46;
 |xref:doc-drift-fix[🧹 Mend the status documents] |engineering |S |0 |ROADMAP&#44; PROOF&#45;NEEDS&#44; README and the intend contract contradict the receipts &#40;PWG&#45;1 vs PWG&#45;2ii&#44; receipts called planned that exist&#44; stage states&#41;&#46; Make each agree with the derived facts&#46;
 |xref:maths-panel[🪟 Visual proof space] |ecosystem |M |0 |Mathesis hosts its own visual proof space &#40;owner ruling 2026&#45;11&#45;25&#41;&#58; the tech tree&#44; its frontier&#44; the grade census with its denominator&#44; and the claim pins&#46; The owner’s private me panel lives here too&#44; its notes kept outside this repository and every feed&#46; MPSCI links to it with a summary card&#46; Open decisions go to the owner’s decision desk&#46;
@@ -67,7 +69,7 @@ _Pick:_ xref:statistical-bridge[🎲 From oracle to theorem]. Takes a statistica
 
 _Asks:_ Does it run in the gate&#44; fail loudly&#44; and stay cheap to keep&#63;
 
-_Pick:_ xref:census-workflow[⏰ Census on a schedule].
+_Pick:_ xref:ci-recorder[🤖 CI records its own runs].
 
 === 🪙 Economist
 
@@ -454,14 +456,15 @@ Check an Agda proof in Rocq and Lean by translating it through Dedukti and Lambd
 * 🃏 _Contrarian:_ Policy puts this route first&#44; yet every re&#45;proof so far went the other way&#46;
 
 [[receipt-generator]]
-==== 🔨 🏭 Shared receipt generator
+==== ✅ 🏭 Shared receipt generator
 
-Adopt the standards generator&#58; the receipt is generated from a run ledger&#44; and the gate lists each green run&#39;s ledger rows&#46; Pull request 122&#46;
+Adopt the standards generator&#58; the receipt is generated from a run ledger&#44; and the gate lists each green run&#39;s ledger rows&#46; Pull request 122&#44; merged on 2026&#45;11&#45;30&#46;
 
-*Track:* ⚙ engineering · *Kind:* tool · *Size:* M · *Status:* active
+*Track:* ⚙ engineering · *Kind:* tool · *Size:* M · *Status:* done
 
 *Needs:* xref:receipts[🔏 Proof receipts] +
 *Enables:* xref:ci-recorder[🤖 CI records its own runs], xref:paper-receipts[📰 Paper&#58; receipts&#44; not claims], xref:pwg1-regained[🥇 Back to PWG&#45;1], xref:receipts-campaign[📣 Receipts campaign], xref:superseded-manifests-option[🗄️ Keep superseded manifests &#40;option&#41;] +
+*Evidence:* `scripts&#47;grade&#45;receipt&#46;sh`; `verification&#47;receipts&#47;theory&#95;runs&#46;ledger`; hyperpolymath&#47;mathesis&#35;THY&#45;1 at PWG-2ii or above +
 *Value (judgement):* engineering ●●●, soundness ●●●
 
 * ⚙️ _Engineer:_ One generator for the estate instead of one per repository&#46;
@@ -635,13 +638,14 @@ THY&#45;1 and APP&#45;1 to APP&#45;4 derive PWG&#45;1 again&#44; from receipts w
 *Value (judgement):* publications ●, soundness ●●
 
 [[superseded-manifests-option]]
-==== 🌱 🗄️ Keep superseded manifests &#40;option&#41;
+==== ✅ 🗄️ Keep superseded manifests &#40;option&#41;
 
-A generator option that keeps the inputs digest&#44; manifest and axioms on superseded receipts &#40;owner ruling 2026&#45;11&#45;24&#41;&#46; It landed in standards as &#35;1705&#44; and hyperpolymath&#47;mathesis&#35;122 turns it on&#59; it is done when that pull request merges&#46;
+A generator option that keeps the inputs digest&#44; manifest and axioms on superseded receipts &#40;owner ruling 2026&#45;11&#45;24&#41;&#46; It landed in standards as &#35;1705&#44; and hyperpolymath&#47;mathesis&#35;122 turned it on in scripts&#47;grade&#45;receipt&#46;sh&#59; that pull request merged on 2026&#45;11&#45;30&#46;
 
-*Track:* ⚙ engineering · *Kind:* tool · *Size:* S · *Status:* open
+*Track:* ⚙ engineering · *Kind:* tool · *Size:* S · *Status:* done
 
 *Needs:* xref:receipt-generator[🏭 Shared receipt generator] +
+*Evidence:* `scripts&#47;grade&#45;receipt&#46;sh`; `verification&#47;receipts&#47;theory&#95;praxis&#46;deed` +
 *Value (judgement):* engineering ●, soundness ●●, ecosystem ● +
 *See:* https://github.com/metadatastician/standards/issues/1705[metadatastician&#47;standards&#35;1705]; https://github.com/hyperpolymath/mathesis/issues/122[hyperpolymath&#47;mathesis&#35;122]
 

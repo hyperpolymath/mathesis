@@ -117,6 +117,7 @@ receipt_invocation() {
     agda) printf 'bash scripts/check-proofs.sh agda: agda --safe --without-K --cubical-compatible on each gated module of %s\n' "$AGDA" ;;
     rocq) printf 'bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of %s\n' "$COQ" ;;
     lean) printf 'bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of %s\n' "$LEAN" ;;
+    *) printf 'grade-receipt.sh: no invocation is known for the lane %s\n' "$1" >&2; return 1 ;;
   esac
 }
 
@@ -131,6 +132,7 @@ receipt_inputs() {
     agda) for r in "${AGDA_ROOTS[@]}"; do receipt_agda_cone "$r" "$AGDA"; done ;;
     rocq) gated "$COQ" ;;
     lean) gated "$LEAN"; printf '%s/lean-toolchain\n' "$LEAN" ;;
+    *) printf 'grade-receipt.sh: no input set is known for the lane %s\n' "$1" >&2; return 1 ;;
   esac
 }
 

@@ -88,7 +88,7 @@ Three meta-findings changed the ranking:
 The estate's distinctive asset is not new theory. It is the measurements, plus a few narrow additions: blob-sort pins, binding receipts to gates, and negative fixtures as a merge gate in the canon.
 . *Several headline premises were refuted by the estate's own records:*
 ** codeql-action v4.38.1 "was never broken". The start-up deaths came from `actions.lock` drift (standards #1093, triage docs). PIN-001 and the `actions-bump-holds.txt` hold still state the refuted cause.
-** Dependabot workflow bumps without a lock update fell from 40 of 1,084 lock-touching (before 2026-10-12) to 741 of 759 (from 2026-10-19), once GitHub's lockfile support went GA.
+** The share of Dependabot workflow bumps (in repos with a lock) that also update the lock rose from 40 of 1,084 (before 2026-10-12) to 741 of 759 (from 2026-10-19), once GitHub's lockfile support went GA. Bumps without a lock update fell from 1,044 of 1,084 to 18 of 759.
 ** Licence churn is mostly owner-directed ruling waves. Of 872 flips, 555 commits in April and May were owner-authored. The March and June agent waves executed owner directives.
 ** The G1 parse-dead class went from 519 commits before 2026-10-01 to 2 after.
 . *Unwired is the dominant state.* The estate already has the decider in many cases but has not wired it in:
@@ -128,7 +128,7 @@ Column notes:
 
 |7 |*One-sided deletion certificate for A2ML retirement.* For each source atom: mapped (equal under the spec row's transform) or dropped by a typed spec-row reference. Span coverage per dialect. Semantic reader inventory. Implemented as the check mode of the planned P-2a translator; the result extends the existing removal record. |Metadata format migration |3 |diagnoses and gates (shrinks) |26,582 `.a2ml` in 371 repos; 1,851 in repos that have a chora deed. Pilot: about 48 in-scope pairs. ECOSYSTEM table covers 55 of 149 atoms; 5 of 12 files fully |weeks |G ✘ R ✔ |E
 
-|8 |*Footprint-keyed CI reuse, restricted.* Same-tree de-duplication for every gate. Footprint skip only for tree-only, hermetic gates run with the network off. A `CarriedRevision` case in `Verdict.idr`. Replace the 7 polling ci-gate sweeps with a carried status. |CI cost |3 (+ kernel case) |reduces |Median 22 job-instances per push or PR event. Of 10,907 push/PR jobs: about 32% side-effect jobs, about 21% whole-tree scanners, about 25 to 35% with a narrow footprint. About 20,160 ci-gate runs a month |weeks (pilot) |G ✘ R ✔ |E
+|8 |*Footprint-keyed CI reuse, restricted.* Same-tree de-duplication only for gates whose every input is in the tree; gates that read an API, the clock or the network, or have side effects, always run. Footprint skip only for tree-only, hermetic gates run with the network off. A `CarriedRevision` case in `Verdict.idr`. Replace the 7 polling ci-gate sweeps with a carried status. |CI cost |3 (+ kernel case) |reduces |Median 22 job-instances per push or PR event. Of 10,907 push/PR jobs: about 32% side-effect jobs, about 21% whole-tree scanners, about 25 to 35% with a narrow footprint. About 20,160 ci-gate runs a month |weeks (pilot) |G ✘ R ✔ |E
 
 |9 |*One canon commit per repo, from the deed.* Every job-level standards SHA must equal the deed's canon-commit field, and its owner must equal the registry's current owner. In-repo, network-free check. The applier writes binder and literal together (ratchet-style comment). |Stale, mixed and moved canon pins |3 |prevents (in committed workflows) |1,794 job-level calls in 411 repos; 238 repos run reusables at 2 to 6 canon commits (0 repos pin one reusable at two commits: staleness, not clash). 1,450 old-owner call sites |days |G ✔ R ✘ |E
 
@@ -156,7 +156,7 @@ Ranks 17 onward, all demoted, smaller:
 * merge queue for high-churn repos;
 * Coaptation: deferral blocks once a Hunt runner exists;
 * DYADT `files-examined` claim class with a syscall-level read set;
-* must-differ rule for Moment paths in `check-mint-drift.sh`;
+* provenance validation of Moment paths against the repo's receipts, with the `check-mint-drift.sh` replay only as a first pass that finds unedited copies;
 * centralised arrival-pack renderer (folded into rank 5).
 
 === Secondary ranking: dependability and security
@@ -803,7 +803,7 @@ Struck candidates have no corrected form worth carrying. Their residue, if any, 
 |Lawful keyed merge with conflict values (demoted to rank 14) |The flat clash resolver is not associative with tagged payloads (the lawful form is an MV-register). Keying `actions.lock` by workflow+action loses information in 13 of 360 locks. 5,118 of 5,943 merges happen on GitHub's servers, where custom drivers do not run. 0 JSONL or actions.lock files among 240 conflicting files in a 200-merge replay.
 |Footprint-typed work claims (demoted) |The swap and diamond theorems assume cross-applicability (I3) and model grades, not file content. About 5 genuine merge-race repairs found in 9 busy repos. Uber SubmitQueue and MCP Agent Mail are prior art. Residue: merge queue in high-churn repos, fail-closed boj path claims.
 |Finish Coaptation (demoted) |The Idris core is a model with an `ASSUMED` bridge to `coapt.ncl`, which actually decides. Subject indexing is trivial when all facts come from one deed. A single NUL control would have "witnessed" the invisible-character gate. Residue: deferral blocks in `coapt.ncl` once facts arrive (D11); in-toto-shaped facts.
-|File kinds by generic versus specific dependence (demoted) |The Moment law flags the CODEOWNERS text canon prescribes verbatim (90 repos). It misses rendered stubs (4 of 30 "0% proven" files; 5 of 13 template READMEs). The Copy law flags MPL texts that differ by whitespace or http/https only. Residue: a must-differ rule for Moment paths inside `check-mint-drift.sh` replay.
+|File kinds by generic versus specific dependence (demoted) |The Moment law flags the CODEOWNERS text canon prescribes verbatim (90 repos). It misses rendered stubs (4 of 30 "0% proven" files; 5 of 13 template READMEs). The Copy law flags MPL texts that differ by whitespace or http/https only. Residue: validate Moment paths against the repo's receipts (provenance), with the `check-mint-drift.sh` replay only as a first pass. A must-differ rule would keep the CODEOWNERS false positive.
 |Lock judge as single authority (demoted to rank 11) |See rank 11. Judge names 0 of the 16 unresolved pins; GitHub's GA lockfile and Dependabot regeneration are prior art and cure most of the stated pain.
 |Verdict kernel promoted over the bash gate (demoted to rank 12) |See rank 12. The bash gate already blocks absence (646 of 646 tests). Profiles from observed green runs omit dead workflows. Kernel and A3 disagree.
 |Workflow as typed value with a canonical printer (demoted to rank 13) |W2 (`tv-iff`) needs a value-preserving step; sweeps change values; kyq has no trivia or byte model. In 199 sampled pre-repair blobs, the largest wave (lockfile coverage) and the Scorecard wave pass the type. GitHub rejects duplicate keys rather than over-granting. `github-actions-models`, `yamlpatch` and actionlint are prior art.

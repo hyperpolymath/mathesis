@@ -528,7 +528,7 @@ place in the portfolio's primary ranking (elegance and correctness);
 |2 |No pass on absence (verdict kernel) |✘ |✘ |Demoted to rank 12
 |3 |Workflows as values |✘ |✘ |Demoted to rank 13
 |4 |Template sync as a lens |✘ |✔ |Rank 6
-|5 |Copy versus moment files |✘ |✘ |Demoted to 17+ (must-differ rule)
+|5 |Copy versus moment files |✘ |✘ |Demoted to 17+ (provenance validation of moment files)
 |6 |Checks keyed by what they read |✘ |✔ |Rank 8
 |7 |Criterial inherence |✘ |✘ |Struck; residue in rank 8
 |8 |Blob-borne verdicts |✘ |✘ |Struck; residue in rank 8

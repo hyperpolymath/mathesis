@@ -1,0 +1,4 @@
+{"version":"0.2","profile":"prevent","nodes":[{"id":"obs","type":"Trope","present":["quality","bearer","context","record"]},{"id":"para","type":"Trope","present":["quality","bearer","context","record"]},{"id":"label","type":"Trope","present":["quality","bearer","context","record"]}],
+"edges":[{"id":"e1_paraphrase","effect":"attenuate","inputs":["obs"],"output":"para","grade":{"fate":{"quality":{"k":"Attenuated","delta":"top"},"bearer":{"k":"Present"},"context":{"k":"Present"},"record":{"k":"Present"}},"bond":{"k":"Intact"},"merge":{"k":"Single"}}},
+{"id":"e2_collapse","effect":"collapse","inputs":["para"],"output":"label","grade":{"fate":{"quality":{"k":"Predicated"},"bearer":{"k":"Present"},"context":{"k":"Present"},"record":{"k":"Present"}},"bond":{"k":"Intact"},"merge":{"k":"Single"}}}],
+"use_model":{"output":"label","floor":{"fate":{"quality":{"k":"Predicated"}}}}}

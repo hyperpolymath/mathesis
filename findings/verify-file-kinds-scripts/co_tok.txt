@@ -1,0 +1,8 @@
+catachresis-colloquium/First-Post/
+hyperpolymath/hottchpotch/
+hyperpolymath/rsr-template-repo/
+hyperpolymath/work-queue/
+metadatastician/_pathroot/
+metadatastician/first-post/
+metadatastician/git-logistics-office/
+metadatastician/subsystem-warrior/

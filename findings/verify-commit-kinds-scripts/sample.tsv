@@ -1,0 +1,800 @@
+metadatastician/standards	f192f08d8f7b27bbb61ad905764255c83d684cdf	2026-08-29	.github/workflows/governance-reusable.yml	fix	fix(governance): honor native actions lock resolution (#686)
+hyperpolymath/statistikles	03b0e512e74795e642441f3a63d8453a62c67f9a	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): build Hypatia escript from repo root (estate dogfood drift)
+hyperpolymath/verisimiser	5541fa9cce26eab49f1650ec4861f687f1f70e13	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (kill cd-scanner build drift) (#108)
+hyperpolymath/KnotTheory.jl	9b6efec2b2d682eee888ed34ec78d76013ce8bf4	2026-08-05	.github/workflows/quality.yml	fix	fix(ci): drop the leftover trufflehog step — the estate retired it for gitleaks (#57)
+hyperpolymath/echidna	598487cbf506dc0dae3214dd047baccaac93b5c2	2026-06-01	.github/workflows/container-ci.yml	fix	fix(ci): version_check via env var — unblocks acl2/hol4 cron cells (#75) (#165)
+hyperpolymath/pons-asinorum	fd56d87af6e0f14795746e871d3c98bb2f8652b0	2026-07-26	.github/workflows/codeql.yml	fix	fix: add CodeQL security scanning workflow
+hyperpolymath/ipfs-overlay	2d97372bff9b5320dee425001470d18cf8a6e87c	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#54)
+hyperpolymath/aggregate-library	59c9810cbbc767d20b292338c53aa4505d4dafb2	2026-08-03	.github/workflows/secret-scanner.yml	fix	fix(ci): repair never-parsed workflow(s) (#21)
+hyperpolymath/maa-framework	270f65dad955d4c9f94a8c50b5b53b0ea642f8c5	2026-09-22	.github/workflows/changelog.yml	fix	fix(ci): grant contents+PR write at caller TOP level (5/5 caller evidence) (#191)
+hyperpolymath/krl	e85b540dd018eb61d9d33c9cbfb6edf34256b4ba	2026-08-28	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#68)
+hyperpolymath/recon-silly-ation	0c7910d262c94cf7388448b83b71d9eb7e4e57f6	2026-09-04	.github/workflows/static-analysis-gate.yml	fix	fix: the Hypatia gate could never fire — the defects that made it unconditionally vacuous (#49)
+hyperpolymath/MetaManifold-WebUI	c7a906dc7dea6caf26594b7e2823a91495b4252f	2026-03-29	.github/workflows/ci.yml	fix	Fix compatibility with old swarm versions. Update Codecov slug to new repo name.
+hyperpolymath/SMTLib.jl	0ee62284e65921ff22a22d2a5b7d301f7deb34af	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (env.HOME/scanner-layout + Comment-step gate) (#5)
+hyperpolymath/nickel-augmentation	7f89d998172579c5589f03a41ae91eac3307fcce	2026-05-14	.github/workflows/workflow-linter.yml	fix	fix(ci): repair YAML block-scalar in workflow-linter Check Permissions step (#3)
+hyperpolymath/ipv6-only	20847867f360e26f30c053768aa2453ca7a727dd	2026-07-03	.github/workflows/codeql.yml	fix	fix(ci): clear lint-workflows + lint-shell, fix container builder (companion to #43) (#44)
+hyperpolymath/proven	0bdb25809bddf47bc7f3e67523211700264fd581	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#16)
+hyperpolymath/rpa-elysium	e5277255790f5c1acc0a65708034922215919ba1	2025-12-27	.github/workflows/security-policy.yml	fix	fix: SHA-pin checkout action, add SPDX header and permissions
+hyperpolymath/hermeneia	48aa6aad58a7a3226674f483f03927f48a59df60	2026-08-13	.github/workflows/secret-scanner.yml	fix	fix(ci): update secret-scanner SHA to @7fdc2705df74b4e352d2a1cde3e87a5923fdf329 (#43)
+hyperpolymath/absolute-zero	35829e5cfb2a5285ca6d78bb734f6850f40c1610	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#18)
+hyperpolymath/somethings-fishy	7ebc4f06bc2adef83a3088558c2d7b41b6c38144	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(dogfood-gate): validate DEED via deed-ecosystem, not a2ml-era naming (#89)
+stuff-of-awe/awesome-nickel	78ef22541502aeba9ddffae1d7089572c3ca242a	2026-03-18	.github/workflows/boj-build.yml	fix	fix(scorecard): enforce granular permissions and add fuzzing placeholder
+hyperpolymath/boj-server	063cae236392f02de3952824eb4dc6eeed36352b	2026-05-12	.github/workflows/secret-scanner.yml	fix	fix(ci): remove job-level hashFiles() call from secret-scanner
+hyperpolymath/homebrew-tap	ce012b0f62032aa710bc070711edf45bd2fbb640	2026-09-19	.github/workflows/pages.yml	fix	fix(pages): publish .well-known — the upload was stripping it (#40)
+hyperpolymath/natsci-studio	f9b260006bbf5f237eab246ad61bf25d9a12878c	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#103)
+hyperpolymath/excel-economic-numbers-tool	6ff37a10e5832a813f3294c8fe2e02c718b7a8fe	2026-08-13	.github/workflows/secret-scanner.yml	fix	fix(ci): update reusable workflow SHAs to @7fdc2705df74b4e352d2a1cde3e87a5923fdf329 (#47)
+hyperpolymath/self-destructing-git-garbage	b5d464305715351f529b00e7edd53d33d80b2578	2026-07-28	.github/workflows/codeql.yml	fix	fix(ci): repoint codeql-action at a SHA that exists (#6)
+hyperpolymath/iseriser	9ffdc588fb0b9aa6b2fff8163043f5867eea4c6a	2026-09-15	.github/workflows/dogfood-gate.yml	fix	fix(ci): make the dogfood gate .deed-aware (#110)
+hyperpolymath/quandledb	5d537ad0a1f58f36c0d59069c9fe3874b09705c6	2026-06-05	.github/workflows/krl-verification.yml	fix	fix(krl): find_path operand parsing, stale parser tests, Agda CI path
+hyperpolymath/cccp	05cca2c2869348912ab0f5877c382054703c9962	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#82)
+hyperpolymath/http-capability-gateway	5dca52000b6de0c986a990c0f642c8011225e378	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#115)
+hyperpolymath/HackenbushGames.jl	57690d615bcd391437b3fab8757431c51ed67b1e	2026-09-22	.github/workflows/codeql.yml	fix	fix(ci): codeql-action v4.38.1 -> v4.38.0 SHA pin + dependabot hold (estate-wide startup_failure) (#53)
+hyperpolymath/julia-professional-registry	0719fadd1952c8edb4d9973b67e2083e3f539459	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (env.HOME/scanner-layout + Comment-step gate) (#7)
+metadatastician/burble	320e3c3ecf281e695727562084ec365523458af8	2026-07-27	.github/workflows/codeql.yml	fix	fix(ci): repoint codeql-action at a SHA that exists
+catachresis-colloquium/Cytoville	3072aea35cf2a4c9c7d6cc4b37148efb7cc6c909	2026-09-17	.github/workflows/main-estate-audit.yml	fix	fix(ci): estate-audit caller → cross-repo-compatible callee (ecd0240d) + lockfile dedupe — the final piece (#129)
+hyperpolymath/kitchenspeak	e8591f758ac9d950adc543cf59eccce8c7dec90c	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#74)
+hyperpolymath/rpa-elysium	c132433c137a1724e68ffb14bbed3f5965923cc8	2026-09-15	.github/workflows/dogfood-gate.yml	fix	fix(ci): make the dogfood gate .deed-aware (#119)
+hyperpolymath/anvomidav	30c377ec9e958042de447ab004dbff463b17c0ad	2026-05-30	.github/workflows/codeql.yml	fix	fix(ci): version-faithful replacement of fake action SHA pins (#38)
+hyperpolymath/Cliometrics.jl	cd08826d074466663b594b6328a1ffb51f6e4e89	2026-09-19	.github/workflows/casket-pages.yml	fix	fix(pages): pin haskell-actions/setup to the commit, not the annotated tag (#65)
+hyperpolymath/hypatia	01dd99b9c3eee3d28612b1891d460ccb833343bd	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#269)
+hyperpolymath/proof-burrower	d30df20c9899010cff3910687448bce866176767	2026-07-21	.github/workflows/pages.yml	fix	fix(ci): add missing SPDX headers to workflow files (#47)
+hyperpolymath/phronesiser	2c57bc26e0f02e362e91d77d47001f732e5e90cf	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (standards#85) (#9)
+hyperpolymath/wordpress-tools	1b962e33a8c945cd254ba87c8f19cc577bbc1c4e	2026-08-25	.github/workflows/mirror.yml	fix	fix(ci): repin standards to a SHA that exists (5b1d0022 is nonexistent) (#60)
+hyperpolymath/proven-cicd-and-workflows	d241afd96921d988662756a021f32c7fa80655bc	2026-11-15	.github/workflows/main-estate-audit.yml	fix	fix(ci): repin current evidence observer after review remediation
+hyperpolymath/feedback-o-tron	a61e4498167e5f519548a705a31d30d30e1f3403	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (#9)
+hyperpolymath/homebrew-tap	f08bf982c41c44ca643a2d63eb47894e0a614517	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#3)
+hyperpolymath/sdp-hkdf-deployment	d48a3a9f8c7504947d02d7aa00d14070748342ca	2026-09-13	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#60)
+hyperpolymath/chimichanga	b7e4c45508f2ad76903c451351c4dd5fb947f109	2026-08-13	.github/workflows/secret-scanner.yml	fix	fix(ci): update secret-scanner SHA to @7fdc2705df74b4e352d2a1cde3e87a5923fdf329 + simplify permissions (#70)
+hyperpolymath/cicd-squabbler	325dbda2b1d22e96da7e3e42823f416a4eaf055f	2026-07-01	.github/workflows/estate-rules.yml	fix	fix(estate-rules): de-corrupt check-no-vlang.sh — ban V-lang, not Zig (in-scope propagated copy)
+hyperpolymath/stateful-artefacts	8486d62ecda9e2d0217f950903609faf558aa2df	2026-09-04	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#42)
+hyperpolymath/cccp	8cb55c9b0e5f42b8bc29aee79d43e6728a5d3b39	2026-06-14	.github/workflows/codeql.yml	fix	fix(ci): add language: actions to codeql.yml matrix (WF020)
+hyperpolymath/idrisiser	5913eafa7a4f7f080e64f1c216ee010593a9a830	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#85)
+hyperpolymath/deed-ecosystem	744eb44c16ff43168c3bcadc4426887adaeb59a5	2026-08-13	.github/workflows/secret-scanner.yml	fix	fix(ci): update secret-scanner SHA to @7fdc2705df74b4e352d2a1cde3e87a5923fdf329 + simplify permissions (#31)
+catachresis-colloquium/the-nash-equilibrium	dba274c80b48762bb96a6eedf25f0f20968ecfc8	2026-05-30	.github/workflows/e2e.yml	fix	fix(ci): sweep fake action SHA pins from e2e.yml template stubs (#50)
+hyperpolymath/rsr-template-repo	563397a6dfef51c2bf221bbaf9b115db9221f860	2026-11-15	.github/workflows/pages.yml	fix	fix(pages): re-check freshness right before deploying (#408)
+hyperpolymath/typell	649114bc017d23a0e3481fd447a767de5133294e	2026-06-27	.github/workflows/codeql.yml	fix	fix(ci): CodeQL matrix javascript-typescript -> actions (#29)
+hyperpolymath/accessibility-everywhere	391a25963f93798a765b6b19b063860ff026387b	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): Phase-2 fleet submission must not fail the security gate (#30)
+catachresis-colloquium/blue-screen-of-app	8d985ce5828bca5cf994cef67d9b195d56db66f2	2026-05-30	.github/workflows/main_sweb-app.yml	fix	fix(ci): replace fake action SHA pins (niche-actions estate sweep) (#32)
+hyperpolymath/otpiser	2aa5c1d8813075deb7e07ce9bd49e09f7f255950	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (standards#85) (#7)
+hyperpolymath/QuantumCircuit.jl	5a6114cdff1e971f2cadfdf30bc16e1dbd6b8276	2026-08-05	.github/workflows/secret-scanner.yml	fix	fix(security): upgrade secret scanning from retired trufflehog to gitleaks (#20)
+hyperpolymath/explore	31742ae85440dd07cca56e78a1a374b4fc9ce593	2026-03-20	.github/workflows/lint.yml	fix	fix: checkout PR branch in lint workflow instead of base branch
+hyperpolymath/ochrance-framework	2d548c4b92656248d312d623f8c839f5a509da6a	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#53)
+hyperpolymath/ShellIntegration.jl	1c002d6468d96f59032ebcb7432a77a48b889d8a	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (env.HOME/scanner-layout + Comment-step gate) (#3)
+hyperpolymath/reasonably-good-token-vault	d617401e9f67ae4123ed8e98626abd16223538d8	2026-03-21	.github/workflows/boj-build.yml	fix	fix(ci): Resolve workflow-linter self-matching and metadata issues
+hyperpolymath/asdf-tool-plugins	79eba85185aa5d4d5e8d4622dc3c1bc87b219f59	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#88)
+hyperpolymath/heterogenous-mobile-computing	fd4c58c132324e173cc5d63fc51c1048370ef8ae	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#105)
+hyperpolymath/ochrance-framework	66160785d8278c060be8b2f1ef83bb04e4cdd43e	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (kill cd-scanner build drift) (#6)
+hyperpolymath/Hyperpolymath.jl	8b90a0e927ef5de0972fae91691990d30459dfb6	2026-07-28	.github/workflows/secret-scanner.yml	fix	fix(ci): repair never-parsed workflow(s) — job-level hashFiles() if (#18)
+hyperpolymath/misinformation-defence-platform	fa0d5550935b3790cc680c8b254d7c1418a02bcf	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#29)
+hyperpolymath/idrisiser	ba2a27e300ed69132cd3f86e605b35d084777d6b	2026-08-13	.github/workflows/scorecard.yml	fix	fix(ci): add required permissions for reusable workflows (Bug B)
+hyperpolymath/neurophone	43cba22f79362261c0fc4b75ce2372f8d5078daf	2026-05-14	.github/workflows/hypatia-scan.yml	fix	fix(ci): hypatia-scan.yml -- --exit-zero + GITHUB_TOKEN (hyperpolymath/hypatia#213) (#47)
+hyperpolymath/explicit-trust-plane	b1a1cac158e2f8ee4db249af59215e2efcb5cb54	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#15)
+hyperpolymath/dafniser	70395cf2140e622c4b5487b7fc8c365da7191789	2026-09-04	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#62)
+hyperpolymath/panic-attack	27b8de55b4805252c43bd8d32c0c4e49a50f8fcb	2026-09-15	.github/workflows/dogfood-gate.yml	fix	fix(ci): make the dogfood gate .deed-aware (#197)
+hyperpolymath/zerostep	0f82694c3dfa0b234bbcfc6983dd41d0d59862db	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#96)
+hyperpolymath/coq-jr	eaa49b12f4a7fe40f87303eb7b9cadc7421b308b	2026-05-14	.github/workflows/codeql.yml	fix	fix(codeql): switch language matrix to 'actions' (no JS/TS in repo) (#15)
+hyperpolymath/hypatia	f983542be9da9c22efd326d51d3140b7e450f3f6	2026-10-20	.github/workflows/security-policy.yml	fix	fix(ci): check out the workflow file in security-status before the self-check (#939)
+hyperpolymath/haec	62af28cd133613dd68e6f98fc6de6fce080fc67c	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): make OSSF Scorecard caller valid (perms / drop timeout-minutes) (#14)
+hyperpolymath/deed-core	4dee558612d973b165411ad910f843de6b0f56fe	2026-07-28	.github/workflows/governance.yml	fix	Fix governance-reusable permissions issue: add actions: read to all callers
+hyperpolymath/ochrance	836fbcd7a4b4580244701af57b342a7a8ab6e85f	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): Phase-2 fleet submission must not fail the security gate (#12)
+hyperpolymath/valence-shell	d522564dbba606bc29566204f219e0426b0c532b	2026-02-12	.github/workflows/echidna-validation.yml	fix	fix: deep audit — fix all broken tests, real bugs, remove dead code, add Echidna integration
+catachresis-colloquium/IDApTIK	4f4d0aac9f19abec6022d204d5a56b637535a70c	2026-10-25	.github/workflows/ci.yml	fix	fix(vendor): bevy 0.20 workspace-lint drift + ci: publish the three red gates' verdicts (#169)
+hyperpolymath/chora-registry	9b66b14232048bd2289c8517735c709265167feb	2026-07-20	.github/workflows/worker-ci.yml	fix	Fix stale registry data and improve CI coverage (#51)
+hyperpolymath/echidnabot	76fd3d5ac879f3bd7237fc27b2dcdba2d4d47839	2025-12-17	.github/workflows/release.yml	fix	fix(release): add aarch64 cross-compilation linker config
+hyperpolymath/panic-attack	e12b823ea66439b3885b51bd6e3d741507c6be06	2026-11-09	.github/workflows/proven-tests.yml	fix	fix(abi): type-check the Idris2 proofs in CI and re-prove line-comment stripping (#281)
+hyperpolymath/absolute-zero	06f71f36cd3c7d42ad6015722526cf3963d220e7	2026-08-06	.github/workflows/codeql.yml	fix	fix(codeql): analyse the languages this repository actually has (#127)
+hyperpolymath/universal-extension-format	d69956ebaaa940941f76a80a52aaa233ed9b18a7	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): make OSSF Scorecard caller valid (perms / drop timeout-minutes) (#29)
+hyperpolymath/misinformation-defence-platform	f60cfc5d926be44c70f71f317b61dc1bf78dbb9b	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#28)
+hyperpolymath/oikosbot	dfccb8992a69d50fc1a1ec3cc1a3f8bc957d388a	2026-07-28	.github/workflows/workflow-linter.yml	fix	fix(ci): make the pinned-actions linter a real gate, and check SHAs exist (#46)
+metadatastician/svalinn	d7d63395034c757666f72991aaae9f1a6fcc623c	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (#66)
+hyperpolymath/affinescript	4676dc4578189e163844767e30e1451a5cc8dda1	2026-08-03	.github/workflows/coq-proof-gate.yml	fix	fix(ci): repair the Coq gate on main — coqc not found
+hyperpolymath/docmatrix	f4447fb62fc303d619b9458f0186913082ce5b22	2026-08-05	.github/workflows/secret-scanner.yml	fix	fix(security): upgrade secret scanning from retired trufflehog to gitleaks (#56)
+metadatastician/first-post	2ce207feb6865660f38520d1495aed288b5a0871	2026-09-22	.github/workflows/lock-sync-gate.yml	fix	fix(ci): resync actions.lock and add a lock-sync recurrence gate (#13)
+catachresis-colloquium/Cytoville	6ebabd1f3d7da85a79b52cb5b34dd231b7bd5734	2026-05-30	.github/workflows/e2e.yml	fix	fix(template): replace 4 fake action SHA pins in e2e.yml (#81)
+hyperpolymath/Cliodynamics.jl	2a11c1c1e8db0040c7f04a4b7d6cc785d4762831	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#5)
+hyperpolymath/bitfuckit	3d5061ab3c087fcc29d16fe0f194c4a9baf92f70	2026-09-14	.github/workflows/governance.yml	fix	fix(ci): pin standards reusables to default-branch HEAD (#68)
+hyperpolymath/thunderbird-template-reloaded	910944aa580e30092acfa975261d2d27510d1047	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (#103)
+hyperpolymath/proven	f05e055f675e5ab0d37cce1e985747f317000756	2026-05-12	.github/workflows/secret-scanner.yml	fix	fix(ci): remove invalid job-level hashFiles call from secret-scanner.yml
+hyperpolymath/universal-chat-extractor	e9cc16e716f43075c117ffe0a327f7cde32819d3	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#50)
+hyperpolymath/Skein.jl	cf8097bda021447e663f94234d2b2675e056b501	2026-07-28	.github/workflows/workflow-linter.yml	fix	fix(ci): repair workflow-linter.yml — GitHub cannot parse it, so it has never run (#33)
+hyperpolymath/hypatia	1dce0e344f30c4b54dcdcf5b645244788148f05b	2026-09-09	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#743)
+hyperpolymath/neural-foundations	66f09ce4f58ea8ebb909e394e03049b2f3a7d69e	2026-09-04	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#85)
+hyperpolymath/Hyperpolymath.jl	f8bc5d2ed161c713296c0eea7901d692f3369db7	2026-09-19	.github/workflows/casket-pages.yml	fix	fix(pages): raise the job timeout above the measured cold build (#38)
+hyperpolymath/bofj-kitt	e0beb067c2f9a10bd126b00b669aa3bc7288387c	2026-09-22	.github/workflows/codeql.yml	fix	fix(ci): codeql-action v4.38.1 -> v4.38.0 SHA pin + dependabot hold (estate-wide startup_failure) (#88)
+hyperpolymath/ochrance	1efc1bc84278562a411b1ebc89a47edca52124a2	2026-07-27	.github/workflows/dogfood-gate.yml	fix	fix(ci): re-point validate-action references at the ecosystem repos (#86)
+hyperpolymath/checky-monkey	515e5ab3f92f236a1b209ea676df5c61986af08f	2025-12-15	.github/workflows/codeql.yml	fix	fix: align CodeQL with repo languages (robot-cleaner)
+metadatastician/metadatastician-governance	16caaccc299f5e926895ec633004aaf4ab8b22b6	2026-10-06	.github/workflows/oikosbot.yml	fix	fix(oikosbot): drop persisted checkout token; record the CI-measured result (#61)
+hyperpolymath/voyage-enterprise-decision-system	fea6a94f87434c04183a964667866b706be732eb	2026-08-13	.github/workflows/mirror.yml	fix	fix(ci): update reusable workflow SHAs to @7fdc2705df74b4e352d2a1cde3e87a5923fdf329 (#57)
+hyperpolymath/echidna	f9757a96005bb097878bb6873a87cdf2092e4dcc	2025-12-29	.github/workflows/ghcr-publish.yml	fix	Fix Dockerfile deps and switch to nerdctl
+hyperpolymath/polyglot-formalisms-gleam	83d0726cb1502afd710359c3a70617162619e040	2026-08-06	.github/workflows/codeql.yml	fix	fix(codeql): analyse the languages this repository actually has (#38)
+hyperpolymath/verisimiser	77f6eb7732e9483caef1478fae8f3b7cb06c1c02	2026-06-27	.github/workflows/abi-ffi-gate.yml	fix	fix(ci): use the pinned Julia 1.11.5 in the ABI-FFI gate (#175)
+hyperpolymath/flatracoon	af108841268b9092857bcc4735eea8c0dfc52bac	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (env.HOME/scanner-layout + Comment-step gate) (#9)
+hyperpolymath/bofj-kitt	485259de7eabc0e43b68d9743f6d4f40b422506b	2026-05-14	.github/workflows/rsr-antipattern.yml	fix	fix(ci): rsr-antipattern.yml duplicate heredoc (#3)
+hyperpolymath/polysafe-gitfixer	3b66cdb91ef59eb65e81f22ce0abefec28e0dfe2	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#19)
+hyperpolymath/boj-server	14386f3e61cdfd324853cca3a36f5c37192d59d7	2026-10-07	.github/workflows/proofs.yml	fix	fix(proofs): restore the proof gate (dedupe allTake, read idris2 pin, run on every PR) (#350)
+hyperpolymath/neural-foundations	580bb389bf1d8cbf6390b3d42036c8eb1da1f13b	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#57)
+hyperpolymath/odds-and-sods-package-manager	8d7dda035f73c827e3d753b4c4af3a58e5796e8b	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): Phase-2 fleet submission must not fail the security gate (#23)
+hyperpolymath/bunsenite	0009c79e56257409432e1dbda3ab5d121a4f76ff	2026-05-30	.github/workflows/publish-aur.yml	fix	fix(ci): replace fake action SHA pins (niche-actions estate sweep) (#61)
+metadatastician/groove	e8592c5d220c8bc3e7c26ecea92ec6f93880e59d	2026-07-28	.github/workflows/codeql.yml	fix	fix(ci): actually repoint codeql-action at a SHA that exists (#23)
+hyperpolymath/metadata-grammar	14cea3f2e6618bc299e6a549459f519d1a242c28	2026-08-06	.github/workflows/codeql.yml	fix	fix(codeql): analyse the languages this repository actually has (#54)
+catachresis-colloquium/pow-the-game	bf07d4857301ffcefdff5334fc1124db8a3f2516	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (#64)
+hyperpolymath/twingate-helm-deploy	20351266910b1e4e979da383fdc6e1c734996ecd	2026-09-22	.github/workflows/codeql.yml	fix	fix(ci): codeql-action v4.38.1 -> v4.38.0 SHA pin + dependabot hold (estate-wide startup_failure) (#138)
+hyperpolymath/docmatrix	1db6148a1dce40d3811f94c2a452f5a6925a35f8	2026-07-29	.github/workflows/dogfood-gate.yml	fix	fix(ci): repoint the deleted validate-actions at the live ecosystem repos (#55)
+hyperpolymath/wokelang	da782192a508e0a083bc1a0a0178141395b15073	2026-06-12	.github/workflows/dogfood-gate.yml	fix	fix(ci): repin dogfood-gate internal validate-actions to live HEAD
+hyperpolymath/betlang	ad8d1858f228ef05d57b85098ad4bfd55a07806f	2026-05-30	.github/workflows/comprehensive-quality.yml	fix	fix(ci): version-faithful replacement of fake action SHA pins (#48)
+hyperpolymath/echidnabot	5ecd8e93025480a549fc7355a697959c7ea969a9	2026-11-05	.github/workflows/dogfood-gate.yml	fix	fix(k9): validate K9 with the canonical validator; templates are not components (#193)
+hyperpolymath/zig-boringtls	d7e14ea056fb16178132a7de89c412f47ece17fe	2026-10-28	.github/workflows/zig-ci.yml	fix	fix: address TLS wrapper review findings and quality gates (#8)
+hyperpolymath/rsr-template-repo	af4c243176cc1529c05a47e891fbbcfe2ffc7fb2	2026-09-17	.github/workflows/main-estate-audit.yml	fix	fix(ci): repin cicd-suite reusable to main head — dead ref from deleted branch (#113)
+hyperpolymath/boinc-boinc	02bee28adc2c571adbde70af0c50e1990125a218	2026-09-04	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#63)
+hyperpolymath/ensaid-spec	784a02163165cae727344c2146f2474d49e8391f	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (kill cd-scanner build drift) (#4)
+catachresis-colloquium/knot-rider	df583381017b423319ce05ad9972d2dea706e74c	2026-10-08	.github/workflows/ci-benchmarks.yml	fix	fix(ci): delete ci-benchmarks.yml — never started, nothing to run (#79)
+metadatastician/standards	b77c53c85e5734756a793497845735485c9dc933	2026-09-21	.github/workflows/hypatia-scan-reusable.yml	fix	fix(ci): repair the unbalanced jq filter in the Hypatia findings validator (#886)
+metadatastician/standards	59429dc666d347d030114cd6ef6f4ff7b7f6a6b4	2026-06-24	.github/workflows/governance-reusable.yml	fix	fix(governance): restore the 8 governance jobs stripped in #393 (#414)
+hyperpolymath/grim-repo	8ad5105716cf6b28a6b76c55bec4eee98b97677e	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): adopt canonical hypatia-scan.yml (#16)
+hyperpolymath/julianiser	81fc98519700ef3b342405cabcccc7e14715ad1f	2026-08-28	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#70)
+hyperpolymath/gsbot	445dbd2d0f00e38b6c4423e03428847e19323258	2026-07-28	.github/workflows/codeql.yml	fix	fix(ci): actually repoint codeql-action at a SHA that exists (#11)
+hyperpolymath/krl	0804861816b4a497e56b362936b956d20ecddbc9	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#95)
+hyperpolymath/coq-jr	c98231ae9a3d4ecbae5e7f4b056d74eacf4eb31b	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#24)
+catachresis-colloquium/the-nash-equilibrium	224aa0771e319b381021e083fc6819d13d279657	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (grant caller security-events + id-token) (#65)
+hyperpolymath/InvestigativeJournalism.jl	cbbf9b6b21648aa91128977cc5b638de88141e0c	2026-08-06	.github/workflows/dogfood-gate.yml	fix	fix(ci): repair workflows that are not valid YAML and have never run (#45)
+metadatastician/standards	f8cc276bb0add12debc9eddce79e2a842bac5d3e	2026-08-31	.github/workflows/governance-reusable.yml	fix	fix(governance): make ratchets and lock checks fail honestly (#700)
+hyperpolymath/proven-servers	a7fd38e1e330bf66edf9bcfd92bff98770eb6e1f	2026-09-21	.github/workflows/main-estate-audit.yml	fix	fix(ci): repoint zig gate to zig-unified-api-adapter-gate
+hyperpolymath/sdp-hkdf-deployment	73ee02f947f5cbd6f303bab649c8ea8b4470765f	2026-09-15	.github/workflows/dogfood-gate.yml	fix	fix(ci): make the dogfood gate .deed-aware (#70)
+hyperpolymath/robot-vacuum-cleaner	a0361d1278a55f1a03fe8e267d4b544502145881	2026-05-14	.github/workflows/rsr-antipattern.yml	fix	fix(ci): rsr-antipattern duplicate heredoc + setup-beam ubuntu24 (#39)
+catachresis-colloquium/the-nash-equilibrium	450affae074c6108809bbc6dad53bdc3d6fba33c	2026-08-05	.github/workflows/quality.yml	fix	fix(ci): drop the leftover trufflehog step — the estate retired it for gitleaks (#88)
+hyperpolymath/tentacles-agentic-syllabus	349b4712fe6bb227eafaee96c1f80df62bdf2af0	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#2)
+hyperpolymath/docmatrix	b470cc47ff23d126002a64c3950fd05ebe13446e	2026-01-03	.github/workflows/casket-pages.yml	fix	Fix deprecated actions/cache SHA (v2->v4)
+hyperpolymath/stateful-artefacts	3cc6e410c3fe4b06d5cb9ebb4a944adc5b0d5b26	2026-08-05	.github/workflows/boj-build.yml	fix	fix(ci): the BoJ trigger has never been a valid workflow (#28)
+hyperpolymath/contractiles	0d5632272b8aa36556816e17f8920c641532e934	2026-08-05	.github/workflows/quality.yml	fix	fix(ci): drop the leftover trufflehog step — the estate retired it for gitleaks (#32)
+hyperpolymath/laniakea	6c0fc1f52bbb071c1cee0979c5d9f6ebe33b4c8a	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#15)
+hyperpolymath/intsoc-transactor	0a4cf933cedb1ecc573f58f7fd1138298f06a8f2	2026-08-06	.github/workflows/scorecard.yml	fix	fix(ci): repair workflows made unparseable by a blind permissions insertion (#55)
+hyperpolymath/januskey	e7b3394f8018c60e08617eb3e214f8981230bc30	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): hypatia-scan workdir (${{ env.HOME }} resolves empty) (#29)
+hyperpolymath/nextgen-databases	900e2cd72c7092ab1f6ebc4772a2617998f85d81	2026-08-05	.github/workflows/boj-build.yml	fix	fix(ci): the BoJ trigger has never been a valid workflow (#65)
+hyperpolymath/session-sentinel	5d20fcc922a358a5e5e663ac838e8eb3a8be3e14	2026-09-22	.github/workflows/lock-sync-gate.yml	fix	fix(ci): resync actions.lock and add a lock-sync recurrence gate (#83)
+hyperpolymath/bofig	d0127d9b0905b56b3b30f7823d49c4576c786788	2026-05-14	.github/workflows/secret-scanner.yml	fix	fix(ci): move secret-scanner Cargo.toml gate from job-level if: to step-level (#62)
+hyperpolymath/Causals.jl	bc752bf5e502c47300ed7d5fd68b07e2d673d047	2026-10-08	.github/workflows/CI.yml	fix	fix(ci): let setup-julia pick the runner arch (macOS legs) (#67)
+hyperpolymath/anvomidav	efd616d38fabb11e7ce2069de5375d89f824fcd6	2026-09-21	.github/workflows/governance.yml	fix	fix(ci): repair the permissions block indentation (#86)
+hyperpolymath/wokelang	24c3fdf4459fec93ebec3b3d14a1741a3ca2d1f1	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (#58)
+hyperpolymath/ipv6-only	8334cde2628885cf86b66990a78bda3bddbf98d7	2026-09-11	.github/workflows/rsr-antipattern.yml	fix	Fix TokenPermissionsID: apply least-privilege permissions
+hyperpolymath/betlangiser	394e0fc565dfa9dcd4ff88a0950333afe78201d7	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (413: env.HOME+Phase-2+SARIF) (#8)
+hyperpolymath/cccp	8045a8d7c13442373ac5e32f4f9963e576980e85	2026-08-07	.github/workflows/codeql.yml	fix	fix(codeql): analyse the languages this repository actually has (#56)
+catachresis-colloquium/enaction-engine	4bff93e9fc725f019fe8db4b2520be5343579273	2026-07-26	.github/workflows/oikosbot.yml	fix	Fix/pin actions (#8)
+catachresis-colloquium/airborne-submarine-squadron	ebb01b734b597317375addc35605238c0b2670d8	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (standards#85) (#18)
+hyperpolymath/rsr-template-repo	33f7c43ac700170249cd9d7ad998593ab00f4265	2026-10-02	.github/workflows/dogfood-gate.yml	fix	fix(canon): deed_canon ignores inline ";" comments (#224)
+metadatastician/standards	1f9128710b2dd8fb396ddf70c2b0cc6b36014271	2026-09-15	.github/workflows/security-gate-pr-target.yml	fix	fix(security): close script injection in the pull_request_target gate (#805)
+hyperpolymath/manifesto	21a59cbd8be8c5a08954ff4a95363b1545b9f002	2026-09-08	.github/workflows/governance.yml	fix	fix(ci): re-arm governance — grant actions: read (#83)
+hyperpolymath/stateful-artefacts	7ad4c30b45ddc791ab8ed918d81f15c0d5a3c769	2026-07-21	.github/workflows/secret-scanner.yml	fix	fix(ci): grant the secret-scanner reusable its required job permissions (#15)
+metadatastician/standards	5fa1091c91ff70a9722a7212a80f12997e1a4d28	2026-11-09	.github/workflows/ci-pipeline.yml	fix	fix(ci): format the live os_detect.ncl pair; exclude frozen 9-archive/ from the Nickel set (#1446)
+metadatastician/standards	3285ac1bed6de204861a2eb87d2c86cd4682c684	2026-05-26	.github/workflows/governance-reusable.yml	fix	fix(baseline): file_pattern glob matching + jq scoping bugs (#180)
+hyperpolymath/phronesis	5b272d2502948ad188dbd0cba22084dbd6c624c0	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): Phase-2 fleet submission must not fail the security gate (#7)
+hyperpolymath/FirmwareAudit.jl	cb543f829842d9c458f35432fd0b619482eb382f	2026-09-19	.github/workflows/casket-pages.yml	fix	fix(pages): raise the job timeout above the measured cold build (#34)
+metadatastician/standards	c59f24f76e02a8d4ecd2aea4309d185d7ed13128	2026-09-02	.github/workflows/governance-reusable.yml	fix	fix(governance): actions-lock-verify as its own context; advisory jobs cannot fail silently (step 2a) (#718)
+hyperpolymath/Cliodynamics.jl	c85a1c7d32d57e02c4da095665eaf28f0dd97589	2026-08-05	.github/workflows/secret-scanner.yml	fix	fix(security): upgrade secret scanning from retired trufflehog to gitleaks (#38)
+hyperpolymath/resource-record-fluctuator	0d05a968b451f6813cfe67970fa139fef7490417	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (#51)
+catachresis-colloquium/universal-modding-studio	b483881ddf9bd5ecae488d89c6e57683abebf424	2026-10-01	.github/workflows/codeql.yml	fix	fix(ci): resync codeql.yml with actions.lock so CodeQL can start (#95)
+catachresis-colloquium/chronicles-of-slavia	68ec3db06bb0eb8bf19e37a127502f6a71562b3a	2026-08-26	.github/workflows/push-email-notify.yml	fix	fix(ci): regenerate actions.lock — Dependabot bumped uses: without repinning (#75)
+hyperpolymath/developer-ecosystem	402bae664ceca8b7b45a36a21565784aba0fbae5	2026-05-28	.github/workflows/scorecard-enforcer.yml	fix	fix(scorecard-enforcer): set publish_results=false to avoid webapp rejection
+hyperpolymath/squeakwell	7391b9957e3247ec1759d48c0f302ac61d6d3e1a	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (standards#85) (#10)
+hyperpolymath/error-lang	2d71312553461cd37659ec2bb2a565fd30ec6293	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (kill cd-scanner build drift) (#3)
+hyperpolymath/nesy-solver	250301a071cd38674f741e9c37a182b78cf86fb4	2026-05-30	.github/workflows/e2e.yml	fix	fix(ci): replace fake action SHA pins in e2e.yml template stubs (#23)
+hyperpolymath/branch-newspaper	854db6d94f0fa5bc7c3084fd5bad5b9dcd7df3c3	2026-09-15	.github/workflows/workflow-linter.yml	fix	fix(ci): repair unparseable permissions scalar (2 workflow file(s)) (#89)
+hyperpolymath/sdp-hkdf-deployment	b9b964029ca16f4b399768a33b2ae7671c9fc53c	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (kill cd-scanner build drift) (#9)
+metadatastician/svalinn	623e404ad57fb08b4b19d79f5982951d16a7ba3c	2026-08-18	.github/workflows/oikosbot.yml	fix	fix(ci): bump oikosbot to v0.1.1 and update pinned SHA
+catachresis-colloquium/the-nash-equilibrium	611e61a12e7fd10e4660e4e1a9f480d33c648786	2026-05-14	.github/workflows/secret-scanner.yml	fix	fix(ci): move secret-scanner Cargo.toml gate from job-level if: to step-level (#33)
+hyperpolymath/laminar	0f503624e9b939b1c721a0fc7639b7bc131c3705	2026-09-04	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#80)
+hyperpolymath/bunsenite	cb058efd7a8440e482d4f0688bad76700c22cdd4	2025-12-15	.github/workflows/zig-ffi.yml	fix	fix: update SHA-pinned actions to valid commits
+hyperpolymath/scaffoldia	4f5dc70c9ab4b70fea423047d5d30fb8f8afb705	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(gates): gate on the DEED grammar, per the template and standards#837 (#59)
+hyperpolymath/recon-silly-ation	1df9ed2e68abcce7240f0850d960f668f588c06b	2026-07-27	.github/workflows/dogfood-gate.yml	fix	fix(ci): repair dogfood-gate.yml — the workflow has never run (#16)
+hyperpolymath/stateful-artefacts	3252d0f81c41e275c349827b77c8c774f59b2c17	2026-07-06	.github/workflows/scorecard.yml	fix	fix(ci): clear OSSF Scorecard startup_failure (#11)
+hyperpolymath/snapcreate	22708b97a03a4b7a350dd0e6ebed422156514581	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#12)
+hyperpolymath/julianiser	cbabefe6b3f2615154da1d07f969050f467522ea	2026-05-17	.github/workflows/dogfood-gate.yml	fix	fix(ci): bump a2ml/k9-validate-action pins to canonical (standards#85) (#12)
+hyperpolymath/hybrid-automation-router	3ba731cc5ff1a4bc0a609fc514c5ce9ec3ba98b5	2026-07-07	.github/workflows/secret-scanner.yml	fix	fix: baseline defects — 6a2→descriptiles, HAR-specific contractiles (all six verbs), documented CLI surface (#111)
+hyperpolymath/proven-cicd-and-workflows	947fa66d6ee211c79b8045e16f0349f54457231e	2026-09-17	.github/workflows/main-estate-audit.yml	fix	[DRAFT] fix(ci): cross-repo-compatible estate audit — ./actions/* + de-onboarded from actions.lock ($/ cannot survive workflow_call) (#15)
+hyperpolymath/reasonably-good-token-vault	87b00a00272f9cea5563404f48450e07ffb906b6	2026-05-26	.github/workflows/lockdown.yml	fix	fix(rgtv-cli): migrate to ureq 3.x API (repairs main; unblocks #87, #88) (#89)
+metadatastician/standards	0a70a726ce116e2d51c65a2b7282ca2134325759	2026-08-29	.github/workflows/governance-reusable.yml	fix	fix(governance): provide lock verifier to consumers (#684)
+hyperpolymath/InvestigativeJournalism.jl	842ca0a246e3a1743ac42cf5c95e3d8b8b64cce7	2026-09-21	.github/workflows/dogfood-gate.yml	fix	fix(dogfood-gate): validate DEED via deed-ecosystem, not a2ml-era naming (#69)
+hyperpolymath/developer-ecosystem	84045284327f9fb20de6c6778b35a27845f5703d	2026-05-17	.github/workflows/hypatia-scan.yml	fix	fix(ci): sync hypatia-scan.yml to canonical (#67)
+hyperpolymath/rsr-template-repo	91bcceeafbf8427e9a9e818c86dd028b44ecb0cb	2026-08-31	.github/workflows/dogfood-gate.yml	fix	fix(ci): the invisible-character gate never matched anything (#49)
+hyperpolymath/verisimdb-data	c4a47dacfbf0271d56e3cfe9d3ade40fc07febe6	2026-05-16	.github/workflows/hypatia-scan.yml	fix	fix(ci): hypatia-scan workdir (${{ env.HOME }} resolves empty) (#8)
+metadatastician/metadatastician-governance	f7fb79d412b7dae9f8d565a4a7d083d9d52146a5	2026-07-26	.github/workflows/codeql.yml	fix	fix(security): pin GitHub Actions to commit SHAs in CodeQL workflow
+hyperpolymath/somethings-fishy	cf0c48dce9253fc369d3a4bfde7cb6abeeb3c9ab	2026-07-29	.github/workflows/dogfood-gate.yml	fix	fix(ci): repoint the deleted validate-actions at the live ecosystem repos (#59)
+hyperpolymath/aggregate-library	0a498e5e68a9c52db2bcb42a42647b58a425cf38	2026-06-18	.github/workflows/hypatia-scan.yml	chore	ci: gate-decouple hypatia-scan — report findings, don't hard-fail
+hyperpolymath/hermeneia	f57aa238021ba3da1476af3b9075ed144839811e	2026-08-07	.github/workflows/codeql.yml	chore	build(deps): bump github/codeql-action from 4.37.3 to 4.37.6 in the actions group (#42)
+hyperpolymath/nickel-augmentation	d9271d332c306cb938faab4be5a1a3b6a76dcb51	2026-09-21	.github/workflows/hypatia-scan.yml	chore	ci(hypatia): standardise the wrapper caller id to the canonical `hypatia` (#81)
+hyperpolymath/hpm-json-rsr	3347e4b5643d1178a87da250b9efa43ff3ac91c7	2026-10-01	.github/workflows/secret-scanner.yml	chore	ci(secret-scan): rename caller job key secret-scan -> scan (D243) (#11)
+hyperpolymath/developer-ecosystem	828ead21e07a977f2690863170fcdffef7160df6	2026-07-21	.github/workflows/dogfood-gate.yml	chore	chore(deps): bump hyperpolymath/k9-validate-action from 01ab911f7d37249ef77d35f9748969a2c29d673b to 08958c9bab64f9941a85938a78122a0d4a3058e8 (#167)
+hyperpolymath/boj-server	855377074489d9ede0b794274cfcdf20ec2703a5	2026-07-27	.github/workflows/dogfood-gate.yml	chore	ci: vendor validation scripts and remove remote action pins (#297)
+hyperpolymath/vcs-ircd	c479c3a2d1156ff11fd993515835ad38395fb085	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): fix top-level dir matching + benchmarks/lsp/bench filename allowlists (#15)
+hyperpolymath/absolute-zero	51ee02ea0458b21f3ae006c9e08b59166afa02b1	2025-12-15	.github/workflows/workflow-linter.yml	chore	chore: add workflow security linter (robot-cleaner)
+hyperpolymath/maa-framework	ce93d9b7ff4a1cbd818e927dbe69449269d23280	2026-02-03	.github/workflows/hypatia-scan.yml	chore	build(deps): bump actions/github-script from 7.0.1 to 8.0.0 (#18)
+hyperpolymath/modshells	a46d3d86b460a48fed3440543fc29d3e0a97adda	2026-09-22	.github/workflows/codeql.yml	chore	chore(deps): Bump the actions group with 2 updates (#120)
+hyperpolymath/bactrian	98cfae6f62ee2c5de216e34f7fe2eb4332538d8d	2026-11-14	.github/workflows/dogfood-gate.yml	chore	ci(hypatia): move the oracle pin to 51539ab, which has the PinSites fix (#21)
+hyperpolymath/session-sentinel	1d456dda740bddd83c0f536cf2b0424cff21bc9b	2026-05-13	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#9)
+hyperpolymath/preference-injector	1bb4de7a7ff5e5deaf7362d8ec4d6c8142a2c35e	2026-05-18	.github/workflows/language-policy.yml	chore	chore: Item 9 — retire ReScript guidance → AffineScript (#16)
+hyperpolymath/bunsenite	958be0805ac103a78dd8538fb01e5335358288b8	2025-12-12	.github/workflows/release.yml	chore	ci: Add release workflow and publishing guide
+hyperpolymath/nickel-augmentation	0b37c77297d4e3cea60f0238b396450f39339b0e	2026-03-18	.github/workflows/boj-build.yml	chore	chore(ci): maximize ci/cd values via dependabot and permissions
+hyperpolymath/panll	ea613c50763e16d1eb31de739548f9c37b53cce8	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): fix top-level dir matching + benchmarks/lsp/bench filename allowlists (#25)
+hyperpolymath/anvomidav	5574f78aa8b8d6132d9695da08b6b838a4b5b4c3	2026-04-17	.github/workflows/dependabot-automerge.yml	chore	chore: estate-wide chore + stale-path sweep (2026-04-17)
+hyperpolymath/boinc-boinc	169ced804112398b4d160f589a427fa7a442ae15	2026-05-16	.github/workflows/dogfood-gate.yml	chore	chore(ci): bump k9/a2ml validate-action pins to current main (#22)
+hyperpolymath/tangle	a93571008bee0af1470968aa374b8d20d9a5fac5	2026-07-09	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#67)
+hyperpolymath/boj-server	37f66353f22314ee45cb18e333d3e84df0d8df73	2026-06-20	.github/workflows/hcg-surface-drift.yml	chore	ci(hcg): wire surface-drift check into Actions (standards#100 §1.5) (#229)
+catachresis-colloquium/f117a-stealth-glider	f43d14e368d1fddb8db6e66ce139fe79ef3badfc	2026-09-02	.github/workflows/ci.yml	chore	chore: record Stealth Glider lineage + RSR root-shape retrofit (#23)
+hyperpolymath/universal-extension-format	bd2883769bc34b0ee0213cc62fd3ada4eba33edd	2026-05-12	.github/workflows/dogfood-gate.yml	chore	ci: SHA-pin hyperpolymath validate-actions in dogfood-gate
+hyperpolymath/aggregate-library	749301af57e6acfd9e87e30682eca7a6acdd4359	2026-06-18	.github/workflows/hypatia-scan.yml	chore	ci: adopt canonical RSR hypatia-scan workflow (fixes jq-pollution chain)
+hyperpolymath/proven	5826764e2d36195c60739775f157774f93be32f8	2026-03-17	.github/workflows/boj-build.yml	chore	chore: Big Unification — attach to BoJ Server / Casket architecture
+hyperpolymath/ubicity	d5f77a1f35f9cb93e0076f981ff45524eb7ec18a	2025-12-12	.github/workflows/ts-blocker.yml	chore	chore: Add ReScript enforcement + conversion notice (RSR policy)
+hyperpolymath/candy-crash	d074e20720f85324a47401138af8a80657c8fd7c	2026-04-13	.github/workflows/ci.yml	chore	chore(ci)(deps): Bump codecov/codecov-action from 5 to 6
+hyperpolymath/hypatia	f4291ac5a19e60255ba6e82eea15a2914e8cd95a	2026-04-10	.github/workflows/hypatia-scan.yml	chore	chore: automated sync of local changes
+hyperpolymath/the-metadatastician	98051836e4e5b619ee8e73f13384bb8820d7e2fc	2026-06-27	.github/workflows/hypatia-scan.yml	chore	ci: re-pin hypatia-scan reusable to standards HEAD d7c2271 (hypatia#464) (#21)
+hyperpolymath/nickel-augmentation	b389ebfd325cdf133be1b77ba17920f0a00270a8	2026-08-23	.github/workflows/push-email-notify.yml	chore	chore(deps): bump dawidd6/action-send-mail from 3.12.0 to 18 in the actions group (#63)
+hyperpolymath/typed-wasm	e1b6d90e1a238f7a0a4ebfb6f036945f0376efbe	2026-05-25	.github/workflows/e2e.yml	chore	chore: repo tidy — RSR taxonomy alignment, delete template residue, add audit/onboarding/status/proposals stubs (#63)
+hyperpolymath/wokelangiser	fd77e11a80154e8c41eb1a9c3db079a4dc7313e7	2026-04-04	.github/workflows/dogfood-gate.yml	chore	chore: add eclexiaiser-validate job to dogfood gate
+hyperpolymath/boinc-boinc	767c32204b96af0e1bb4c8abeb4a450427eeb367	2026-03-16	.github/workflows/quality.yml	chore	chore: SHA-pin GitHub Actions for supply chain security
+hyperpolymath/i-human	c15c661141451b4203011ad59d29dad05ac82670	2026-09-04	.github/workflows/push-email-notify.yml	chore	chore(ci): repoint push-email-notify to smtp-notify-action (#45)
+hyperpolymath/somethings-fishy	6d47088783f4cdeea213a3c162eda4e61bb1f5a3	2026-05-27	.github/workflows/hypatia-scan.yml	chore	chore(ci): bump hypatia-scan-reusable pin off orphan SHA to canonical main (#28)
+hyperpolymath/zerostep	202664cb415587a027b2de3986f09632b65108c8	2026-05-16	.github/workflows/dogfood-gate.yml	chore	chore(ci): bump k9/a2ml validate-action pins to current main (#29)
+hyperpolymath/resource-record-fluctuator	9bc4e8a877f4c882a815aa0acd846bcac537e702	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#18)
+hyperpolymath/Exnovation.jl	d855eb44d23253658ab9134e11fec0fd21339a7e	2026-05-26	.github/workflows/hypatia-scan.yml	chore	chore(ci): convert hypatia-scan.yml to wrapper of standards reusable (#12)
+hyperpolymath/bgp-backbone-lab	b9acf1ef1fa87a3b094c70ad6995a84dad5513f7	2026-02-01	.github/workflows/rsr-antipattern.yml	chore	chore: sync
+hyperpolymath/raze-tui	f609edde522b39701826620f27cbbd4bed56d59d	2026-08-06	.github/workflows/scorecard.yml	chore	chore(ci): make Scorecard periodic, not per-push (#111)
+catachresis-colloquium/pow-the-game	fe504986ff6229aa4d871374420890163bfa2ae4	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#17)
+catachresis-colloquium/pow-the-game	3421e1362f4e585c2d8aba48d2a1d64b2354213a	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#59)
+hyperpolymath/futharkiser	26a7f51992345314fbdd71132771c0c1c8cf7bfc	2026-07-27	.github/workflows/dogfood-gate.yml	chore	ci: vendor validation scripts and remove remote action pins (#52)
+hyperpolymath/feedback-o-tron	1ef07eaab9651c45fdeead6e98b3188e13d17063	2026-08-06	.github/workflows/scorecard.yml	chore	chore(ci): make Scorecard periodic, not per-push (#64)
+hyperpolymath/anvomidav	deed6e7198fec78938519be95416d06b39b6a7ef	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#46)
+hyperpolymath/affinescript	66343f3854f2c87e0655cd353b62c80ed0ba8e43	2026-05-27	.github/workflows/hypatia-scan.yml	chore	chore(ci): bump hypatia-scan-reusable pin off orphan SHA to canonical main (#403)
+hyperpolymath/thunderbird-template-reloaded	a5eba91f1908d881f268b0b40cdd7ebb4ad5ea3d	2026-05-13	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#55)
+stuff-of-awe/pandoc-extensions	58b9f208178dd1c06ba8a32e5440da5e2ef6f550	2026-08-14	.github/workflows/main-estate-audit.yml	chore	chore(ci): bump standards reusable pins to fix Bug A and Bug B (#426)
+hyperpolymath/kategoria	6717882d0c9b7d9f1c26034f4bd4dfc12ff939b4	2026-05-27	.github/workflows/hypatia-scan.yml	chore	ci(hypatia-scan): repin reusable to merge-commit SHA (#19)
+hyperpolymath/social-media-polygraph	1d2a6367e466732d456acc317e0eeaa6910f1ec0	2026-09-04	.github/workflows/push-email-notify.yml	chore	chore(ci): repoint push-email-notify to smtp-notify-action (#94)
+hyperpolymath/lustreiser	7288dac2ee2e0537e463cf6f4c0279c333c7fc06	2026-06-27	.github/workflows/abi-ffi-gate.yml	chore	ci: add ABI↔FFI conformance gate (#36)
+hyperpolymath/civic-connect	57b880768dfcc587964d7ab12d3668ad74ec129a	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): fix top-level dir + benchmark/lsp filename matching (#25)
+hyperpolymath/oikos-economics-accounting-dsl	c9e8410031fd5de62a766d0868553e2eec68328d	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#29)
+hyperpolymath/raze-tui	985679368823152382837b3453ab349d5c63ec1f	2026-07-19	.github/workflows/pages.yml	chore	ci: deploy docs via Ddraig SSG (#95)
+hyperpolymath/docudactyl	99a1fcab51fd1b2fdcb3854c1dd67e92a9b114c6	2026-05-27	.github/workflows/scorecard.yml	chore	chore(ci): replace scorecard.yml with reusable wrapper (#25)
+hyperpolymath/echidnabot	8ca04c760be309df9dc278e34af1b90532bdf605	2026-09-08	.github/workflows/governance.yml	chore	chore(ci): bump governance-reusable pin to standards main (#151)
+hyperpolymath/idrisiser	4e103de17b7a2114f6e79a50c9f7d38dab322442	2026-05-13	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#8)
+hyperpolymath/echidna	2de4d0fbf3b96d0f6c858ed4918470332d623e57	2026-06-14	.github/workflows/add-to-roadmap.yml	chore	ci: retire per-repo add-to-roadmap (superseded by central sweeper) (#260)
+hyperpolymath/polyglot-formalisms-elixir	0aa3488da2c8931dd2c0c97112a106da18ceacb7	2026-10-26	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#58)
+hyperpolymath/unified-dataset-vocab	56ad8091601b19a211967812b8a7209c32d0020d	2026-11-07	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#83)
+hyperpolymath/oikosbot	bc87250e7a46dd6df5834b0a7f370f8a0409dcf9	2026-04-12	.github/workflows/mirror.yml	chore	chore: update mirror workflow for multi-forge sync
+hyperpolymath/tangle	1639d76cb89635a01c3983d29ec8f60575aff84c	2026-07-28	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#85)
+hyperpolymath/universal-chat-extractor	6e5564ccbe27df8733bf67f32cd3a8dead0d7378	2026-04-17	.github/workflows/hypatia-scan.yml	chore	ci: wire hypatia-scan.yml to query own Dependabot alerts
+hyperpolymath/trope-checker	69221ad6bec0c9286cb5c917edfad281e7e0089e	2026-07-27	.github/workflows/dogfood-gate.yml	chore	ci: vendor validation scripts and remove remote action pins (#45)
+hyperpolymath/statistikles	5921155d8d0c2289cb524b5b4effae80bae880f4	2026-03-16	.github/workflows/jekyll-gh-pages.yml	chore	ci: remove duplicate jekyll-gh-pages.yml (jekyll.yml is canonical)
+hyperpolymath/echidna	03fedd9a064eace10130b9428981df29358a5b8e	2025-12-29	.github/workflows/ghcr-publish.yml	chore	chore: explicitly specify -f Containerfile in workflow
+hyperpolymath/betlangiser	e27c94fb623982c78c1d6e615165172b11a34db1	2026-05-27	.github/workflows/mirror.yml	chore	chore(ci): replace mirror.yml with reusable wrapper (#14)
+hyperpolymath/asdf-tool-plugins	89597ccc1926a2e46fdfb9cde9c6cb4e2a366e03	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): broaden TS allowlist (cli/, mod.ts, lsp-server, *vscode*, deno-*) (#9)
+hyperpolymath/homebrew-tap	872bee64e50a68180f16bf7b776bdf9c2623b5ec	2026-10-23	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 3 updates (#48)
+stuff-of-awe/awesome-agda	72b4e9aa0cb7374f532dfb6b1c617b23b8c2eb05	2026-10-01	.github/workflows/secret-scanner.yml	chore	ci(secret-scan): rename caller job key secret-scan -> scan (D243) (#8)
+metadatastician/cerro-torre	c5413bcfd5a84ce8ea7d08ffb95fd1d61bc4b07b	2026-06-02	.github/workflows/hypatia-scan.yml	chore	chore(license): flip 835 PMPL→MPL-2.0 SPDX stamps (Phase 1 — root + safe subdirs) (#86)
+hyperpolymath/bgp-backbone-lab	6b5219a61e9f5c80b8dafeaad3d77825f8eb45df	2026-06-26	.github/workflows/push-email-notify.yml	chore	chore(deps): bump dawidd6/action-send-mail from 6e502825a508b867ab2954ad6343b68787624c01 to 994f270325d4f7257aff241a35488ef54ba364a4 (#61)
+hyperpolymath/llm-grace	d41cf58501cee0daa30d85f1f549c0dc70d2a652	2026-11-23	.github/workflows/scorecard-enforcer.yml	chore	build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 in the actions group (#113)
+hyperpolymath/civic-connect	d1f711d4121aa4f53733f79881fb3d361e6fbe4c	2026-08-06	.github/workflows/scorecard.yml	chore	chore(ci): make Scorecard periodic, not per-push (#75)
+catachresis-colloquium/project-ovine	c22f728be8b0283f44d6763aee28b95bd7808949	2026-09-25	.github/workflows/codeql.yml	chore	chore(deps): Bump the actions group across 1 directory with 2 updates (#29)
+hyperpolymath/echobox	070ebac833ab8e482b46faee32c9cfed2e4b370d	2026-07-19	.github/workflows/pages.yml	chore	ci: deploy docs via Ddraig SSG (#1)
+hyperpolymath/flat-mate	ca403367d187981253ca35a051a9dc335c8390b5	2026-11-06	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.39.1 to 4.39.2 in the actions group (#68)
+hyperpolymath/absolute-zero	8fefeff74220389c34e5f15f8d0946ad1f6775b5	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#6)
+hyperpolymath/stateful-artefacts	1a2d7f2d12fc18d9a9e896d68a16f932d2e2f9b4	2026-09-21	.github/workflows/main-estate-audit.yml	chore	refactor: rename Hexadeca → unified-api-adapter (estate-wide) (#61)
+hyperpolymath/volumod	49a15dfb25d2e7f017d8bb46497efda93c17be00	2026-01-03	.github/workflows/mirror.yml	chore	build(deps): bump dtolnay/rust-toolchain from 56f84321dbccf38fb67ce29ab63e4754056677e0 to f7ccc83f9ed1e5b9c81d8a67d7ad1a747e22a561 (#10)
+hyperpolymath/polyglot-i18n	b74e4b310be52e19756ec3093fd3700233358aa4	2026-01-17	.github/workflows/codeql.yml	chore	chore: remove mismatched CI/CD workflows
+hyperpolymath/julianiser	361fef82161e24721ca17afbb74c7f4c0b06114b	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#19)
+hyperpolymath/neural-foundations	d00196e94ee146e91f941fd1881406309e835658	2026-02-01	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump actions/github-script from 7.0.1 to 8.0.0
+metadatastician/first-post	4f86fc65ef8d2fda6893f6c7e10a6d6f0010c3b6	2026-10-29	.github/workflows/codeql.yml	chore	build(deps): bump the actions group with 2 updates (#28)
+hyperpolymath/metadata-grammar	98c0242bb7cb7beaab23f02c452f0a55ef1116b5	2026-04-05	.github/workflows/dogfood-gate.yml	chore	refactor(rename): VQL → VCL + verisimdb → verisim
+hyperpolymath/PostDisciplinary.jl	dc3de215875ebae19a7268afa472b62a59adf4a6	2026-05-12	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#4)
+hyperpolymath/fireflag	0f91d2b14998e4b5b009deb1ebdaed392afdff80	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#42)
+hyperpolymath/php-aegis	4690e103b29f1a7ac8f1f4d3d624947abb81d5cf	2026-03-14	.github/workflows/workflow-linter.yml	chore	chore: RSR compliance — fix AGPL→PMPL SPDX headers in tests, workflows, and config
+hyperpolymath/cafescripto	1daa1fd3be658c85b6851d453b03fb1a206dfa87	2026-06-27	.github/workflows/governance.yml	chore	ci: refresh standards reusable pins to current HEAD (d7c2271) (#27)
+hyperpolymath/vocarium	de0af8a1c29a63ffc7971a8c7c8807f48ec0ca44	2026-08-22	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#22)
+hyperpolymath/QuantumCircuit.jl	6508c9cb221dd98186bd840fc0ecdb152698655c	2026-05-27	.github/workflows/hypatia-scan.yml	chore	ci(hypatia-scan): repin reusable to merge-commit SHA (#10)
+metadatastician/sim-public-relations	64162696e16777afb08997fb11245e15fd915ee2	2026-10-08	.github/workflows/sonarqube.yml	chore	build(deps): bump SonarSource/sonarqube-scan-action from 8.2.2 to 8.3.0 in the actions group (#35)
+metadatastician/standards	fef9a0b555a3188f5e98a6bac4bab14a22dd2e6c	2026-05-30	.github/workflows/governance-reusable.yml	chore	ci(governance): pass `--no-lock` to deno run for check-ts-allowlist (closes #294) (#298)
+hyperpolymath/empty-linter	96cc4ec1c3246e8a8488169f436efdf35d5f2756	2026-05-16	.github/workflows/dogfood-gate.yml	chore	chore(ci): bump k9/a2ml validate-action pins to current main (#3)
+hyperpolymath/kategoria	99ff77d59d3381912bd3ef1b03de9b87de2e1dc2	2026-09-19	.github/workflows/rhodibot.yml	chore	ci(rhodibot): switch to the report-only canary (standards#759) (#68)
+catachresis-colloquium/pow-the-game	624854a0f2f7b828fad3d16ae18ff7d5c8ebbcbd	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#44)
+hyperpolymath/qubes-sdp	af0b8b2267204ab12e4b2494c51ce64b766e152f	2026-05-27	.github/workflows/mirror.yml	chore	chore(ci): replace mirror.yml with reusable wrapper (#13)
+hyperpolymath/mathesis	78bb4209127355667d62dc778c270208a0065e30	2026-11-11	.github/workflows/proven-tests.yml	chore	refactor(atlas): move the census, claims and views under docs/atlas (WO 2.3)
+hyperpolymath/InvestigativeJournalism.jl	73b1354b94e72c76e84d94f0d0bf31ba532fcdc5	2026-07-09	.github/workflows/secret-scanner.yml	chore	ci: Secret Scanner caller must grant the reusable's job permissions (#39)
+hyperpolymath/dicti0nary-attack	ac61a5d502a4dbb85bd2db741662c1e9504df469	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#39)
+hyperpolymath/phronesiser	864b8f39d83a4b0516683a9f924ffe65da14fda0	2026-05-13	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#7)
+hyperpolymath/neural-foundations	705d9e62c15de128942d7adf5f0d35b52d4d5010	2026-05-27	.github/workflows/mirror.yml	chore	chore(ci): replace mirror.yml with reusable wrapper (#61)
+hyperpolymath/empty-linter	bff2df1b6c1e97127518da02e09a276acc47f820	2026-05-26	.github/workflows/hypatia-scan.yml	chore	chore(ci): convert hypatia-scan.yml to wrapper of standards reusable (#11)
+hyperpolymath/social-media-tools	73b35a49d18d814d1aaa8d389215da088f978c45	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#9)
+hyperpolymath/im-docs	90c444538f90c9f2a663a836e320472d0ce7fe96	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#10)
+hyperpolymath/ipv6-only	277f34b69ab991a73cb6abed7c124a1b2ca230b0	2025-12-15	.github/workflows/comprehensive-quality.yml	chore	chore: remove .github/workflows/comprehensive-quality.yml
+hyperpolymath/bebop-ffi	1b88e4411fe9fd7ddddbe597c87f0eb4e06ea48a	2026-05-15	.github/workflows/jekyll.yml	chore	build(deps): Bump ruby/setup-ruby in the actions group (#9)
+hyperpolymath/bitfuckit	bcf1650482bdb5c5b8d0a61d96a629464cf9b7f6	2026-08-23	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump actions/github-script from 8.0.0 to 9.0.0 (#42)
+hyperpolymath/ipfs-overlay	5aec2499ba0770260ece92bfdb1be417d76f2b6a	2026-05-22	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump actions/github-script from 8.0.0 to 9.0.0 (#67)
+catachresis-colloquium/First-Post	7060e16b35577b6175003bc5f073694d98b562dd	2026-10-08	.github/workflows/sonarqube.yml	chore	chore(deps): bump SonarSource/sonarqube-scan-action from 8.2.2 to 8.3.0 in the actions group (#30)
+hyperpolymath/polyglot-i18n	4e2fea53a309b63ac664d538b87d5a15e7221452	2026-07-19	.github/workflows/pages.yml	chore	ci: deploy docs via Ddraig SSG (#66)
+hyperpolymath/gitbot-fleet	418ba766c688ce7a8fc31feabcce692284340076	2026-10-25	.github/workflows/panicbot-sweep.yml	chore	chore(deps): bump Swatinem/rust-cache from 2.9.2 to 2.9.3 in the actions group (#617)
+hyperpolymath/natsci-studio	03ee7e159d0961b806b738bf4e3736c722ed4f5a	2026-10-24	.github/workflows/codeql.yml	chore	chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.1 in the actions group (#110)
+hyperpolymath/double-track-browser	4505f1e41398873d40e8a96af5948fda2cbec187	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): TS check reads .claude/CLAUDE.md exemption table (#12)
+hyperpolymath/protocol-squisher	82d11baf4f3d98e61fab8545c02b3798628ce98b	2026-09-04	.github/workflows/push-email-notify.yml	chore	chore(ci): repoint push-email-notify to smtp-notify-action (#106)
+hyperpolymath/gitbot-fleet	0f9cd873a844370c1cf9fd2f2e90a012c11236c2	2026-06-21	.github/workflows/rust.yml	chore	ci(rust): add build/test/clippy gate; make crates clippy-clean (#300)
+metadatastician/gossamer	f0279834d675d7e0fca4aaf98b3af3b48d52af6b	2026-07-11	.github/workflows/eph-linearity.yml	chore	docs: migrate namespace hyperpolymath/gossamer -> metadatastician/gossamer (208 refs, 47 files) (#109)
+hyperpolymath/preference-injector	4af41f502b9217df322ca56e738524fa09c20e12	2026-07-19	.github/workflows/pages.yml	chore	ci: deploy docs via Ddraig SSG (#48)
+hyperpolymath/hypatia	321c4947b66c8a9c687ea617a4bbcc318710e715	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): fix top-level dir + benchmark/lsp filename matching (#205)
+hyperpolymath/safe-brute-force	42084d0a0370d82f4a1baeb1fa2aac300c4142de	2026-09-27	.github/workflows/codeql.yml	chore	build(deps): Bump the actions group with 2 updates (#92)
+hyperpolymath/JuliaPackageSpitter.jl	0eb23cce0e1d7e6591edd3b7ddcbe60be3c88378	2026-05-26	.github/workflows/mirror.yml	chore	chore(ci): replace mirror.yml with reusable wrapper (#16)
+hyperpolymath/php-aegis	d796ab6e6fc50284e80e73c1c8bbe5ba4c720022	2026-06-13	.github/workflows/php-security.yml	chore	ci: cut Actions burn — scope push triggers + concurrency-cancel
+hyperpolymath/nextgen-languages	5e95b523154dfe00b799c359262b4a354814a5b2	2026-08-07	.github/workflows/scorecard.yml	chore	chore(ci): make Scorecard periodic, not per-push (#135)
+hyperpolymath/AcceleratorGate.jl	12a2ba3979fff8abeea0f3abeaef83c0186ea069	2026-06-11	.github/workflows/governance.yml	chore	ci: fix CI/CD configuration (campaigns C001-C005)
+hyperpolymath/twingate-helm-deploy	c5f3fa326b8367e477fae14460ee1c60444f372e	2026-03-06	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump erlef/setup-beam from 1.20.4 to 1.21.0 (#30)
+hyperpolymath/raze-tui	acf1243abc1481321d08272ceb3edc9ff1b75cda	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): allowlist legit TS bridge/adapter paths (#42)
+hyperpolymath/polyglot-formalisms-gleam	17212db08e25f2818ac3731a020eaf88738a8ec1	2026-07-09	.github/workflows/secret-scanner.yml	chore	ci: Secret Scanner caller must grant the reusable's job permissions (#29)
+hyperpolymath/maa-framework	dd233b7919d6a7d224184401bb851098e533b71f	2026-09-28	.github/workflows/codeql.yml	chore	build(deps): bump the github-actions group with 2 updates (#237)
+hyperpolymath/bofig	56ab874e8c6df2a76617d82bda196e75bd6b9ce6	2026-05-26	.github/workflows/mirror.yml	chore	chore(ci): replace mirror.yml with reusable wrapper (#84)
+hyperpolymath/affinescript-vite	d9dcf8df77e4729c1eb3a41b12af3ac2095388b2	2026-09-19	.github/workflows/rhodibot.yml	chore	ci(rhodibot): switch to the report-only canary (standards#759) (#37)
+hyperpolymath/nextgen-languages	005c7694d8a433c42340bac83572efbf90cd1fd4	2026-05-30	.github/workflows/scorecard.yml	chore	ci(scorecard): add job-level permissions for reusable workflow (#60)
+hyperpolymath/deed-core	e81267d28860d46de6fa0bdc3aef9aa49853bab4	2026-05-18	.github/workflows/hypatia-scan.yml	chore	ci: fix unresolvable setup-beam pins in 21 hypatia-scan.yml (Refs #64) (#75)
+hyperpolymath/deed-ecosystem	71235dd5c0d0eef989a8f2863d441a44fee21c42	2026-06-27	.github/workflows/anchor-drift.yml	chore	ci(anchor-drift): full submodule fetch so non-tip pins resolve (#14)
+metadatastician/standards	70f761382f9cf11bd9229c3f2360207df634eac6	2026-07-19	.github/workflows/pages.yml	chore	ci: deploy docs via Ddraig SSG (#503)
+hyperpolymath/phronesis	b5a092389dd18cbac169e5bcbc8d6d51607f1e2c	2026-04-17	.github/workflows/dependabot-automerge.yml	chore	ci: restore Dependabot security path + wire auto-merge
+hyperpolymath/modshells	8f3e0ca4aa18b2e252a98d1d3da6bf5b25aec38f	2026-08-31	.github/workflows/codeql.yml	chore	chore(deps): Bump the actions group with 2 updates (#107)
+hyperpolymath/otpiser	3ebfb836af7512b67c2b316ca2b7d96458399a88	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#14)
+hyperpolymath/valence-shell	6812fbcdf8a7e734d1638dcd34e7065dc97f5fa1	2026-03-29	.github/workflows/casket-pages.yml	chore	chore(deps): bump the actions group with 2 updates (#11)
+hyperpolymath/kea	9a49a689c08d7d7151953570688133a2b77c6168	2026-09-08	.github/workflows/governance.yml	chore	chore(ci): bump governance-reusable pin to standards main (#56)
+hyperpolymath/januskey	98176efb6255f6fe26177014ad175bf3836ffe8d	2026-05-16	.github/workflows/dogfood-gate.yml	chore	chore(ci): bump k9/a2ml validate-action pins to current main (#28)
+hyperpolymath/robodog-defensive-systems-lab	4c9c31c326708fdacb35d568fde7ce678af15762	2026-03-23	.github/workflows/boj-build.yml	chore	chore(deps): bump actions/checkout from 4 to 6 (#43)
+hyperpolymath/laniakea	e350b89923ef0b9f8c0fc7677db8c1361a626c89	2026-09-20	.github/workflows/ci.yml	chore	chore(ci): remove dead Codecov upload steps + lock pins (#87)
+catachresis-colloquium/blue-screen-of-app	54e1b4f1c329cb11d72a822e639b81fcf1cb25c1	2026-10-03	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.38.1 to 4.38.2 in the actions group (#91)
+hyperpolymath/iseriser	21a339e2678d4fbe55a4204cc5d1e4b1d0703912	2026-09-21	.github/workflows/hypatia-scan.yml	chore	ci(hypatia): standardise the wrapper caller id to the canonical `hypatia` (#123)
+hyperpolymath/canonry	690c71a2b440d81294392b6a1bc4e613b65fd6be	2026-11-15	.github/workflows/canonry.yml	chore	ci: gate the Agda proofs
+hyperpolymath/modshells	543593405f718728a49c50a399ca902ee3c2751b	2026-06-14	.github/workflows/ada.yml	chore	ci(ada): build with gnatmake (gprbuild lacks compiler config on CI) (#68)
+hyperpolymath/network-dashboard	12c905bee237588df6f44c9d670afdb45dfe0e97	2026-06-08	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.35.5 to 4.36.2 (#56)
+hyperpolymath/refugia	2017fbc54787092a3093592ae117c1253f64ec8d	2026-05-16	.github/workflows/dogfood-gate.yml	chore	chore(ci): bump k9/a2ml validate-action pins to current main (#7)
+hyperpolymath/echidna	e419d3e551c847ca7b10576df165fa0148a538c5	2026-07-27	.github/workflows/dogfood-gate.yml	chore	ci: vendor validation scripts and remove remote action pins
+hyperpolymath/empty-linter	7f3ad55e7897defe89185148540f9048b13052be	2026-05-13	.github/workflows/hypatia-scan.yml	chore	ci: bump actions/upload-artifact SHA to current v4 (#2)
+metadatastician/stapeln	dc2ce119c30a501a46a7a5c8fe47acb713b807f7	2026-05-19	.github/workflows/spark-theatre-gate.yml	chore	ci(spark): adopt estate SPARK Theatre Gate (standards#135) (#57)
+catachresis-colloquium/blue-screen-of-app	0a670b9d006743eef95588c45ffcf2c8fdc784f9	2026-05-30	.github/workflows/hypatia-scan.yml	chore	ci: repin orphan reusable SHAs (97df7621/4fdf4314 → live) (#31)
+catachresis-colloquium/thejeffparadox	1fbddb3078f0e59d564631268bd75202233dd00c	2026-05-27	.github/workflows/scorecard.yml	chore	chore(ci): replace scorecard.yml with reusable wrapper (#38)
+hyperpolymath/reasonably-good-token-vault	2a279492fba949ca01211558613cb4e133e66d89	2026-05-12	.github/workflows/secret-scanner.yml	chore	ci(secret-scanner): drop duplicate --fail from trufflehog extra_args (#47)
+hyperpolymath/hypatia	9642a950f42ddedcc41c3c914c2d1df46fc439dc	2026-11-05	.github/workflows/ci.yml	chore	ci: count the KYAML gate only when it succeeded
+hyperpolymath/bebop-ffi	df6fb40ba169af0db711eeb2a29f3b32b2a22ef1	2026-08-06	.github/workflows/scorecard.yml	chore	chore(ci): make Scorecard periodic, not per-push (#56)
+hyperpolymath/robodog-defensive-systems-lab	44b233f8c0a06b1e47607638e4e0745d723e3c68	2026-03-12	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump erlef/setup-beam from 1.21.0 to 1.22.0
+hyperpolymath/ephapax	82d709991328a7bd2b0775f01e7d3e3259fdd2d3	2026-08-31	.github/workflows/codeql.yml	chore	build(deps): bump github/codeql-action from 4.37.8 to 4.37.9 in the actions group (#382)
+hyperpolymath/claude-gecko-browser-extension	c9eb1fac6aeb5724f9c68a4913f8562bd8f3696b	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): TS check reads .claude/CLAUDE.md exemption table (#9)
+hyperpolymath/project-wharf	a0df7bdf35bdd220c53d519e464759795b5dd0d8	2026-05-27	.github/workflows/hypatia-scan.yml	chore	ci(hypatia-scan): repin reusable to merge-commit SHA (orphan-SHA fix) (#42)
+hyperpolymath/maa-framework	7727db300706d376fb85f1caa3566bb3133f177f	2026-05-27	.github/workflows/scorecard.yml	chore	chore(ci): replace scorecard.yml with reusable wrapper (#80)
+hyperpolymath/heterogenous-mobile-computing	5962a097e33f33822febe9561779fda1b8d31a1d	2026-05-03	.github/workflows/rsr-antipattern.yml	chore	ci(antipattern): broaden TS allowlist v2 (#13)
+metadatastician/burble	2556797c6409e1d8b58ed6a3ea4040ae7e2c55ef	2026-05-27	.github/workflows/scorecard.yml	chore	chore(ci): replace scorecard.yml with reusable wrapper (#98)
+hyperpolymath/live-files	ec8ba35e1a1e364a952e835cb2d19d850552b4af	2026-10-01	.github/workflows/secret-scanner.yml	chore	ci(secret-scan): canonical estate scanner caller, key scan (D243) (#61)
+hyperpolymath/rsr-template-repo	0823818d62112d422f4425c68245574f90b586ab	2026-05-30	.github/workflows/scorecard-enforcer.yml	chore	ci(scorecard-enforcer): split score-threshold from publish job (OSSF run-step ban) (#84)
+hyperpolymath/ambientops	f3bec4b65ac7d2ff392b044311852674a72d3c18	2026-05-14	.github/workflows/hypatia-scan.yml	chore	ci(workflow): adopt hardened hypatia-scan from hyperpolymath/hypatia#237 (#37)
+hyperpolymath/recon-silly-ation	58d7350c627e743c8cd69d68c3ad8b3c83272889	2026-10-25	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.39.0 to 4.39.1 in the actions group (#72)
+hyperpolymath/halideiser	8bdc87679f5183d145a565599a066bfd33ff5353	2026-10-23	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.38.3 to 4.39.0 in the actions group (#82)
+hyperpolymath/unified-dataset-vocab	1b56f7867c65b61cc29beb9c136f6ec3c988a064	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#18)
+hyperpolymath/manifesto	78d73f87afcc64f244f56eee7776f2cfec3e1f44	2026-05-30	.github/workflows/scorecard-enforcer.yml	chore	ci(scorecard-enforcer): split score-threshold from publish job (#28)
+hyperpolymath/robodog-defensive-systems-lab	2dc0533205b55974a94a4d3d8d6405975f858455	2026-07-15	.github/workflows/dogfood-gate.yml	chore	chore(deps): bump hyperpolymath/k9-validate-action from 2d96f43c538964b097d159ed3a56ba5b5ceca227 to 7c3c0e9fa5165626e74ecce78109b3295b798b92 (#101)
+hyperpolymath/raze-tui	fc88012f46229c130a622c74f9720a0213f381b5	2026-02-23	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump actions/github-script from 7.0.1 to 8.0.0 (#15)
+hyperpolymath/rrecord-verity	4e18d79af1181dd6f86bcce5b2f5f8dadfb0e1d7	2026-05-12	.github/workflows/secret-scanner.yml	chore	ci(secret-scanner): drop duplicate --fail from trufflehog extra_args (#58)
+hyperpolymath/coq-jr	ed67a16b1dedecda82ff61df466b6269494ab704	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#37)
+hyperpolymath/universal-extension-format	7afb7e48f87df2532c453cd0061de7a2b1c89c11	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#26)
+hyperpolymath/idrisiser	535f3c0debdff35f59436aba00369f40b14d91c4	2026-10-09	.github/workflows/push-email-notify.yml	chore	chore(deps): bump hyperpolymath/smtp-notify-action from 0.3.0 to 0.5.0 in the actions group (#90)
+hyperpolymath/echidna	6fb5bd37896f8bb72c85138c997f74a8d4fb87d8	2026-06-01	.github/workflows/dogfood-gate.yml	chore	ci: bump a2ml-validate-action to 6bff6ec (s-expression form support) (#199)
+hyperpolymath/patallm-gallery	427672ef9099890653ac3be045923213e0eb094f	2025-12-27	.github/workflows/codeql-analysis.yml	chore	chore: remove duplicate CodeQL workflow (keep codeql.yml)
+hyperpolymath/ssg-collection	54696a2d078817d3e7e8c6f020f671ac6d8f758e	2026-09-25	.github/workflows/casket-pages.yml	chore	chore(deps): bump haskell-actions/setup from 2.12.0 to 2.12.1 in the actions group (#64)
+hyperpolymath/robot-vacuum-cleaner	a0a559b37da33b96f937c364b4e6ae170a7d9d55	2026-01-22	.github/workflows/rsr-antipattern.yml	chore	chore: fix license headers to PMPL-1.0-or-later
+hyperpolymath/robodog-defensive-systems-lab	f034b0b1809f517eeb22202acb9def42a0ccb247	2026-07-05	.github/workflows/push-email-notify.yml	chore	chore(deps): bump dawidd6/action-send-mail from 6e502825a508b867ab2954ad6343b68787624c01 to c50dc4cc848ade21f848990889906d804fae78c5 (#91)
+hyperpolymath/bgp-backbone-lab	404c0b7e79d37f181ad67ae828c6de23f16bb89a	2026-04-16	.github/workflows/hypatia-scan.yml	chore	chore(deps): bump actions/github-script from 7.0.1 to 9.0.0
+hyperpolymath/oblibeny	826709019f5dd93431edea313fc80b158c46e805	2026-07-04	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action/analyze from 4.36.2 to 4.36.3 (#89)
+hyperpolymath/dictask	960dd682cd31897e0117c06855d4d2630ba69ac8	2026-04-04	.github/workflows/dogfood-gate.yml	chore	ci: deploy dogfood-gate, fix hypatia-scan, add pre-commit hooks
+hyperpolymath/rpa-elysium	39d5a57175a6c837ab5a5dee2647d006016b7f6e	2026-09-21	.github/workflows/hypatia-scan.yml	chore	ci(hypatia): standardise the wrapper caller id to the canonical `hypatia` (#129)
+hyperpolymath/palimpsest-license	e7e02710a76bf1a424d336b87272f5b73abdbfb1	2026-06-26	.github/workflows/publish-image.yml	chore	ci: publish documentation image to GHCR and fix the Containerfile (#116)
+metadatastician/svalinn	00a9a104fb7df8959fff83a23fd04818805884ee	2026-08-03	.github/workflows/codeql.yml	chore	chore(hygiene): remove conflicting CodeQL workflow; restore SPDX header and guix.scm (#18)
+hyperpolymath/session-sentinel	27a39693c0fc75d9dbe9f7d98b82a1b6655e2443	2026-05-26	.github/workflows/hypatia-scan.yml	chore	chore(ci): convert hypatia-scan.yml to wrapper of standards reusable (#15)
+hyperpolymath/explore	17a6f7d5b98c86154c9a149fc8e2c95b17837ed6	2026-04-06	.github/workflows/test.yml	chore	chore(deps): bump actions/cache from 4 to 5
+hyperpolymath/network-ambulance	d0498ca5fe45ce9417dcc5ebefa749912330530e	2026-06-24	.github/workflows/push-email-notify.yml	chore	chore(ci): add dormant push-email notification workflow (#31)
+hyperpolymath/rsr-template-repo	5f3fbacc02c7727975738d04b78120f0b1edd5dd	2026-08-24	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.37.7 to 4.37.8 in the actions group (#40)
+hyperpolymath/JuliaPackageSpitter.jl	c054242447f3cc021d572fc2b9e862dd9c642b9c	2026-09-19	.github/workflows/casket-pages.yml	chore	chore(pages): publish the canonical www bundle (#57)
+hyperpolymath/laminar	559a311fcd1ad262af907bfbbaeb3a83de2949ca	2026-05-30	.github/workflows/hypatia-scan.yml	chore	ci: repin orphan reusable SHAs (97df7621/4fdf4314 → live) (#39)
+hyperpolymath/vexometer	8dc873a117c75a046caef83a5c3c883cbb240be4	2026-09-22	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 3 updates (#91)
+hyperpolymath/chapeliser	4f00605338d9075d47fd3d7f87f6a2b4344b91fb	2026-05-27	.github/workflows/secret-scanner.yml	chore	chore(ci): replace secret-scanner.yml with reusable wrapper (#15)
+hyperpolymath/cloud-sync-tuner	2f0874354efc529d4a4e14c4eb84a4d19345e127	2026-10-08	.github/workflows/push-email-notify.yml	chore	chore(deps): bump hyperpolymath/smtp-notify-action from 0.3.0 to 0.5.0 in the actions group (#70)
+catachresis-colloquium/proof-of-work	8c58da614fc8b8cd9c02404cd0971bdba6e7d6c6	2025-12-12	.github/workflows/npm-bun-blocker.yml	chore	chore: Add RSR npm/bun blocker and policy
+hyperpolymath/ochrance	96b91ebf06bb581d025b76a3491a17a92d881c7e	2026-11-13	.github/workflows/codeql.yml	chore	chore(deps): bump the actions group with 2 updates (#128)
+hyperpolymath/hypatia	c5b0a9efd44fb072ded8895c9d37fb2dfaf6b9e7	2026-07-08	.github/workflows/verify-proofs.yml	chore	chore(deps): bump actions/setup-java from 5.4.0 to 5.5.0 (#589)
+hyperpolymath/scaffoldia	c68aaada0dfa0067ded10d567632504a24b623ea	2026-10-25	.github/workflows/codeql.yml	chore	chore(deps): bump github/codeql-action from 4.39.0 to 4.39.1 in the actions group (#65)
+hyperpolymath/proven-cicd-and-workflows	8ba76f881de8dccae23ad0cb8da8d899c201ef5f	2026-11-13	.github/workflows/proven-lock-gate.yml	chore	ci: canary the stamped proven lock gate in this repository
+hyperpolymath/echidnabot	2335b0847f2d9da5cddb45588fb6d420d4cc0598	2025-12-17	.github/workflows/container.yml	feat	feat: add container build workflow
+metadatastician/standards	e35af17f72fb80f0c31ac213c952fe61baa4fd08	2026-11-14	.github/workflows/deed-conformance.yml	feat	feat(deed): DRAFT (rsr-scorecard …) clause for RSR scorecards (#1583)
+hyperpolymath/laniakea	7e81b084d89f78a8aae44f80e07ca27494d4a1b4	2026-01-29	.github/workflows/hypatia-scan.yml	feat	feat(ci): enable Hypatia scanning
+hyperpolymath/affinescript	74024c650cc8eb3b034b396992e849effab90031	2026-05-02	.github/workflows/ci.yml	feat	feat(faces): add Lucid + Cafe faces, unify on .affine + face pragma
+hyperpolymath/epistemic-types	57afadd30f9a5510c2c4ec96f08d79efcc06f023	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#15)
+hyperpolymath/secret-types	ce23012bc5426917c5eb6a9bd2ab11daf1b39765	2026-11-13	.github/workflows/proofs.yml	feat	feat(receipt): inputs digests, axioms and the echo 7dfeab2 -> 292d566 (PROOF-POLICY 8.5.1 to 8.5.3) (#41)
+catachresis-colloquium/proof-of-work	141b3be8e6334df5dc9224b14001e7dbff16b651	2025-12-13	.github/workflows/mirror.yml	feat	feat: Switch mirror workflow to SSH
+hyperpolymath/git-reticulator	6316bf2bd6d7af33322567c91283c660ed10a7b9	2026-06-04	.github/workflows/spark-theatre-gate.yml	feat	feat: Rust reference lattice core + verisim store + Rust/SPARK compliance (#26)
+hyperpolymath/Cliometrics.jl	1e1b94c05a233bbf2f1743180dafbe0dccbfdb56	2026-06-15	.github/workflows/ci.yml	feat	feat(ci): vendor AcceleratorGate stub to keep coprocessor layer wired
+catachresis-colloquium/Cytoville	2c6afad9ff7566d0dad966118ece96b9356d0483	2026-09-03	.github/workflows/estate-rules.yml	feat	feat(ci): add an AsciiDoc render gate that can actually fail (#68)
+catachresis-colloquium/Cytoville	39927b38c2981bd9ced2bd12301e8d07431047d5	2026-09-19	.github/workflows/dogfood-gate.yml	feat	feat(dogfood): the oracle scores its own source repo in CI (#175)
+metadatastician/standards	4a3f5000280237246be280f65fba32a2a6426eba	2026-11-12	.github/workflows/governance-reusable.yml	feat	feat(governance): fail a pull request that adds an A2ML file (#1488)
+hyperpolymath/proven-cicd-and-workflows	e2fa5c804b0d5961f9eaac9bdd78ac0faedd3409	2026-11-14	.github/workflows/code-hygiene-self-test.yml	feat	feat(pins): toolchain pins in one file, with a conformance test and mutants
+metadatastician/standards	dbfd66193dc00fd27cdab050442625574f9119a5	2026-07-21	.github/workflows/governance-reusable.yml	feat	feat(governance): promote the docs + package-policy gates from theatre to real (#505) (#513)
+hyperpolymath/trope-checker	39ab93cc94e075606e7fd25a54ae6917820f141a	2026-07-28	.github/workflows/proofs.yml	feat	feat(ci): enforce the proof claims that can be enforced today (#50)
+hyperpolymath/feedback-o-tron	45c810a285c562bb241cf51ac399f4ae13c3fbc4	2026-04-04	.github/workflows/dogfood-gate.yml	feat	feat: add soft Groove manifest with passive mode and dogfood-feedback capability
+metadatastician/standards	e2a03dc913e1029c6ef90ad0a9432838d197ee49	2026-11-11	.github/workflows/echidna-verify.yml	feat	feat(k9): prove the Hunt gate in Idris2 and check both Nickel copies on every input; ultraplan v0.3.3 proof review (#1452)
+hyperpolymath/echobox	35143b7753ae029d3ea750490489c2dc8a209f42	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#8)
+hyperpolymath/chora-registry	f986e421587e82f042c759174c292e215d7c291d	2026-09-21	.github/workflows/wiki-sync.yml	feat	feat(wiki): publish docs/wikis to the forge wiki on main (#91)
+hyperpolymath/tangle	12a32ce5a822c210367bcd6cd6f4c17cd9f78dd5	2026-07-29	.github/workflows/ocaml-ci.yml	feat	feat(ci): gate the runnable corpus — examples/ and conformance/ (#89)
+catachresis-colloquium/Cytoville	2464efc9295a141796a82ddb8cd58f45fa1290a3	2026-03-21	.github/workflows/static-analysis-gate.yml	feat	feat(template): add Patch Bridge CVE triage as Job 3 in static-analysis-gate
+hyperpolymath/nexia-list	56ce0f7124d6966a302dfd1c1be7c1adcc3b0d68	2026-03-14	.github/workflows/mirror.yml	feat	feat: add mirror.yml workflow for GitLab/Bitbucket mirroring
+hyperpolymath/typell	66f89a8d145d4980ff1ee80cdeb9f6b15a8597af	2026-07-27	.github/workflows/proof-gate.yml	feat	feat: kategoria bridge — conformance suite, real proof gate, ABI proofs completed (#39)
+hyperpolymath/echidnabot	fc4f05957d7082816e37fb6d002650b521a6a3bc	2026-01-29	.github/workflows/hypatia-scan.yml	feat	feat(ci): enable Hypatia neurosymbolic security scanning
+hyperpolymath/echidna	687779bbaa358bbb81bfd4ced0d1278a41e32401	2026-03-24	.github/workflows/agda-meta-checker.yml	feat	feat: add Agda meta-checker formally verifying trust pipeline
+hyperpolymath/gitbot-fleet	f021f4a3484f2179be9ccdaa46c8f2d0e9e76c12	2026-06-03	.github/workflows/inbox-steward.yml	feat	feat(inbox-steward): add automated PR processing workflow
+hyperpolymath/verisimdb	2c29af4d58c024c09689465d034ff09231ec6a07	2026-07-28	.github/workflows/coq-build.yml	feat	feat(formal): discharge optimize_is_permutation — axiom to theorem, in both modules (#206)
+hyperpolymath/echidna	9a4aeebf70839df21195e0386d6ff5feb903f638	2026-04-19	.github/workflows/live-provers.yml	feat	feat(ci): L3 Wave-2 — wire idris2/isabelle/dafny/fstar/tlaps + fstar+tlaps tests
+hyperpolymath/boj-server	5769e98c0b7947739bbd6efc1f732f661bd6d7fe	2026-03-07	.github/workflows/zig-test.yml	feat	feat: complete Phases 2-4, readiness tests, benchmarks, CI pipeline
+hyperpolymath/KnotTheory.jl	bb435cbe1a0ff8a244720273d52f2ee128024d20	2026-06-25	.github/workflows/release.yml	feat	feat(ci): attest build provenance (#35)
+catachresis-colloquium/game-server-admin	89a5739beabc4d6041edd0587ace1d52de0e3ea7	2026-04-10	.github/workflows/cross-platform.yml	feat	feat: comprehensive improvements — Idris2 proofs, fuzz testing, CI, docs
+catachresis-colloquium/Cytoville	9f0cc37c55013d05e723019cb7c0a61d02d68357	2026-02-14	.github/workflows/release.yml	feat	feat: add governance, dev environment, release automation, and contributor tooling
+hyperpolymath/snifs	b0f204136901872344f326aed9b9cca5955a03ab	2026-05-23	.github/workflows/release.yml	feat	feat(security): fleet-wide workflow hardening (SHA pinning + permissions)
+hyperpolymath/rsr-template-repo	5776b042c59e0054fee82ac9135ab1657bbea5de	2026-08-28	.github/workflows/quality.yml	feat	feat(ci): gate shellcheck at error severity in the quality workflow (#44)
+metadatastician/standards	f6ebc5ec6ba5d7f79ce996bf74c5237481a2a2fb	2026-11-16	.github/workflows/proof-receipt-tools.yml	feat	feat(proof-receipt): shared receipt generator; wire the receipt tools' self-tests (#1620)
+metadatastician/standards	98f1d6436dd814e7584aa83e152b0c81df1a4c22	2026-11-05	.github/workflows/governance-reusable.yml	feat	feat(gates): read the deed profile through the validated AST (deed_lint.js --ast-json) (#1411)
+hyperpolymath/resource-algebra	d0b91211d3537924f2682e7fb47c9f14bd21138c	2026-10-14	.github/workflows/proofs.yml	feat	feat: MinMax instance and strict/lax morphisms between instances
+hyperpolymath/cyo	512a57d02157a372186f53bd1d8c02be2963f429	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#33)
+hyperpolymath/boj-server	ed08e355f82a679537c01480850b8c843ea3be7e	2026-05-18	.github/workflows/dogfood-gate.yml	feat	feat(cartridges): add k9iser-mcp — central K9 contract regeneration (#73)
+metadatastician/standards	e6b2884722350515934d443daf23442f2195796f	2026-05-26	.github/workflows/mirror-reusable.yml	feat	feat(governance): add mirror-reusable.yml — consolidate 289-repo mirror.yml drift (#187)
+hyperpolymath/verisimdb	afd7cf5db1e2d65bb6500b8aea05eb4f7f2762ee	2026-11-09	.github/workflows/coq-build.yml	feat	feat(formal): Recovery.v — squeakwell recovery kernel over Octad.v (R2/R3/R4/R9/R10)
+metadatastician/gossamer	8f374b8d173dfebc8ff50e3d54d4e1d39259d2e4	2026-03-30	.github/workflows/e2e.yml	feat	feat: add E2E + safety CI workflow for webview shell
+hyperpolymath/continuation-mesh	87b9ae8b561ce28989f972b09887788a4c7b8848	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#35)
+hyperpolymath/jtv-halting-islands-ct	0cbce0f7939e22d244cabcbb0d863fea2a9f434e	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#9)
+hyperpolymath/ephapax	a8acf4e433ba5b30087c6720106c7ce3666291a4	2026-02-07	.github/workflows/benchmark.yml	feat	feat: add comprehensive performance benchmark suite
+metadatastician/standards	4920a309d6dfe7b691367bb6f297255744bf53d4	2026-11-14	.github/workflows/deed-conformance.yml	feat	feat(deed): ECOSYSTEM.deed, the ecosystem descriptile (A7 M3); A7 v0.2.7 records J23 (#1548)
+hyperpolymath/veridical-simulation-core	ff352edba7ef220f3652a6a3570917b1ed1ad583	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#25)
+metadatastician/standards	e23bb022327c32995eb415991e7fefb5b26a6ec4	2026-08-25	.github/workflows/lockfile-drift-detect.yml	feat	feat(ci): detect lockfile version drift — the estate's recurring CI killer (#638)
+hyperpolymath/kaldor-iiot	a4a41e706e29416143ae82ad1846783fcf5618f4	2025-11-22	.github/workflows/ci-cd.yml	feat	feat: implement complete production-ready IIoT system
+hyperpolymath/ephapax	9ad51a7f2c59e064a55a9f2e346d79a8253013b9	2026-06-16	.github/workflows/rust-ci.yml	feat	feat(cli): always-on structural wasm self-validation + CI gate
+hyperpolymath/panic-attack	ab0633c77ca9427131bcefef3b189fe6ba6b1a46	2026-02-08	.github/workflows/scan-and-report.yml	feat	feat: add reusable scan-and-report workflow for verisimdb integration
+hyperpolymath/supernorma	a78c93d10a9d6d2b323b16ce85882dc460537656	2025-12-13	.github/workflows/semgrep.yml	feat	feat: add Semgrep SAST workflow for OpenSSF compliance
+hyperpolymath/ddraig-ssg	9f278a9730c505f7f478196eb93d269ef3167f19	2026-06-24	.github/workflows/ci.yml	feat	feat: O3 echo-types — proof-carrying accessibility attestation
+metadatastician/berry-blocks	5c250c87f611bc04212f9cef7228eee4c6b7a2aa	2026-10-05	.github/workflows/ci.yml	feat	feat: berry-blocks lab — plugin host, ProgBlocks as plugin #1, static vs enhanced (#1)
+hyperpolymath/bofj-kitt	29c419bec4ec567e9b018781cefc165d4b5fc677	2026-11-12	.github/workflows/estate-rules.yml	feat	feat(provers): doctor --json capability record and rendered session settings (E2, E3) (#110)
+metadatastician/cleave	09b3706bdd4c19fa780bfec6e7fc00add531e9df	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#23)
+hyperpolymath/proven	6d619b7348365e60c7e37f9b5068e8983ea76e1f	2026-06-04	.github/workflows/ocaml-ci.yml	feat	feat(ocaml-binding): stand up detachable CI + tests — binding-tier-1 (#157)
+hyperpolymath/accessibility-everywhere	2dece703ed22bd6da2ff3009753d072ed28ff47c	2025-11-22	.github/workflows/ci.yml	feat	feat: Achieve Platinum RSR compliance (96.8%)
+metadatastician/standards	4e29e5a6057062a5ff09f9d632390ebc6da46b71	2026-11-14	.github/workflows/apply-workflow-pins.yml	feat	feat(applier): apply-workflow-pins takes an `only` input (owner/name) for a one-repository pilot (#1572)
+hyperpolymath/proven-cicd-and-workflows	ba506b43c550893b94906912b95b8854fae984d4	2026-11-13	.github/workflows/assurance-kernel.yml	feat	feat: the stamped consumer gate for the proven lock kernel
+hyperpolymath/hypatia	3d6eb3b50170298a56ebc92719d9e7f2ed60db5f	2026-04-22	.github/workflows/build-gossamer-gui.yml	feat	feat(ui): migrate GUI from AffineScript to Ephapax/Gossamer (#177 sca… (#179)
+hyperpolymath/proven-cicd-and-workflows	e41c39fb1c9a514f07e8f5097d7b95724133b61a	2026-11-21	.github/workflows/rust-ci.yml	feat	feat(rust-ci): apt_packages input to install system build tools (#160)
+metadatastician/marid	adccbd357f2d09d7c4db5fb4ea399f593163c621	2026-09-19	.github/workflows/julia-ci.yml	feat	feat: add capability spec emitter, Podman compose guide, and gateway sidecar
+hyperpolymath/proven-servers	f66bb48e76c414e2a352f9fc4db42f347c7bd020	2026-03-30	.github/workflows/e2e.yml	feat	feat: add E2E + safety + bench CI workflow
+catachresis-colloquium/airborne-submarine-squadron	636de9e7bb19401f043ad8e9bd371971dcfda20b	2026-04-16	.github/workflows/build-chain.yml	feat	feat: v2.1 Customization Layer + v3.0 deployment groundwork (#4)
+hyperpolymath/proven-cicd-and-workflows	b2a8507bc4b45b32f46bd68ee5ae1e1c5d28090f	2026-09-21	.github/workflows/main-estate-audit.yml	feat	feat(actions): add zig-unified-api-adapter-check alongside zig-hexadeca-check (expand phase) (#26)
+hyperpolymath/gitbot-fleet	700d14ccac3352b6f6f94e83e12b1491ff864cfd	2026-04-04	.github/workflows/panicbot-sweep.yml	feat	feat: add Elixir actuation scripts + sync learning outcomes and finishingbot updates
+metadatastician/standards	56b767ff3f70ea5427900c37659b0ea94eb49628	2026-10-01	.github/workflows/dependabot-lock-regen.yml	feat	feat(lock): regenerate actions.lock on Dependabot PRs estate-wide (#1123)
+metadatastician/standards	dd9f1ad5b914d795335486654d03a29fcd518ad2	2026-11-12	.github/workflows/apply-workflow-pins.yml	feat	feat(applier): --ensure-squabbler; relock fills blind entries and repairs poisoned leaves; limit counts PRs (#1497)
+hyperpolymath/hypatia	5a246f4ee93dae1ee1cea9679c2e0fdf3b9edabb	2026-01-29	.github/workflows/hypatia-scan-template.yml	feat	feat(ci): enable finding submission in hypatia-scan template
+metadatastician/hvn-dehallucinator	461a58e89946eed696be1327eb695b39ab3d47a1	2026-10-14	.github/workflows/proof-kernel.yml	feat	feat(proofs): Fibre.agda + Agda kernel gate — COMPLETE needs a measured case (HDH-01 · D) (#31)
+hyperpolymath/hypatia	b2a709e19df26d8e3ba6c3a2c21995b600f36bb5	2026-03-30	.github/workflows/hypatia-scan.yml	feat	feat(v1.1): complete scanner gap closure — tests, CLI wiring, CI hardening
+catachresis-colloquium/universal-modding-studio	e371e658d7b10664a7a4db0e460d362d0f5c0fd3	2026-08-30	.github/workflows/idris-ci.yml	feat	feat(abi): refine semantic values before admission
+metadatastician/metadatastician-governance	e5006cc08ef90cf0a3c8a278e4f95ee6b2b7d874	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#16)
+hyperpolymath/tropical-types	2e35229169a6baa95fc930ddff1dad8c2ebd77ea	2026-06-13	.github/workflows/lean.yml	feat	feat(lean4): bridge the original twins onto the resource-grade axis (#19)
+hyperpolymath/boj-server	e07a8fa5b68620c8ec350db8118e93ada6ac50cc	2026-03-18	.github/workflows/zig-test.yml	feat	feat(boj): align CapabilityDomain with 17-cartridge matrix and add V-lang CI check
+hyperpolymath/echidna	7c02c2eaa179d8460def77c228a42f777532b68e	2026-04-27	.github/workflows/formal-verification.yml	feat	feat(spark): Stage 8c — live Creusot contracts + weighted_rank + CI (PO-P1..P8)
+hyperpolymath/rsr-template-repo	ac23df7f6bc73c02c72d3008be883f29d8ad3010	2026-06-25	.github/workflows/release.yml	feat	feat(release): native build-provenance attestation (replaces SLSA stub) (#121)
+hyperpolymath/vcs-ircd	42450ba4993f3bc368bd57d20f6dc5d043e91312	2026-06-25	.github/workflows/container.yml	feat	feat(ci): attest build provenance (#58)
+hyperpolymath/dicti0nary-attack	27a018532edc5e20c762cc9d2f0af51b167e0321	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#56)
+hyperpolymath/MetaManifold-WebUI	06ee15c0eb60f5a25a7c7b5d7531423e8e91a907	2026-10-14	.github/workflows/occupancy.yml	feat	feat(occupancy): grade the probe's samples against the HWM algebra (#105) (#116)
+hyperpolymath/palimpsest-license	0d204db9146ceeda41d5b065448ed657eadec440	2026-10-14	.github/workflows/warrant.yml	feat	feat(proofs): Provenance.Warrant, the signature SoundWarrant and the consent non-upgrade (#164)
+hyperpolymath/hypatia	0ae8b22f87c923ba13dd15fb3e8a9742ab040ee0	2026-11-10	.github/workflows/verify-proofs.yml	feat	feat(abi): model RSR capability-profile resolution in Idris2 (#1033)
+stuff-of-awe/awesome-ipfs	2f2d2236a2b967a16333f1fc85da10ed4bbba053	2022-09-16	.github/workflows/broken_link_cron.yml	feat	feat: ensure broken_link_cron.yml opens PR (#434)
+hyperpolymath/panoply	626bd6a60b5afad25f0cd08b8b3830f6818e1670	2026-09-20	.github/workflows/e2e.yml	feat	feat: Idris2-only proofs, e2e CI, emitter, backend/projection specs (#70)
+hyperpolymath/protocol-squisher	37d2262512280d1a89f0b4ec98c425a079114d71	2026-02-04	.github/workflows/formal-verification.yml	feat	feat: integrate ECHIDNA theorem proving for formal verification
+catachresis-colloquium/evil-weevil	64ad6e9348a84136b7b183d542b4cbdd53be396c	2026-09-20	.github/workflows/seam.yml	feat	feat(foundations): toolchain script, CI seam gate, gate self-test, empty quarantine
+stuff-of-awe/awesome-agda	762c11d448ecdf3dbc854a1c92ee96ca46184760	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#5)
+hyperpolymath/rescript-ecosystem	106b57a61c667471f69a98622ceb6a62eec0bc18	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#26)
+hyperpolymath/smtp-notify-action	c1c9fa07992a02c1fd3d67a0dc1b08cccb852aef	2026-10-04	.github/workflows/ci.yml	feat	feat(nntp): NNTP posting + unblock the Marketplace listing (needs tag v0.5.0) (#27)
+catachresis-colloquium/Cytoville	f5dc426ee5f267432629348fd2335e40356131c3	2026-09-12	.github/workflows/main-estate-audit.yml	feat	feat(ci): update main-estate-audit to call cicd-suite reusable workflow
+stuff-of-awe/pandoc-extensions	317cf5426f93481638ccf6121be6fb400b8c1538	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#6)
+metadatastician/standards	2ef97728fcc962749f5b2f4c20e772d84f342c82	2026-09-15	.github/workflows/apply-workflow-pins.yml	feat	feat(ci): scheduled applier that re-points standards workflow pins (#809)
+catachresis-colloquium/universal-modding-studio	1e2578f040dc1f38399bae0ea550717e7477bdd3	2026-08-30	.github/workflows/zig-ci.yml	feat	feat(abi): generate complete Zig C export surface
+hyperpolymath/echidna	b49ee29cef10e5d287495bf65a121a640b0bfa90	2026-04-25	.github/workflows/cargo-audit.yml	feat	feat(ci): adopt cargo-audit workflow for dependency vulnerability scan
+hyperpolymath/proven-cicd-and-workflows	11b5ab51a1600b7b798572200094e611ae0654c2	2026-08-07	.github/workflows/main-estate-audit.yml	feat	feat: publish the estate CI/CD audit suite
+catachresis-colloquium/universal-modding-studio	c86c84c4954134441635e4a1a3b00b46d664cd08	2026-07-20	.github/workflows/idris-ci.yml	feat	feat: resolve proven dependency, land typechecking ProvenBridge (PR C) (#11)
+hyperpolymath/my-lang	dfa90177270b1b1c1945a4c66ec94f5e99df6dbb	2026-06-14	.github/workflows/proofs.yml	feat	feat(proofs): S1.2 — session fidelity + progress/deadlock-freedom (axiom-free)
+metadatastician/standards	e2e90967e238b299b6c9128ab4512995429c9fd7	2026-11-13	.github/workflows/deed-conformance.yml	feat	feat(deed): J14 heads by exact file name (deed.abnf v1.4.0) (#1526)
+hyperpolymath/boj-server	c212b490b4feff7970cb9967b4f853b96e4ad7a2	2026-05-20	.github/workflows/backend-assurance.yml	feat	feat(proof): backend-assurance harness for prim__eqChar (1/4) (#129)
+hyperpolymath/ephapax	9350b2b96fa6d1eaab213b40cf50c1c0edde173c	2025-12-17	.github/workflows/ci.yml	feat	feat: Initial Ephapax language implementation (#1)
+catachresis-colloquium/Cytoville	e5c541ff0316b78cf842570d24b18d0235e52a51	2026-09-12	.github/workflows/main-estate-audit.yml	feat	feat(ci): use reusable Central Estate CI/CD Audit from cicd-suite
+catachresis-colloquium/Cytoville	355d662235c59be6ebdbb8387ada4dd4ff4828d8	2026-06-24	.github/workflows/push-email-notify.yml	feat	feat(notify): dormant push-email workflow (single toggle) (#119)
+hyperpolymath/my-lang	5c0498a7f1885d801ba8166858920f775e5ac149	2026-06-14	.github/workflows/proofs.yml	feat	feat(proofs): S1.1b — full closed-system subject reduction (fused (νc)(P∣Q))
+metadatastician/paint-type	b69e38372c78f3ec0113eb6b322f19bba7766384	2026-06-01	.github/workflows/e2e.yml	feat	feat(tests): populate E2E pipeline test (closes TEST-NEEDS P1) (#33)
+hyperpolymath/rsr-template-repo	7184e84fc2f3c1b6408d2681386968096f67bfdb	2026-11-14	.github/workflows/estate-rules.yml	feat	feat(deed): carry template fixes to template-owned deed clauses at upgrade (#380)
+hyperpolymath/rsr-template-repo	2af0aaf3f8a39dab20abbfbc7eda19469c1766cf	2026-03-15	.github/workflows/rhodibot.yml	feat	feat: rhodibot GitHub Action — automated RSR compliance enforcement
+metadatastician/selur	e29884ed1fa20041668aefa276b158cae979469a	2026-03-10	.github/workflows/hypatia-scan.yml	feat	feat(selur): comprehensive compose orchestrator, Zig runtime, infrastructure fixes
+hyperpolymath/boj-server-cartridges	d383e9ec1470ede3641d19d1058965d8f5709ae4	2026-06-01	.github/workflows/cartridge-schema.yml	feat	feat(schemas): pin canonical schema + ship audit-mode validator + drift inventory (#21)
+hyperpolymath/bunsenite	84e3efdf5f736801f84786eea23dafcf03b9e8ae	2026-06-25	.github/workflows/release.yml	feat	feat(ci): package-registry provenance (#78)
+metadatastician/standards	0bca9512afc5f8977821416314c84c3978d3c705	2026-07-18	.github/workflows/registry-verify.yml	feat	feat(wave7): ground the dashboard — every pass now backed by an executable check
+hyperpolymath/wokelang	c0348ad184b6139f1b1be8248f85954a5c1c07b9	2026-04-12	.github/workflows/dogfood-gate.yml	feat	feat(interpreter): extend interpreter, rename verisimdb->verisim integration
+hyperpolymath/bofj-kitt	b495df126a1e54c9de06c09deaf39b2917e7b156	2026-11-12	.github/workflows/estate-rules.yml	feat	feat(claude): SessionStart hook writes the capability record (E4) (#111)
+hyperpolymath/hypatia	3b8551c152f88bb52cacdb08c42ffdcad7cb2781	2026-11-14	.github/workflows/rsr-oracle.yml	feat	feat(rsr): write the RSR scorecard as a deed, not rsr.scorecard.a2ml (#1115)
+catachresis-colloquium/game-server-admin	2c3b2fa5ca0ef0e79fe62d2fc4b382aa78f8ed13	2026-03-30	.github/workflows/release.yml	feat	feat: complete GSA — fill all template TODOs, enrich Groove manifest
+catachresis-colloquium/Cytoville	acdc0ebd1d69f3f70995f4eec078e342078dd885	2026-11-05	.github/workflows/estate-rules.yml	feat	feat(mint): chain minting — mint a repo made from a minted repo (#277)
+hyperpolymath/hypatia	b2050f8000ec608eca57cdd61cce6f209d8746b5	2026-05-11	.github/workflows/build-gossamer-gui.yml	feat	feat(gossamer): prep for end-to-end .eph→.wasm compile (#196)
+metadatastician/standards	37a10cc29b059d66526c82810116cf6b75356ef8	2026-11-14	.github/workflows/fork-governance.yml	feat	feat(fork-governance): phase 1 of the scanner cutover, shadow enrolment (#1562)
+catachresis-colloquium/Cytoville	3ff8f82cbd2c0c1fbd04f3aa6f2295498e68beea	2025-12-13	.github/workflows/mirror.yml	feat	feat: Switch mirror workflow to SSH (more secure)
+hyperpolymath/bebop-ffi	e50bcc8e1da42f343ba4922f5fc9a5f37c24635e	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#54)
+hyperpolymath/proven-tests-and-benches	7f5f4d4c5e308bf6a329ea30e2f859526e2e5e30	2026-10-07	.github/workflows/ci.yml	feat	feat(proven): prove proven's vector-clock laws against proven at a pin (#92)
+hyperpolymath/echidna	68831261af8bb58b2f4e4e2eebdbbd372803fe68	2026-10-14	.github/workflows/idris2-abi-ci.yml	feat	feat(arbitration): ECH-05 fidelity evidence and belief/epi/sound verdict levels (#430)
+metadatastician/standards	8be8ffa070cf2fed26ad6bcc5312f9a59e5ad69a	2026-10-19	.github/workflows/hypatia-scan-reusable.yml	feat	feat(verdict-grid): one compact PR verdict for conformance and findings lanes (#1295)
+hyperpolymath/verisimdb	9a49587b30f76279b352f2d8814d4b36ae18bbd4	2026-06-01	.github/workflows/coq-build.yml	feat	feat(formal): foundation-pack D1 + C2 — drift unit-interval + txn state machine (#90)
+hyperpolymath/ubicity	2eda917197af36180ba968694a3d5b1a12df9376	2026-09-18	.github/workflows/casket-pages.yml	feat	feat(pages): publish the canonical www bundle (#118)
+hyperpolymath/trope-checker	5cb99d233fd099428e1d8ceb31c998dc11926201	2026-06-22	.github/workflows/trope-check.yml	feat	feat(rust): draft the dependency-free Rust fast-core (validated by conformance)
+metadatastician/marid	2eddcc990b91005291aa30f7fd80bbcf19482d3a	2026-09-19	.github/workflows/julia-ci.yml	feat	feat: implement distributed control and HTML-first packages
+hyperpolymath/valence-shell	03e79352ba085db07fd5a6d92d9ca1470e2df4b5	2026-06-02	.github/workflows/idris-verification.yml	feat	feat(ci): add Idris2 build oracle — Justfile recipes + verify workflow (closes #70) (#106)
+hyperpolymath/affinescript	15a2087870b3c57a90c10742cb5c865c9eae261a	2026-06-25	.github/workflows/affine-vscode-publish.yml	feat	feat(ci): package-registry provenance (#662)
+hyperpolymath/januskey	603ee560affdc61fe45a390c80ee123c76cdbde4	2026-07-17	.github/workflows/dashboard-check.yml	feat	feat(ci): dashboard-check — fail the build when dashboards diverge from STATE
+hyperpolymath/conflow	a02b3ba23393167fe08f41c0cd47fbbf457e15be	2026-06-25	.github/workflows/ghcr-publish.yml	feat	feat(ci): attest build provenance (#41)
+metadatastician/berrywiki	1990256b16c1eb9e0abca8d7ebfdf2a66d4b575f	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#22)
+catachresis-colloquium/Cytoville	32a0b187bcdb2960dd6c1eaeeb8b8b522090295b	2026-03-14	.github/workflows/static-analysis-gate.yml	feat	feat: add static-analysis-gate workflow
+hyperpolymath/palimpsest-license	be2b44759e4a5798745ff49e44619a5b7d7f2210	2026-10-14	.github/workflows/warrant.yml	feat	feat(pmpl-verify): report a warrant level per claim; never a bare OK (#167)
+metadatastician/standards	8e054229a38a3e3d310e77727f6ef3f80b3c34a8	2026-05-26	.github/workflows/changelog-reusable.yml	feat	feat(changelog): add git-cliff config + reusable workflow (#206)
+metadatastician/rokur	321b626c1a10a5a733b34a748c7e920488b1aa6e	2026-09-15	.github/workflows/ci.yml	feat	feat(runtime): port rokur from Deno to Bun, and make CI prove the image runs (#19)
+metadatastician/standards	44a0de481c1b10843b358e6c5c278efbfd4eaad9	2026-10-06	.github/workflows/deed-conformance.yml	feat	feat(deed): bun port of deed_lint + reusable deed-conformance gate (#1164)
+hyperpolymath/verisimdb	a04a1edde04ab262a094b67752a444461b600ea4	2026-06-01	.github/workflows/coq-build.yml	feat	feat(formal): V2 vql_preservation (closes #92) — foundation pack 8/8 (#96)
+hyperpolymath/git-reticulator	9a922a353a582c1f67c4195d3ab13f6cf1e46ec6	2026-07-07	.github/workflows/rust-ci.yml	feat	feat(query): dogfood loop — FileStore persistence + token-budgeted context packs (#62)
+hyperpolymath/fireflag	51525d96289d000da9a715573727b47ab1fe1c39	2026-02-04	.github/workflows/jekyll.yml	feat	feat: repurpose fireflag as Firefox/Gecko flag management extension
+hyperpolymath/proven-cicd-and-workflows	18f18436d931bfdd2e09da1a9fe0475f405ff31a	2026-11-13	.github/workflows/assurance-kernel.yml	feat	feat: ship the lock verdict as generated C, provably the proven source
+hyperpolymath/verisimdb	8867f05b72e78ce4e6d602b7c6172f4eb37c6c8a	2026-06-02	.github/workflows/coq-build.yml	feat	feat(formal): Q1-full planner_semantic_equivalence (#97)
+hyperpolymath/echidna	4b3e0cb5eff795f1689e73921086453006866543	2026-06-25	.github/workflows/ghcr-publish.yml	feat	feat(ci): attest build provenance (#287)
+hyperpolymath/verisimdb	849c331b4c536d94b2f053626a9990512161dd4e	2026-06-11	.github/workflows/elixir-ci.yml	feat	feat(demo): live consonance-loop demo + CI action pinning + honest KNOWN-ISSUES
+metadatastician/metadatastician-governance	aed1896a2f28bdfc2ad67dcf14b39ebb2a736413	2026-09-28	.github/workflows/ci.yml	feat	feat(gates): add nickel to the Y-1 parser chain (owner consent) (#48)
+hyperpolymath/ubicity	6183ced98c01a1d2cdda20b79f82d132b352ec73	2026-01-29	.github/workflows/hypatia-scan.yml	feat	feat(ci): enable finding submission in Hypatia scan (Week 2)
+hyperpolymath/hypatia	d7b1ca7218a80d303f9f5e52202505a82c886cea	2026-06-13	.github/workflows/ci-health-sweep.yml	feat	feat(ci-health): estate failure-class detector + auto-remediator (A/B/D) (#461)
+hyperpolymath/aggregate-library	8efac9deea0b157598fcb03c3480b0ec8bd5efb6	2026-06-25	.github/workflows/publish-container.yml	feat	feat(ci): attest build provenance (#10)
+hyperpolymath/jtv-lang	5ff744f28373bf33560f6c9672238a1bbc4262c4	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#79)
+hyperpolymath/hypatia	90192b3926b5dc2ac9fc1e7a5b11f032b45433cd	2026-04-22	.github/workflows/build-gossamer-gui.yml	feat	feat(ui): close Gossamer sub-blockers — 4 PanLL artefacts + decoded Msg wire
+metadatastician/standards	b3075e041f52cb6f7e3f9bc610e22000ce388548	2026-10-04	.github/workflows/k9-contractile.yml	feat	feat(k9): normative Nickel contract, canonical validator, conformance suite (#1058, D173) (#1143)
+hyperpolymath/hpm-crypto-rsr	0fc9dcc60584a27e8d58b27b169986d806135729	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#10)
+hyperpolymath/echidna	5856de2f90282103c02d46e35b0c430acfe7f1c1	2026-02-12	.github/workflows/security-scan.yml	feat	feat: pass VERISIMDB_PAT to scan-and-report workflow
+hyperpolymath/echidna	451127adaee2aa8f007bf7af5b717480d1223a10	2026-02-08	.github/workflows/security-scan.yml	feat	feat: add panic-attack security scan workflow
+metadatastician/kyq	3032994ae571262eca3d3250076bc22a23477b08	2026-10-23	.github/workflows/push-email-notify.yml	feat	feat(affinescript): strict port mechanical (A1) + JCS stub, strict-affinescript-only ultraplan (#12)
+catachresis-colloquium/blue-screen-of-app	7148b5663e7f96c89eb1526736f11ab8a8dffa63	2026-06-25	.github/workflows/publish-container.yml	feat	feat(ci): attest build provenance (#46)
+metadatastician/standards	ac7ba305e8216a9aa115bf63f9358915f1306b4f	2026-09-15	.github/workflows/tag-ruleset-canon.yml	feat	feat(rulesets): a committed applier for the canonical tag ruleset (#801)
+hyperpolymath/excel-economic-numbers-tool	cc6662d2234b3ba456181585dfbbbe40f9e1a5f2	2026-01-23	.github/workflows/docker-publish.yml	feat	feat: Complete Excel Economic Toolkit v10.0 - Platform Maturity
+catachresis-colloquium/universal-modding-studio	8fbb116f1d2823e9741d384ad4d2accf28ca705a	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#69)
+hyperpolymath/rsr-template-repo	3fb66a43aef485b845a4f60a47e6331aaf858f45	2026-11-09	.github/workflows/dogfood-gate.yml	feat	feat(canon): two-phase lockstep — the spine may adopt a canon ahead of its release (#305)
+hyperpolymath/error-lang	6f0b95e3e0c406e55b2dbd37b5ca4eea6bdfe017	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#50)
+hyperpolymath/arghda-core	8bffc43845bb360142355e264091cda39c62ec37	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#57)
+hyperpolymath/verisimdb	f274372fa8ddba4915701cdf6da72070914f8323	2026-06-01	.github/workflows/coq-build.yml	feat	feat(formal): C7 wal_replay_idempotent on observable state (closes #89 Option A) (#94)
+hyperpolymath/gnpl	fd01c0e66815b370979f2c92e73c6d015498acbf	2026-08-05	.github/workflows/secret-scanner.yml	feat	feat(security): add gitleaks secret scanning — this repo had none (#12)
+hyperpolymath/affinescript	f10fbdb35fe7d2a3f689587f43d679971453d803	2026-05-30	.github/workflows/ci.yml	feat	feat(doc-truth): over-claim ratchet (DOC-17) complementing #476's banner guard (#475)
+hyperpolymath/vocarium	2efab1f0c5a4abc2ab4c9c694d2b0a89abc8db58	2026-07-28	.github/workflows/vocarium-ci.yml	feat	feat(store): M1 invoke slice — pure-Zig voc store with honest gate (ADR-0002) (#13)
+hyperpolymath/cloudflare-dns-terraform	45933c598bb035632a85f16f425e6dfcfdca5385	2026-01-31	.github/workflows/auto-detect-new-domains.yml	feat	feat: auto-detect and add new Cloudflare domains
+hyperpolymath/smtp-notify-action	76a661998aea8d9e198ddf368e618fe9ac7d0c01	2026-10-24	.github/workflows/release.yml	feat	feat(nntps): protocol: nntps + pre-release workflow (needs tag v0.6.0-rc.1) (#29)
+metadatastician/groove	1a7044874bdf20ce2a9272e4f3f9b5890e42a39c	2026-07-27	.github/workflows/proofs.yml	feat	feat(proofs): wire the relocated proofs — real gate, vendored deps (PROOFS-1) (#18)
+hyperpolymath/affinescript	f34391c26d40261c319695108306909e65386a80	2026-05-16	.github/workflows/ci.yml	feat	feat: Deno-ESM target + grammar-v2 build-out (Refs #122) (#123)
+hyperpolymath/palimpsest-license	2298cd0b2ebb1912a38cd84562c99235dd20827f	2026-10-14	.github/workflows/warrant.yml	feat	feat(provenance): warrant levels in PROVENANCE-SPEC and formats/warrant.ncl (#163)
+hyperpolymath/panic-attack	d4a68ede1a66e4fb091cf60e0d31db447186ceaf	2026-11-09	.github/workflows/verify.yml	feat	feat(publish): prototype generation-directory publish (not wired), with experiments and a model check (#275)
+hyperpolymath/typesnake	e7877fcccc50f7721ef5d1ad6455cf2974d2c6a4	2026-10-27	.github/workflows/fork-governance.yml	feat	feat(fork-governance): carry the gitbot-fleet enrolment manifest and report-back producer (#263)
+hyperpolymath/hypatia	ce5fc63ac398c459fbc56865370d2a89bfca192a	2026-10-14	.github/workflows/verify-proofs.yml	feat	feat(abi): verdict record names its support; Sound only from a prover re-check (HYP-01, PR A) (#920)
+hyperpolymath/gitbot-fleet	dec1e7ce36dfa62ea121b530108de04cc8321e69	2026-11-17	.github/workflows/fleet-report-back-reusable.yml	feat	feat(finishingbot): report whether each pull request is ready to merge (#693)
+hyperpolymath/affinescript	9d312f9218f406ef283b0e045b8bc5e5812368cb	2026-05-19	.github/workflows/publish-jsr.yml	feat	feat(cli): #260 S3 — @hyperpolymath/affinescript compiler shim (ADR-019) (#285)
+hyperpolymath/proven	0aa1ad2a1ca60258961b75afcbef30e31b76eb83	2026-01-12	.github/workflows/publish-ghcr.yml	feat	feat: add GitHub Packages publishing workflow
+metadatastician/standards	233eb13c42e9cb5d2f17c2bac6e0161aa60d81f0	2026-04-05	.github/workflows/echidna-verify.yml	feat	feat(innervation): Phase 2 — specs, tools, and docs
+hyperpolymath/affinescript	d126286f556aba79f809eaab176a811b01a027a8	2026-05-11	.github/workflows/ci.yml	feat	feat: typed-wasm xmod + Node backend + extern + VS Code (#35, #42) (#90)
+hyperpolymath/tsunami-breaker	7039cc638cfd42d525a7972c781948cb0e256ece	2026-11-10	.github/workflows/sonarqube.yml	feat	feat: mint the repository from the RSR template (repo-init) (#3)
+hyperpolymath/affinescript	2b58bbdf54afa23ff30d7800615d7dfdf723964b	2026-09-21	.github/workflows/ci.yml	feat	feat(esm): retire --deno-esm; Bun-ESM is the only JS-host ESM target (#759)
+catachresis-colloquium/universal-modding-studio	09dd20477171b6fd80357441b76339c4f7473aee	2026-11-01	.github/workflows/studio-ci.yml	feat	feat(studio): profile-reflected Vue editing, Rust replay API and tested Bun lockfile (#102)
+metadatastician/standards	7edba83f55ca7bfb76a99abd4994306312ca8db3	2026-10-27	.github/workflows/self-test.yml	feat	feat(a2ml): archive retired records with no live reader; gate the rest behind a shrink-only ledger (#1362)
+hyperpolymath/proven-cicd-and-workflows	1e9f5ebe734d0e2925039cc77a09c3b75b97691f	2026-11-14	.github/workflows/code-hygiene-self-test.yml	feat	feat(retry): rerun policy table, conformance test and mutants (#124)
+metadatastician/standards	05ad6866cadef78e93080a0f0403132c4f0e0638	2026-11-14	.github/workflows/self-test.yml	feat	feat(uuid-gate): a one-line pragma for external UUID constants (CASE-067) (#1575)
+metadatastician/standards	915139d73560e65a8240b8fc7768698658502c89	2026-05-26	.github/workflows/hypatia-scan-reusable.yml	feat	feat(governance): add hypatia-scan-reusable.yml — biggest LOC leverage of the reusable trilogy (#193)
+hyperpolymath/typed-wasm	8504f1e0f451454f336ce3189f42fa189d89c458	2026-07-09	.github/workflows/contract-gate.yml	feat	feat(contract): layering-contract gate — enforce I1 (dep direction) + I3 (shared-ABI drift) (#206)
+hyperpolymath/ochrance	703fa00dfd30d57801c218865c4af19e0c574312	2026-06-18	.github/workflows/zig-ffi.yml	feat	feat(ffi): wire real BLAKE3 combiner — build+link libochrance.so, drop dead stubs
+hyperpolymath/hypatia	1366c0729ae1a0b33726303636b1a3bc033f80a5	2026-11-09	.github/workflows/verify-proofs.yml	feat	feat(verification): canonical machine proof ledger; PROOF-STATUS table rendered from it (#1029)
+hyperpolymath/ensaid-spec	63cdbf4aca2993728f0477605a74018519c8fbf6	2026-03-15	.github/workflows/casket-pages.yml	feat	feat: initial eNSAID specification v0.1.0 — extracted from PanLL
+hyperpolymath/echidna	a87fae12d7c8f4a477b1eff393f85cd0aed526a2	2026-04-27	.github/workflows/container-ci.yml	feat	feat(l3-wave3): complete Wave-3 Tier-3 container infrastructure (9 backends)
+hyperpolymath/ddraig-ssg	96537a278461c1d9849251bd3bba76bc28dcd311	2026-06-24	.github/workflows/ci.yml	feat	feat: total a2ml STATE descriptile validator (O1)
+hyperpolymath/valence-shell	71aa00dc2f44d3dd6ae8ada6c13e582cf9f810a5	2026-01-28	.github/workflows/rust-cli.yml	feat	feat: Phase 0 Sealing - GitHub Actions CI pipeline
+hyperpolymath/boj-server	84c2e9232c473742cbb637819f0968de8f2aba35	2026-03-17	.github/workflows/jekyll.yml	feat	feat: High-Rigor HMAC security layer and unified panel manifests
+metadatastician/standards	e35443119415a5d97ac27ebe0e607a420b40f4bc	2026-07-28	.github/workflows/governance-reusable.yml	feat	feat(governance): fail the linter on action pins that do not exist (#558)
+hyperpolymath/presswerk	1f49179fa8530bc492b3ddb01fad083d1e50c578	2026-10-04	.github/workflows/ci.yml	feat	feat(print): record machine-filled form provenance in the print path (#118) (#123)
+hyperpolymath/verisimdb	3dcbdb8dd8ae5b64f513f902be6bb657cbd7bc47	2026-06-25	.github/workflows/ghcr-publish.yml	feat	feat(ci): attest build provenance (#161)
+metadatastician/bowtie-workbench	88b04679fbae3dfe20f48e3ef39f4048d18da423	2026-09-15	.github/workflows/governance.yml	feat	feat(ci): add the canonical governance caller (R-V) (#5)
+hyperpolymath/proven-cicd-and-workflows	f28a32e2180679a059e6c554b81f77c64cec3894	2026-09-13	.github/workflows/main-estate-audit.yml	feat	feat(ci): add workflow_call trigger to make Central Estate Audit reusable (#7)
+hyperpolymath/typed-wasm	ba3c7d985bab952b4e390de455844f123cc7086f	2026-06-14	.github/workflows/e2e.yml	feat	feat(codegen): .twasm source parser seam — parse → IR → codegen → verify (refs #127, #130) (#165)
+hyperpolymath/robodog-defensive-systems-lab	8a3cd57324ef36c4e9af9cf338cc9edd1ccb5c9f	2026-01-12	.github/workflows/mirror.yml	other	Bump dtolnay/rust-toolchain from 56f84321dbccf38fb67ce29ab63e4754056677e0 to f7ccc83f9ed1e5b9c81d8a67d7ad1a747e22a561 (#10)
+hyperpolymath/ponyiser	6dd732ce9cbf3d4680e1b3718a70c582592071c8	2026-06-18	.github/workflows/codeql.yml	other	Base camp: RSR Mustfile + green CI + CHANGELOG de-dup (#23)
+hyperpolymath/php-aegis	7dc4b8dbc4f7cb9bed7a7aae613e510059330ad1	2025-12-29	.github/workflows/rsr-antipattern.yml	other	Add RSR language policy blocker
+hyperpolymath/snifs	6ab7493d81df51623183b10f0449a553f9feadd1	2026-05-30	.github/workflows/e2e.yml	other	ci+test: wire build-mode invariant gate, harden crash_oob, remove stale wasm (#30)
+hyperpolymath/infrastructure-automation	b0dbc930ac841ae9edc2eacb2198edb8950f8c2b	2026-04-02	.github/workflows/casket-pages.yml	other	Add casket pages workflow
+hyperpolymath/project-wharf	caad46c7ed080eb8b4462cd22c92240a9e63edb5	2025-12-01	.github/workflows/generator-generic-ossf-slsa3-publish.yml	other	Create generator-generic-ossf-slsa3-publish.yml
+hyperpolymath/my-lang	18f9a6c07126b54b4962c0b03a5bbf0938541c0f	2026-06-13	.github/workflows/proofs.yml	other	proof(solo-core): functorise soundness over SEMIRING (R2), axiom-free
+hyperpolymath/civic-connect	fda9e606f9b6822aa2fcd9f1c0a0468fe007f741	2025-12-11	.github/workflows/rsr-antipattern.yml	other	RSR standardization: README.adoc, Dublin Core, hooks, workflows
+hyperpolymath/ochrance-framework	3163e1416538b0fc2e588165744c704565ac0da6	2026-06-04	.github/workflows/codeql.yml	other	Resurrect the framework Idris2 core: compile all 13 modules (Framework + Filesystem + A2ML) (#16)
+hyperpolymath/bunsenite	4b9d2c912bfb7dd2ac3d208b93fb045548b54df0	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#98)
+hyperpolymath/explore	4f06e14751b1140e463ea7a5e2c2bdccfb418b78	2022-04-19	.github/workflows/pull_request.yml	other	Update pull_request.yml
+stuff-of-awe/awesome-coq	dd482f5d5f10a7f704601aa6accca7ff19118715	2026-11-07	.github/workflows/secret-scanner.yml	other	Stop inheriting secrets in reusable scanner caller (#13)
+catachresis-colloquium/blue-screen-of-app	6eb8a12fd4172be9a638cfab3a9f0b4c9922b449	2026-05-22	.github/workflows/workflow-linter.yml	other	Add workflow-linter.yml prevention workflow
+hyperpolymath/MetaManifold-WebUI	8b76b71d363de5900d3ba5e416ec233ab658e445	2026-10-23	.github/workflows/ci.yml	other	Repair differential method union and frontend regressions (#210)
+hyperpolymath/julianiser	4c7f4680824ce19d2698a1a0ab7bd0ea7696f9df	2026-06-26	.github/workflows/rhodibot.yml	other	Normalize licensing to MPL-2.0 (code) + CC-BY-SA-4.0 (docs) (#37)
+hyperpolymath/chapeliser	d2b3a3de5e8e700502bf6285975e1caaedc0d09f	2026-06-18	.github/workflows/provable.yml	other	Slice 2: make chapeliser provably-real — CI machine-checks proofs/FFI/Chapel + honest status (#27)
+metadatastician/MetaManifold-Evidence	219de2967ffe236ddfe377677e106c1d73d811c7	2026-10-02	.github/workflows/proofs.yml	other	E0.3: Julia package with a grid certificate against the proofs (#3)
+hyperpolymath/explore	000db178db473b5245246c9aeb86f317558b03b0	2022-09-22	.github/workflows/stale.yml	other	Bump actions/stale from 5 to 6
+hyperpolymath/bunsenite	914fb383aea0d5ce75b1f7da476f928b8aa6df59	2025-12-25	.github/workflows/instant-sync.yml	other	Add instant-sync for automatic forge propagation
+hyperpolymath/Skein.jl	0c809a0668e7701a0306b59f93df4e1af2180da9	2026-03-11	.github/workflows/ci.yml	other	Clean up CI: remove boilerplate workflows, add Julia CI
+hyperpolymath/heterogenous-mobile-computing	e2e6e92a7acb285e112c026d5c212f146ac175af	2025-12-05	.github/workflows/codeql.yml	other	Create codeql.yml
+hyperpolymath/supernorma	fe41173728cf215ea0d220a373e8f84ca689bcaf	2025-12-29	.github/workflows/secret-scanner.yml	other	Add secret-scanner.yml prevention workflow
+metadatastician/standards	3b57589d22b1469167516e25d5ac095c0a19758a	2026-11-17	.github/workflows/ijson-jcs.yml	other	Self-pruning ledgers, markers must cite an issue (#955), and the departures ledger (#1661)
+hyperpolymath/MetaManifold-WebUI	f5ae520416183884a217afdd15cf5b6e7eb7f77a	2026-02-28	.github/workflows/ci.yml	other	Somehow this is still all R's fault - who would've thought?
+hyperpolymath/odds-and-sods-package-manager	f887da23d7fdb5fe22fb0d96001ac530fa17d229	2026-04-25	.github/workflows/nif-build.yml	other	test(audit): add Wiring.run_audit tests + nif-build CI workflow
+hyperpolymath/Protoctist.jl	19360b7489b734e61b533c447253ba411587e45c	2026-10-16	.github/workflows/pages.yml	other	Update .github/workflows/pages.yml
+hyperpolymath/cargo-zigbuild	f37fab12f4d091ff9ce5441b170e86bce0cb9f37	2023-03-24	.github/workflows/Release.yml	other	Bump actions/setup-python from 2 to 4
+metadatastician/standards	8e6ba7d4a0890d25425855a77404d4690d0ab4b5	2026-06-11	.github/workflows/hypatia-scan-reusable.yml	other	perf(hypatia-scan): cache built scanner keyed on Hypatia HEAD + shallow clone (#380)
+catachresis-colloquium/standard-operating-psychopathy	a13f4917ca1de1c6cb53c55f0e520dc5437f43da	2026-10-18	.github/workflows/test.yml	other	Add Dependabot and baseline CI (#3)
+hyperpolymath/absolute-zero	25d0d3d9e46c4fbda77a6b4344689bb2e26660a8	2026-07-07	.github/workflows/proofs.yml	other	docs+ci+bot: post-PR#100 hygiene sweep (docs, wiki, CI, machine-readable) (#101)
+hyperpolymath/deed-validate-action	dd833dbe823e5f5350e18a40efca0df1d9effa30	2026-09-15	.github/workflows/self-test.yml	other	test(self-test): run the action against its own tree for the first time
+hyperpolymath/hypatia	c8fc984a47fb7a81d582f5b1f6b0da57c5d492be	2025-12-18	.github/workflows/mirror.yml	other	Review SCM files and security updates (#1)
+hyperpolymath/raze-tui	3bf2dbff2baa6946cd96e6fd8013919a11af3f13	2026-07-09	.github/workflows/secret-scanner.yml	other	Ci/secret scanner caller perms (#88)
+stuff-of-awe/awesome-gleam	55c6482a23a983b8347b4fa0a862bce370f624d3	2024-01-25	.github/workflows/test.yml	other	Update list, sync from packages.gleam.run
+hyperpolymath/filesoup	518f679d70d36fb9bc516d0309e513fd4ccceb0b	2025-12-05	.github/workflows/jekyll-gh-pages.yml	other	Create jekyll-gh-pages.yml
+hyperpolymath/rsr-template-repo	3070acc796a53b192ee4b0424aa44f16e3b568d2	2026-11-12	.github/workflows/oracle-segfault-diag.yml	other	DO NOT MERGE: ci(diag): oracle segfault on OTP 28.5.0.8 (#333)
+hyperpolymath/palimpsest-license	a041e3e60501078ecba704b71f93ed43bedcc3d8	2025-12-08	.github/workflows/ci.yml	other	Delete .github/workflows/ci.yml
+hyperpolymath/sanctify-php	48ae70e67f96796096a61cf1c7606c43593fbd3b	2025-12-29	.github/workflows/scorecard-enforcer.yml	other	Add scorecard-enforcer.yml prevention workflow
+hyperpolymath/bunsenite	542dd5ca57c39c25a6c4981a1cf7eca4cd025ac2	2025-12-13	.github/workflows/codeql-analysis.yml	other	Add CodeQL security scanning workflow
+stuff-of-awe/awesome-ipfs	042316651c16aafe4349f5c1cd9337aba593f4d5	2023-02-08	.github/workflows/broken_link_cron.yml	other	Update broken_link_cron.yml
+hyperpolymath/secret-types	f81f68e7131c7bebbbfb0ee5a41f2fcf67788ecc	2026-11-10	.github/workflows/proofs.yml	other	Rocq and Lean recheck legs for N-1..3, N-7..9 (PWG-2ii) (#34)
+hyperpolymath/gitbot-fleet	f55e737eeef0eb681e72f28bf21f4e1a885138df	2026-06-20	.github/workflows/hypatia-scan.yml	other	Security/remediate critical injection (#296)
+hyperpolymath/cargo-zigbuild	35f4f8958403f63e204b1b1b33b298477b393b50	2022-07-11	.github/workflows/Release.yml	other	Push docker image to ghcr.io
+hyperpolymath/rsr-template-repo	af8665c406e4080edc353754b70e82f4ba8357f2	2026-11-12	.github/workflows/fork-governance.yml	other	Authenticate the DEED job's base-branch fetch (#328)
+catachresis-colloquium/IDApTIK	efcb2b57c72b25366b702455b83a4a42ae537b9f	2026-09-21	.github/workflows/ci.yml	other	Gate documentation claims against machine-derived status (#119) (#134)
+hyperpolymath/bgp-backbone-lab	93d9932e4dd16ebc66f5760158a006e8b770abb4	2025-12-29	.github/workflows/codeql.yml	other	Bump github/codeql-action from 3.27.0 to 4.31.9 (#3)
+stuff-of-awe/awesome-nickel	4021b835b041e42ad8f68d969ec5425f19ad0f1f	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner workflow (#88)
+metadatastician/marid	62532f6ee6cfd2ab31e5cf1a882ff4d946739abb	2026-09-19	.github/workflows/capability-spec.yml	other	Update .github/workflows/capability-spec.yml
+hyperpolymath/cargo-zigbuild	5e3810de9ab4afdd7c5c48d44466dcaabf81ea49	2024-04-22	.github/workflows/CI.yml	other	Test zig 0.12.0 on CI
+hyperpolymath/nextgen-databases	0c6621cc25af0c5d0ffa82311a89579a5f4ae38e	2026-07-28	.github/workflows/placement-guard.yml	other	Allow .githooks/ in the placement guard (#61)
+hyperpolymath/preference-injector	14db420fc20c0dad3d6a37a8b6dcae8ba04b4bcb	2025-12-13	.github/workflows/mirror.yml	other	Update mirror workflow with workflow_dispatch and dynamic repo name
+hyperpolymath/explore	40cd71c3c0628c1ae9e634377e468d431c8dca79	2023-03-21	.github/workflows/jekyll_build.yml	other	Bump ruby/setup-ruby from 1.144.1 to 1.144.2
+metadatastician/standards	da1ee5ebaec4de70e7530a9fcb4b2c693434bcc1	2026-06-25	.github/workflows/doc-format.yml	other	policy(docs): README must be Markdown (not AsciiDoc) (#427)
+catachresis-colloquium/chronicles-of-slavia	d4ee71e328afaa3e12a854392867f1a76e36b203	2026-09-22	.github/workflows/lock-sync-gate.yml	other	actions.lock: list the lock-sync gate, and make the checker require coverage
+hyperpolymath/echidnabot	08ab0262eef91da107201320d91334f122d057e8	2025-12-27	.github/workflows/echidna-fuzz.yml	other	Create Echidna test generation for smart contracts (#18)
+hyperpolymath/julia-ecosystem	1d4edb9d78b5ab7a93865d9811480310c5965a9e	2026-04-02	.github/workflows/casket-pages.yml	other	Snapshot local work before sync
+hyperpolymath/mathesis	580f9f9bab304c0b3e281469c40c6a3ba05ad9df	2026-11-13	.github/workflows/agda-proof-policy.yml	other	proofs: write the receipt under the new PROOF-POLICY 8.5 and add APP-1 to APP-4
+metadatastician/insolvency-tycoon	4918d3a41c6631921565317fef8944cedc037ce4	2026-08-04	.github/workflows/quality.yml	other	Gate just check and CI on hidden-truth scanner and canaries
+hyperpolymath/ipv6-site-enforcer	5db924fdb190ac2280b1d532cf96bb8e3502e653	2026-01-01	.github/workflows/mirror.yml	other	Bump webfactory/ssh-agent from 0.9.0 to 0.9.1 (#6)
+hyperpolymath/cargo-zigbuild	23885328116309c339fe9308063e4a6a015d7642	2026-02-14	.github/workflows/CI.yml	other	Update MSRV to 1.88.0, upgrade to Rust 2024 edition, and update dependencies (#417)
+stuff-of-awe/awesome-ipfs	d986012e21778b1aa6a9e1d72813f597dc2686a0	2023-09-21	.github/workflows/broken_link_cron.yml	other	remove workflow which isn't valid anymore
+metadatastician/burble	82004999f8e1c1d4ffc9550727e2dc08499ec7eb	2026-11-07	.github/workflows/elixir-ci.yml	other	Allow Elixir CI recovery runs after policy changes (#274)
+stuff-of-awe/awesome-coq	1f3f838aac948abeca219ebf9f4ae0b15506c5df	2026-09-21	.github/workflows/awesome-bot.yml	other	Remove Ruby setup and awesome_bot; use pinned Lychee for README links. (#10)
+hyperpolymath/maa-framework	217284428b42f5c06c7f8aad9c1d43bcdf67224d	2026-01-06	.github/workflows/mirror.yml	other	Bump webfactory/ssh-agent from 0.9.0 to 0.9.1 (#8)
+hyperpolymath/explore	88c7d0e5805333793636d8360ffc34ff359026b5	2024-01-22	.github/workflows/jekyll_build.yml	other	Bump actions/deploy-pages from 4.0.2 to 4.0.3 (#4172)
+hyperpolymath/hypatia	a9934d6164b47a75d9301194bf2666b87e090238	2025-12-29	.github/workflows/instant-sync.yml	other	Bump peter-evans/repository-dispatch from 3.0.0 to 4.0.1 (#5)
+hyperpolymath/resource-algebra	f211fc1406d345fa6e972bcfc960c0acd57df1cd	2026-11-11	.github/workflows/proofs.yml	other	Agda gate: check the prover's trusted base (PROOF-POLICY 8.4.7) (#27)
+hyperpolymath/cargo-zigbuild	a799d68bd3a7f26ca7384718592374965c6c4c2b	2026-03-03	.github/workflows/release.yml	other	Bump actions/checkout from 4 to 6
+stuff-of-awe/awesome-ipfs	6d015d5f20944a62c14437be0ce4c7afbb7136c2	2022-06-13	.github/workflows/stale.yml	other	Add .github/workflows/stale.yml
+stuff-of-awe/awesome-nickel	9b5b5fd2bdca4a1738907adbc6ecd61dab1644c0	2026-11-07	.github/workflows/secret-scanner.yml	other	Allow manual secret scanner reruns (#90)
+hyperpolymath/proven-cicd-and-workflows	fe137383b4dcdf319590788d7ecf31846e4b7a56	2026-10-14	.github/workflows/code-hygiene-self-test.yml	other	test(deonboard): pin the de-onboard script to the lockfile schemas it is tested on (#53)
+hyperpolymath/JuliaPackageSpitter.jl	9d0f2e648ced17101669fdd0fc0d83e1637bb845	2026-04-14	.github/workflows/test-security.yml	other	Add workflow_dispatch to test workflow
+hyperpolymath/universal-chat-extractor	ef877f77e94bc8d92e10557aca3e631faedb7ade	2026-07-30	.github/workflows/secret-scanner.yml	other	Ci/secret scanner caller perms (#126)
+hyperpolymath/gitbot-fleet	fcc670a580ceba7e3c9afb4fe716c2397d54cedf	2026-05-25	.github/workflows/supervised-fleet-scan.yml	other	Security: Remove silent fallback in supervised-fleet-scan
+hyperpolymath/hypatia	6c5d4d07797d3e538931ca120d29640f3f068f16	2026-11-05	.github/workflows/ci.yml	other	kyaml: hold the reader to the YAML test suite, in CI
+hyperpolymath/explore	b26177dc6227214a6ede36194aea128a495f2805	2023-02-08	.github/workflows/conflict.yml	other	Update conflict.yml
+catachresis-colloquium/proof-of-work	05cf7e755958dad807dd2e06001dc419d1979689	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#150)
+hyperpolymath/chimichanga	977fc9c35d6377c8cbd505c56eed32cd150ca533	2025-12-01	.github/workflows/rust.yml	other	Create rust.yml
+hyperpolymath/ephapax	0a3b3db95c632b5ffe117fa0ed0d530e6e721e4f	2026-01-17	.github/workflows/smoke.yml	other	Add smoke badge and cache CI
+hyperpolymath/cargo-zigbuild	408265f228d908ff2d9f2970613d4844d156bfd9	2026-05-02	.github/workflows/release.yml	other	Bump actions/upload-artifact from 6 to 7 (#442)
+hyperpolymath/invariant-path	25e7fbf4c6c99a5f61b1f9ca892ef5317fd88250	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#43)
+hyperpolymath/cargo-zigbuild	faea1720e9d2b2d27035aece58ba1f4718a985fb	2024-02-05	.github/workflows/CI.yml	other	Bump mozilla-actions/sccache-action from 0.0.3 to 0.0.4 (#220)
+metadatastician/standards	e064539116c2dcfdf282a4749dbd58c69961c7e6	2026-11-04	.github/workflows/deed-conformance.yml	other	deed: declare egress for this repo's 15 secret-bearing jobs; grammar-vs-gate differential in CI (#1401)
+metadatastician/burble	f239c7387cfe4cd8d8acec6b728981fd2d9fa722	2026-04-21	.github/workflows/elixir-ci.yml	other	Claude/review work allocation f32 cl (#18)
+hyperpolymath/cargo-zigbuild	4dd4a22d5cc6bd0db03296d6dc5d30d2e141c974	2022-02-17	.github/workflows/CI.yml	other	Add a shared library building test
+metadatastician/selur	d90b24f00f7f86e6773b622ade9905abef972a07	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#42)
+hyperpolymath/echidna	2ab7574ae1e574b0e881422fde6252bf79dea178	2026-11-07	.github/workflows/dogfood-gate.yml	other	Document verification integration status separately from prover declarations (#463)
+hyperpolymath/cicd-squabbler	116fae33b666a8043d56500adfdb78ab70d8e30b	2026-10-28	.github/workflows/creusot.yml	other	Add the Creusot complement for Rust, and install the toolchains it needs
+metadatastician/metadatastician-governance	04372693f22938e61f9ffb8ff88c7a06324e99b0	2026-09-29	.github/workflows/issue-hygiene.yml	other	Issue hygiene: purge workflow, one-rolling-report fix, and the MetaManifold patch kit (#56)
+hyperpolymath/explore	ba0b83553d23a7654711214ff2d74a5cd5beac9d	2023-03-17	.github/workflows/jekyll_build.yml	other	Bump actions/deploy-pages from 1.2.6 to 1.2.7
+hyperpolymath/explore	a3e408fcb98f376822584ed5bf2e073bbb52b7f2	2023-01-23	.github/workflows/jekyll_build.yml	other	Bump actions/configure-pages from 2 to 3
+hyperpolymath/explore	da3110e83aee164dbaa00d289a6fcd8cd5281e69	2022-12-09	.github/workflows/conflict.yml	other	Remove PR review workflow triggers
+hyperpolymath/verisimdb	89e3b739e3f7394057a0c9d4fab8402fe20c322f	2026-05-27	.github/workflows/rust-ci.yml	other	test+ci: Tier 2 — insta snapshot tests + cargo-mutants config (#59)
+metadatastician/large-language-michelangelo	c7e0367678063d84a2b5ba082d12d09fcfe2b384	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#17)
+hyperpolymath/oblibeny	6607f78909cf02408b324f28dc2d62b39b10722e	2025-12-29	.github/workflows/codeql.yml	other	Add CodeQL security scanning
+hyperpolymath/Axiom.jl	3620ed8265e1087a6629b26572b0065b54f05991	2026-03-12	.github/workflows/scorecard.yml	other	Bump ossf/scorecard-action from 2.3.1 to 2.4.3 in the actions group
+metadatastician/burble	2b5914b2760bdad40d4fb7651b94c37c58f91e2d	2026-07-09	.github/workflows/elixir-ci.yml	other	Freeze BLE presence wire format v1 (ADR-0015) — unblock neurophone (#154)
+hyperpolymath/explore	a1b04f5aabcde59e81227aa24707b1b0d6cbee92	2022-12-21	.github/workflows/stale.yml	other	Bump actions/stale from 6 to 7
+hyperpolymath/double-track-browser	07132dbbd5e9e1ab4ac09e1eee376670a66b33ff	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#62)
+hyperpolymath/universal-chat-extractor	05f1f5e4aec7ceb7e72c42623e3cf03c2c9e2213	2025-12-29	.github/workflows/codeql.yml	other	Bump github/codeql-action from 3.27.0 to 4.31.9 (#6)
+hyperpolymath/aerie	7d3a3e5b9bd7787729a513565b78f6d74daaf6b6	2026-09-23	.github/workflows/build.yml	other	Create build.yml
+hyperpolymath/explore	fa0901cfa2cd486b0504bb70672177456a69a1d6	2026-02-13	.github/workflows/test.yml	other	Cache API verification results across CI runs
+hyperpolymath/cargo-zigbuild	59b27c32017b513e47b10586f92da0453157c0dd	2026-01-29	.github/workflows/CI.yml	other	Re-enable sccache action
+hyperpolymath/anamnesis	828682221179aa671e575d1348309ddb3fa7441a	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#57)
+hyperpolymath/betlang	3ac0d06c01e00b150bd1e84797e735ce35086cf2	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#81)
+hyperpolymath/explore	f2fea6578b8472c1c099659040571b8e548ad160	2022-06-17	.github/workflows/collections-renames.yml	other	Update collections-renames.yml
+hyperpolymath/ubicity	a6d0810347c6dd1337dc3a45030261ff14919d4c	2025-12-07	.github/workflows/security.yml	other	Potential fix for code scanning alert no. 7: Workflow does not contain permissions (#7)
+hyperpolymath/explore	8caa68c37af75df64bfd01f2132a55959e3725f9	2025-02-07	.github/workflows/topic-commenter.yml	other	Update topic-commenter.yml
+hyperpolymath/hypatia	85c89df87c3c995911dd17fd5f608a3bf6a75118	2026-04-17	.github/workflows/dependabot-automerge.yml	other	deps: bump rand 0.9.2->0.9.4 and rustls-webpki 0.103.10->0.103.12
+metadatastician/insolvency-tycoon	28de167dd846e6241e1f18183c2b11b6bdc2d9b2	2026-08-03	.github/workflows/quality.yml	other	Adopt Actions workflow lockfile
+catachresis-colloquium/Cytoville	e8f43c11a3e1ce702cb43662d76982f659fedc67	2026-11-07	.github/workflows/creusot-budget.yml	other	Align production proofs with validated Creusot 0.14 toolchain (#5)
+hyperpolymath/hypatia	56bf98cdba3524f3a146631eae35da6176b2d72b	2026-01-03	.github/workflows/mirror.yml	other	Bump webfactory/ssh-agent from 0.9.0 to 0.9.1 (#10)
+metadatastician/insolvency-tycoon	31205253c79107a455e4947da13250789a842b27	2026-08-04	.github/workflows/quality.yml	other	Package a fresh learner bundle before scanning in CI
+hyperpolymath/hesiod-dns-map	b18a676a378142a122a3491d539d66fd7c8b5d01	2026-02-23	.github/workflows/hypatia-scan.yml	other	Bump actions/github-script from 7.0.1 to 8.0.0 (#16)
+metadatastician/standards	84f8fe51c078f046a8eb31897445fbd343a0f10b	2026-04-10	.github/workflows/language-policy.yml	other	policy: ban V-lang/ATS2/Bun, add --integ/--disinteg, Rust means Rust/SPARK
+hyperpolymath/cargo-zigbuild	e963aa8e22ad8acf02aa3283747d516378d59403	2025-04-17	.github/workflows/CI.yml	other	Partically fix bindgen-exhaustive test (#336)
+hyperpolymath/developer-ecosystem	9bb7f64129b08544a4dfe17ecb8c61922f3af5db	2026-01-01	.github/workflows/mirror.yml	other	Bump actions/checkout from 4.1.1 to 6.0.1 (#5)
+hyperpolymath/echo-types	9edb6e303a9ad79f1018c448edf280508543406a	2026-06-15	.github/workflows/agda.yml	other	proof(cubical): discharge (epi,mono) truncation axiom via real ∥_∥ HIT
+hyperpolymath/cargo-zigbuild	04f501a7479a2c1ca5b0f78553591afbc57aee7d	2025-04-21	.github/workflows/CI.yml	other	Bump mozilla-actions/sccache-action from 0.0.7 to 0.0.9 (#330)
+hyperpolymath/explore	a06b816c04b699e04ef4b69593fa865e4f780afe	2023-01-03	.github/workflows/test.yml	other	Update test.yml
+hyperpolymath/rrecord-verity	a6834a28435532a8a71dff9c2125a73d7ff68a2c	2025-01-18	.github/workflows/ci.yml	other	Update CI (Node.js, runners and actions) and script dependencies
+hyperpolymath/rsr-template-repo	118b656159f8a5c93d3074cfde084e3e94df5688	2025-12-13	.github/workflows/security.yml	other	Add security.yml workflow template
+hyperpolymath/zerotier-k8s-link	a56ba431a80d46ff6ef38100002626e27e51f6fa	2026-01-06	.github/workflows/mirror.yml	other	Bump webfactory/ssh-agent from 0.9.0 to 0.9.1 (#11)
+hyperpolymath/pons-asinorum	6738b8f106bdf0177ab690d4916fff1822fe52f6	2026-11-07	.github/workflows/rust-ci.yml	other	Finish Echo scanner review with a targeted current-grammar patch (#70)
+catachresis-colloquium/game-server-admin	8a34fadb2e560f68a8ebe16b41d20314baa2b725	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner with closed lockfile
+metadatastician/standards	95ee27222f11ad04f32125f87b1d634ee5789234	2026-11-15	.github/workflows/deed-conformance.yml	other	deed: A7 M3 agentic module (AGENTIC.deed, J19 journal); A7 v0.2.10 records J33 (#1597)
+hyperpolymath/somethings-fishy	fffeb97ed6fea938a6ac8793f70fbcb4cd6ff18e	2026-06-07	.github/workflows/rust-ci.yml	other	Apply estate standardization: governance docs, contractiles, CI/CD cleanup
+hyperpolymath/statistikles	86e9a6d8b5567273e5546f9cabc1efc6313871fc	2026-07-10	.github/workflows/dogfood-gate.yml	other	Port eclexiaiser validator from Python to Rust (clears banned-language governance check) (#30)
+hyperpolymath/InvestigativeJournalism.jl	1f664803d83ef946c99a524c0e8b0ad1d4d3a21c	2026-03-16	.github/workflows/release.yml	other	SHA-pin GitHub Actions and upgrade deprecated checkout versions
+metadatastician/metadatastician-governance	adfabbdf9082e097115a98f74bcd74f3815e8760	2026-09-28	.github/workflows/ci-health-sweep.yml	other	ci-health: propose guarded estate lock-only repair (#50)
+hyperpolymath/echobox	e9af9a8aec0fd850aa9b775f0e8aaa6106de3efb	2026-06-11	.github/workflows/ci.yml	other	security: standardize secret scanning on TruffleHog
+stuff-of-awe/awesome-coq	6dbb3a4612fc9a11c4ffdd769ed954d50535bb3d	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner workflow (#14)
+hyperpolymath/ordinal-notation	06a9d94a195bd45c808a143f7c5265cca07333a4	2026-11-16	.github/workflows/quality.yml	other	proofs(agda): strict OPTIONS everywhere, strict CLI flags, stdlib digest pin, Veblen Smoke pins (#16)
+hyperpolymath/my-lang	563bfc2e0424db3f2096a90e65b4a9f6bb9f80f4	2026-06-14	.github/workflows/proofs.yml	other	S3c.2: n-ary located operational semantics (nstep/gstep), axiom-free
+metadatastician/marid	e5f30dfd891e66c235c6d8c52997a330750c2f1f	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#93)
+metadatastician/large-language-michelangelo	a021439788204e775c8ea33d5c052a5b9610d473	2026-11-09	.github/workflows/main-estate-audit.yml	other	Repin estate audit to repaired reusable workflow (#18)
+hyperpolymath/explore	6500db771daf93c6328c5922054adc6591ad88f0	2023-02-28	.github/workflows/jekyll_build.yml	other	Bump ruby/setup-ruby from 1.127.0 to 1.139.0
+hyperpolymath/ubicity	5a4d964b2ee03646650127308b346272f037f257	2025-12-07	.github/workflows/security.yml	other	Potential fix for code scanning alert no. 6: Workflow does not contain permissions (#8)
+hyperpolymath/kea	8731be4ffc289eccad9a9179393766ff132e82d7	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#35)
+hyperpolymath/project-wharf	e67c9c54c260e13a1576a7bc9f88d757b265f3c9	2025-12-01	.github/workflows/php.yml	other	Create php.yml
+hyperpolymath/proven-cicd-and-workflows	f98f9b975de43c3fcb36188843ee351a415fe057	2026-11-07	.github/workflows/language-gates-self-test.yml	other	Wire scoped-doc controls and qualify Creusot/Verus proof execution (#9)
+hyperpolymath/proven-tests-and-benches	f3c44651e5521a8b9e7ebd8e14826cf7552c4e37	2026-10-25	.github/workflows/ci.yml	other	integrations: pinned downstream contract for proven-tests evidence and squabbler CI (#97)
+hyperpolymath/robodog-defensive-systems-lab	987022ce24657af50c91b2a4cb95f855e04834cd	2026-01-12	.github/workflows/scorecard.yml	other	Bump ossf/scorecard-action from 2.4.0 to 2.4.3 (#9)
+hyperpolymath/proven-cicd-and-workflows	859d71dc92afd54b53779a50baf7bf683d692ad7	2026-11-15	.github/workflows/code-hygiene-self-test.yml	other	sq-map: a pending row fails at the pin once the pin has moved past its rule (#130)
+hyperpolymath/cargo-zigbuild	432712f34afdf309e3c8d80886268db6c331c941	2022-03-02	.github/workflows/CI.yml	other	Add cron schedule for CI
+hyperpolymath/absolute-zero	4d5ecbdda25d3928fa14dd9efaef1292864ce5ef	2026-10-10	.github/workflows/proofs.yml	other	Archive non-active provers; migrate a2ml to deed and K9; CodeRabbit config (#187)
+catachresis-colloquium/enaction-engine	dcda0aae1760b30fccd50d54376ee016f622888d	2026-10-25	.github/workflows/rust-ci.yml	other	bench(accelerator): add reproducible M1 CPU matrix experiment (#93)
+hyperpolymath/methodologies	454e3a0a788930385a59f96fe629767f14ff514c	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#45)
+hyperpolymath/git-scripts	c1386ed5046d259cb3e893754cd98dcba9cf3250	2026-05-18	.github/workflows/governance.yml	other	harden(ci): concurrency-cancel guard on canonical check workflows (#8)
+hyperpolymath/echobox	242d4a0dc5e70274fd6f070ac0c715203219cdb4	2026-05-30	.github/workflows/ci.yml	other	Document state, update dotfiles, and add CI/CD for reboot recovery
+hyperpolymath/hypatia	0fbdaf066e349d92acbe025062e88386b6e4e6f9	2025-12-29	.github/workflows/rust.yml	other	Bump actions/checkout from 4.1.1 to 6.0.1 (#7)
+hyperpolymath/oblibeniser	42575dfeb17d31c55e553392d45744f14d7251f8	2026-06-26	.github/workflows/rhodibot.yml	other	Normalize licensing to MPL-2.0 (code) + CC-BY-SA-4.0 (docs) (#26)
+hyperpolymath/ipfs-overlay	6bc1e81e1b362ffa359a0644a4978c2cbbef0277	2026-01-22	.github/workflows/scorecard.yml	other	Bump ossf/scorecard-action from 2.4.0 to 2.4.3 (#6)
+hyperpolymath/oblibeny	354a5478417bacc6dbcf7e2cd33fbd94d89fef39	2025-12-13	.github/workflows/codeql-analysis.yml	other	Bump github/codeql-action from 3 to 4 (#2)
+hyperpolymath/cargo-zigbuild	f019e157ac6ba3ed48b88bca2173584aacc4548f	2022-04-09	.github/workflows/Release.yml	other	Build and push Docker image
+hyperpolymath/zerotier-k8s-link	d5490f45eb85209358c11b4602b20f82f72c5cff	2025-12-31	.github/workflows/mirror.yml	other	Bump actions/checkout from 4.1.1 to 6.0.1
+hyperpolymath/cargo-zigbuild	8a77f82eabc42d37ab1eb8104799cbacc10e0b29	2026-02-01	.github/workflows/release.yml	other	Re-generate cargo dist workflow
+hyperpolymath/explore	507dd96e1cebaad21fcb70d563ef0ef1147a42f8	2023-01-03	.github/workflows/lint.yml	other	Update lint.yml
+hyperpolymath/marches	08f6a79b6a890acdb80be37e4a92c8f8819cc832	2026-11-16	.github/workflows/ci.yml	other	proofs(agda): Kernel group in Agda, reconciled with Lean (PWG-2i for 4 theorems) (#63)
+stuff-of-awe/awesome-ssgs	8b1396f9f462ba991acdd3adee27a2bcceeb50f1	2026-11-03	.github/workflows/curation-gate.yml	other	test: handle Markdown edge cases, symlinks, licence integrity and all PRs
+hyperpolymath/cargo-zigbuild	d452a438fd2b884ebde72b911085102169bca352	2022-02-24	.github/workflows/Release.yml	other	Publish wheels with ziglang dependency
+hyperpolymath/cicd-squabbler	0ed70e812654bf3c6c159dba1e8ec30931c97b0c	2026-09-22	.github/workflows/lock-sync-gate.yml	other	actions.lock: list the lock-sync gate, and make the checker require coverage (#108)
+hyperpolymath/cargo-zigbuild	1c1a03df4c99f659960a569a0580445bfc3ffaa4	2026-02-01	.github/workflows/release.yml	other	Bump actions/download-artifact from 4 to 7 (#407)
+hyperpolymath/cargo-zigbuild	219f15f9bf827428a472b67224ab548bec1581c8	2023-10-01	.github/workflows/Release.yml	other	Bump docker/build-push-action from 4 to 5
+metadatastician/groove	1bdd55ee67c95cd911d563fe7746cbe8e6bf43f7	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#66)
+metadatastician/groove	925083efd4365b2052242efed868b20b57d10ce1	2026-08-03	.github/workflows/canary.yml	other	probe: actions canary (diagnostic, do not merge) (#27)
+hyperpolymath/ijson-jcs	323682e64e7a02bdd55cfedbd8954fd7154f5bc0	2026-11-07	.github/workflows/native-platforms.yml	other	Repair macOS provisioning and generate complete Guix crate inputs (#16)
+hyperpolymath/ubicity	b3e089e67ce37eba49e5d86dea592092b462221b	2025-11-22	.github/workflows/ci.yml	other	Modernize UbiCity: ESM, Zod validation, async I/O, comprehensive tests
+hyperpolymath/boj-server	a952e493a49104fca4032997544b5d4032465deb	2026-06-24	.github/workflows/pages-deploy.yml	other	Add Cloudflare Pages Direct Upload fallback deploy Action (#245)
+hyperpolymath/choreographic-types	2224ecd37f3bd69e7a6e906abc135e659b6dbbaa	2026-10-14	.github/workflows/codeql.yml	other	Create codeql.yml (#30)
+hyperpolymath/absolute-zero	ced2f8dba84c8e95c2fbd28bdf1da1d0a506845a	2026-11-18	.github/workflows/proofs.yml	other	proofs: PWG-3 receipt for the active Agda (18 rows); check the test modules (#204)
+hyperpolymath/echo-types	d89f99e2e0a281849c34ba8f94b4079c0f1a3d02	2026-04-18	.github/workflows/agda.yml	other	Use writable copied stdlib in CI to avoid /usr/share interface writes
+hyperpolymath/zerotier-k8s-link	f979e98f118e361fef745aabc0ef09664e9dc056	2026-01-06	.github/workflows/mirror.yml	other	Bump dtolnay/rust-toolchain from 56f84321dbccf38fb67ce29ab63e4754056677e0 to f7ccc83f9ed1e5b9c81d8a67d7ad1a747e22a561 (#9)
+hyperpolymath/conative-gating	a975ddb0fafad4c080e21a7f5a8ed68c2b8978f2	2026-05-22	.github/workflows/cargo-audit.yml	other	Add cargo-audit.yml prevention workflow
+hyperpolymath/palimpsest-license	2fdd7ca9c32f13ede3154f20a49e7e9f4c6d0cb3	2026-01-13	.github/workflows/language-policy.yml	other	Delete .github/workflows/language-policy.yml
+hyperpolymath/MetaManifold-WebUI	5fc032d2bfa46d00bd4de12dd7dd7e200e5cb355	2026-02-28	.github/workflows/ci.yml	other	It wasn't. And this isn't either.
+hyperpolymath/ijson-jcs	351286261f63081be98d65d339850102519efb34	2026-10-25	.github/workflows/ci.yml	other	Build fail-closed CI, conformance and evidence-backed test foundations (#8)
+hyperpolymath/robodog-defensive-systems-lab	a10a94274da666603ad5f3840402ffbd17a0b3c2	2025-12-17	.github/workflows/mirror.yml	other	security: harden mirror workflow with SSH host verification (#1)
+hyperpolymath/polyglot-i18n	564132a6c5d2331615256d8fe192d82756bb900e	2025-09-26	.github/workflows/node.js.yml	other	test matrix -> 20, 22, 24
+metadatastician/berrywiki	f2d351411aa59717611ee9b0d1fe22a20e67a539	2026-09-02	.github/workflows/ci.yml	other	Gate 0: fix the launcher pair + CI launcher smoke gate (#32)
+hyperpolymath/anamnesis	5ce462b6bceb78307eb8d7479b766558e6062ed8	2025-12-29	.github/workflows/rsr-antipattern.yml	other	Security: Add workflow permissions
+metadatastician/stapeln	455428595cf92cfeb1c49acc252a05a268294a55	2026-11-07	.github/workflows/secret-scanner.yml	other	Call canonical pinned secret scanner (#89)
+hyperpolymath/secret-types	692c521166b0acbf50d65364f7fefd8d7c83ed78	2026-11-10	.github/workflows/proofs.yml	other	proof(flags): canonical --cubical-compatible in force; grades as PROOF-POLICY §8 PWG (#32)
+hyperpolymath/git-reticulator	cd51ffa1cffc26df1679fcfc030effad1ac7db6d	2026-06-04	.github/workflows/proof-corpus.yml	other	proofs: first Idris2 corpus (order theory) + proof-corpus CI gate (#30)
+hyperpolymath/gitbot-fleet	f1ab53197fe1823aa29a2b8a8bf7f88092b8f4ee	2026-04-04	.github/workflows/e2e.yml	other	test: add E2E tests and CI workflow for gitbot-fleet
+hyperpolymath/wokelang	2a393c2bf2b63ac2d20122f6db9f8734105b5ca1	2025-12-29	.github/workflows/ghcr-publish.yml	other	Add Containerfile and GHCR publishing workflow
+hyperpolymath/iseriser	5f6dc0dcc297403a77a15fd53a68102be75de724	2026-06-26	.github/workflows/rhodibot.yml	other	iseriser: normalize licensing to MPL-2.0 (code) + CC-BY-SA-4.0 (docs) (#68)
+hyperpolymath/recon-silly-ation	7464e6ba60e63901ec04e76e069007d925789595	2026-11-09	.github/workflows/proof-check.yml	other	Proof CI from a pinned Guix toolchain (experiment) (#80)
+hyperpolymath/hypatia	4ac9a52f3ddce35cf90162fa942f424088af7b34	2026-05-11	.github/workflows/build-gossamer-gui.yml	other	test(gossamer): add Node smoke harness for loader (#218)
+hyperpolymath/qubes-sdp	6a98568924a00c8748bf3d0778296d201c2ca018	2026-07-21	.github/workflows/secret-scanner.yml	other	security: re-pin secret scanner onto the real gitleaks gate (#36)
+metadatastician/burble	d3e9651f63ffd01f8478b2bfa7fe3c01e4fbac40	2026-05-13	.github/workflows/elixir-ci.yml	other	Deploy Burble end-to-end including selur-compose, Containerfile cascade, and source fixes.
+hyperpolymath/explore	2a33d43fb17141568c0824acb438cebde9b55f0c	2025-02-07	.github/workflows/topic-commenter.yml	other	Create topic-commenter.yml
+hyperpolymath/explore	8aa3559a50a0b11f60044dae5e59ee14632353a3	2023-01-10	.github/workflows/jekyll_build.yml	other	Replace jekyll build action
+catachresis-colloquium/Cytoville	8c5ae06cc774d85e7f06fbce3e9c34d1c53fcf81	2026-09-22	.github/workflows/lock-sync-gate.yml	other	actions.lock: list the lock-sync gate, and make the checker require coverage (#197)
+hyperpolymath/ijson-jcs	cccb538eeddea2b3a75eca9955f0013eea4b3cff	2026-11-07	.github/workflows/rust-ci.yml	other	Pin reusable Rust CI to the published proven-cicd merge commit (#18)
+hyperpolymath/nextgen-languages	53a518668cebbd8d1bfa55fb37ce1357d2970b8e	2025-12-29	.github/workflows/codeql-analysis.yml	other	Remove duplicate codeql-analysis.yml
+hyperpolymath/universal-chat-extractor	beb4bbf50077d66d961c7cb56867dae0bf0efc91	2026-01-03	.github/workflows/mirror.yml	other	Bump webfactory/ssh-agent from 0.9.0 to 0.9.1 (#9)
+metadatastician/paint-type	a9a5e74f96342d3e0138dd11b80ab5aeef7f8197	2026-06-01	.github/workflows/idris-ci.yml	other	proof(abi-5): close ABI-5 + tighten aspect-test SPDX-scan scope (#19)
+hyperpolymath/MetaManifold-WebUI	af77462ab6ab9a531d6bd6e6bb335c0588c4ab83	2026-07-21	.github/workflows/ci.yml	other	Real CI fix.
+hyperpolymath/llm-grace	0631cf93c44e73d44ed4b4ff79be3d86ff57341a	2026-05-30	.github/workflows/estate-rules.yml	other	Conclude #3 (withdrawn licensing debt) + repo hygiene: green estate-rules, honest STATE-VISUALIZER, fix e2e find -exec (#25)

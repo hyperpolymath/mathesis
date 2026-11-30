@@ -1,0 +1,14 @@
+catachresis-colloquium/First-Post/README.adoc
+catachresis-colloquium/project-ovine/README.adoc
+hyperpolymath/autoformal-fidelity/README.adoc
+hyperpolymath/hottchpotch/README.adoc
+hyperpolymath/rsr-template-repo/README.adoc
+hyperpolymath/tsunami-breaker/README.adoc
+hyperpolymath/work-queue/README.adoc
+hyperpolymath/xmlpull-zig/README.adoc
+hyperpolymath/zig-icu-collation/README.adoc
+hyperpolymath/zig-unorm/README.adoc
+metadatastician/ai-skills/README.adoc
+metadatastician/git-logistics-office/README.adoc
+metadatastician/hvn-dehallucinator/README.adoc
+metadatastician/subsystem-warrior/README.adoc

@@ -1,0 +1,192 @@
+= Completeness critique of the Phase B candidates
+:toc: macro
+:date: 2026-11-25
+
+This critique asks what the Phase B candidate set is missing. It is read-only, and every claim cites a findings file, a verdict, or a command I ran. "Verdict" means the two verifier lenses (grounding, reality) recorded against each candidate.
+
+toc::[]
+
+== 1. Scoreboard: what survived
+
+Of 40 candidates, two survive both lenses. Seven survive one lens, in a reduced form. The other 31 were refuted by both.
+
+[cols="3,1,1,4"]
+|===
+|Candidate |Grounding |Reality |What remains
+
+|Closed-world pre-flight (breaking set, sweep dry-run) |yes |yes |Extend Gate A of `check-canon-lockstep.sh` from the spine to the corpus. Run it again at every pin-bump sweep.
+|A gate has both fibres inhabited (mutation-killed gates) |yes |yes |Mechanise canon R10.3. Key receipts on gate hash plus toolchain digest. Lint `continue-on-error` inside gate jobs.
+|Lens template sync |no |yes |Add an `upgrade` recipe on top of `chain-mint.sh`, plus a GetPut test. Wire `check-mint-drift.sh`, which no workflow calls today. This only reaches the 12 repos that have mint answers.
+|Footprint CI |no |yes |Replace the 7 ci-gate 15-minute sweeps with a carried status. Use tree-keyed reuse, in the style of skip-duplicate-actions, for narrow gates only.
+|References as bound variables |yes |no |Run a singleton check on canon pins tied to the `(canon …)` clause. The "239 clashes" turned out to be staleness, not clashes.
+|Reference monitors |no |yes |Apply the existing `standards/config/rulesets` zero-bypass rulesets. Add one diff-based licence-path check.
+|Bump as call-site subsumption |no |yes |Run a computed caller-grant ≤ callee-request check for canon reusables at pin time. Use actionlint for the rest.
+|Rulings in force by projection |no |yes |Read the arrival-pack instruction slice from the canon at its pin. Add a negative fixture per ruling, gated in standards.
+|Migration crossing certificate |no |yes |Diff each atom one-sided against the closed P-2a mapping table, recorded in the existing removal record. Expect it to block deletion of about 60% of ECOSYSTEM atoms until the tables grow.
+|===
+
+Most of what survives is ring 3 (adopt existing tools) attached to estate assets that already exist. Every ring-5 candidate was refuted. Section 7 discusses what that means.
+
+== 2. Pain classes with no surviving cure
+
+Each of these is a measured Phase A pain. No candidate cures it after verification, though the verifiers often named the cheap cure in passing. None of these cures became a candidate.
+
+[cols="2,3,3"]
+|===
+|Pain (source) |Why nothing survived |Cure the verifiers kept naming, never proposed as a candidate
+
+|Parse-dead workflow YAML (trivial-syntax.md G1, 521 commits)
+|The typed-value writer was refuted on cost and redundancy.
+|Make actionlint (already pinned in `trope-checker/.github/workflows/workflow-linter.yml`), plus a full YAML parse with duplicate-key rejection, a required check in the template `workflow-linter.yml`. Nobody ran actionlint on estate data, because the binary download was refused.
+
+|Fabricated or wrong-sort pins in job-level reusable calls (ai-errors.md 2.1; 16 refs in 7 repos)
+|The lock judge and the sort-indexed refs were both refuted. Job-level refs are outside both the proven-lock model and GitHub's own lockfile.
+|A required sort-aware resolver: `git cat-file -e "$sha^{commit}"` against a standards mirror (`p3_estate_ref_resolver.sh`), plus the ADR-003 ancestor check and zizmor `impostor-commit` online. Three of the four phantom SHAs are blob ids of the reusable files. The likely origin is a contents-API `.sha` field; this is inferred, not established.
+
+|AI overclaim in prose, badges and status files (ai-errors.md 2.4, 276 + 335 commits)
+|All five overclaim candidates were refuted. The causes were vacuous theory, laundering through agent-written grades, or tools that already exist.
+|Adopt the estate's existing pieces estate-wide: hvn `check-proof-status.sh` (path#fragment existence), hypatia `proof-ledger.sh render --check`, and mathesis `no-hand-typed-grade` widened to EXPLAINME and PROOF-NEEDS. Add a flag-only claim linter that requires a receipt id beside a "verified" word. About a third of lexical hits are negated or caveated, so it must stay flag-only.
+
+|Semantic merge breaks (hypatia #1113/#1115/#1117)
+|Keyed merge, footprint claims and leases were all refuted.
+|GitHub merge queue (`merge_group`). Ten hyperpolymath repos already use it (my grep); hypatia, standards and mathesis do not.
+
+|Concurrent agent and session clashes
+|Leases and claims were refuted. They are advisory over an LLM, and existing CAS already refuses stale writes.
+|Agent identity separation (see §5), then rulesets. No candidate addressed the shared-identity root cause directly.
+
+|Licence and metadata drift (G12, 872 commits)
+|Registry class, sealed regions and faces were all refuted. Most churn followed rulings, and agents cannot be told apart from the owner.
+|A flag-only L1 carrier-coherence lint (widen `check-licence-consistency.sh` to CITATION.cff, guix.scm and the deed field; it already runs in 358 callers), or REUSE lint. No candidate survived in this form.
+
+|Commit identity and signing (ai-errors.md 2.8: 80 of 180 commits after SR-011 under the vendor email)
+|*No candidate at all.*
+|A required check that rejects a committer email `noreply@anthropic.com`, plus the existing `require-signed-commits.json` ruleset. It is cheap and decidable. No one proposed it.
+
+|Flaky tests and CI flakiness (commit-taxonomy.md: 611 commits mention flaky, timeout, retry or race)
+|*No candidate.* Footprint CI defines a flake as "same key, different verdict", but its own verifiers showed memoisation removes the samples.
+|Unaddressed. ext-pain.md reports the dominant causes are async and timing, where types help little. A quarantine-and-rerun policy and a flake ledger are the classical answers.
+
+|Review bottleneck and environment irreproducibility (ext-pain.md ranks 6 and 7)
+|*No candidate.*
+|Out of scope so far. Guix pinning exists, but nothing measured its reproducibility.
+
+|Stale agent branches (~2,000, sweep-2.md) and notification floods (tsunami-breaker)
+|*No candidate.*
+|`self-destructing-git-garbage` already exists (convention-based reaper) and is unwired.
+
+|Julia and Guix dependency updates (bumps.md: no bot, 0 dependabot commits)
+|*No candidate.*
+|CompatHelper is in 7 repos. Guix channel bumps are done by hand.
+
+|Secrets and untrusted PR input reaching privileged steps
+|Not measured in Phase A. *No candidate.*
+|zizmor (dangerous triggers, `pull_request_target`). The estate's strongest graded result, secret-types noninterference at PWG-1, is used by no candidate (see §3).
+|===
+
+== 3. Estate constructs no candidate used
+
+Each of these is real and recorded in the theory findings. Each fits a pain, and no candidate cites it. The status shown is the repo's own record; nobody re-checked it.
+
+* *secret-types noninterference* (N-1…N-9, the only PWG-1 rows in the echo cluster; echo-residual.md). Its integrity dual, untrusted PR or issue text flowing into privileged workflow steps or agent tool calls, is the injection pain that ext-ai.md §9 ranks highly. Unused.
+* *Haruspex* (hvn-dehallucinator; Sound / Epi / Empty pre-flight over a prompt's context schema, proved in Agda with Rocq and Lean legs). It catches an under-determined agent brief before tokens are spent. Unused, although model-tier confabulation (ai-errors.md 2.10) is exactly the case of an under-specified brief.
+* *residual-evidence `Holds` versus `Identified`* plus *echo-types `narrow-shrinks`*. "A red CI proves a cause present, not which" gives a typed root-cause narrowing for CI triage. No candidate addresses failure triage, though cicd-squabbler already classifies reds.
+* *hermeneia `revoke`* (contraction over a warrant graph; aspirational). Withdrawing a premise would recompute every dependent. This is the missing operation for PIN-001, whose premise standards#1093 refuted but whose hold and lore remain (§5).
+* *hybrid-automation-router `noDuplicateDispatch`* (linear tokens) and *echo-types `ResidueCell`* (once-only reversal). These cover exactly-once bot dispatch and double-fired auto-reverts. Unused.
+* *marches typed crossing* (`no-back-cross`, `wt-cycles-are-empty`, PWG-2i). It fits bot ping-pong and the counter-sweep oscillation that the forward-only clause of the lens candidate failed to exclude: the README .md/.adoc reversal came from the canon itself. A monotone order on rulings, not on stage index, is the unused fit.
+* *llm-grace* and *wsl-compute-governor-dispatcher*. These target agent sessions dying from resource exhaustion. That pain was never measured, so no candidate exists.
+* *typesnake* (a five-valued verdict with `invalidate` on source change, and an assistant contract that says "exit 0 is completion, not proof"). It is cited as an asset and never made the core of the overclaim cure, even though it is the most deployable of the evidence models.
+
+== 4. Data modalities that were never examined
+
+Every candidate's effect estimate depends on these gaps.
+
+. *CI run logs and check-run conclusions.* `gh api` returned 403 for nearly every verifier. The exception was the rsr-template-repo lock-sync gate, read for the criterial-inherence check. As a result, every statement about startup_failure, flakiness, "which decider matches the platform", the 16 predicted-dead call sites, and the 53 judge-consistent / script-fail repos is inferred from commit subjects or offline models. At least four kill tests were never run for this reason: the lock judge, commit kinds, the 300-PR footprint replay, and class-borne acceptance.
+. *Billing, minutes, and repository visibility.* There are no runner-minute data, and no verifier could list visibility. GitHub-hosted minutes are free for public repos, so the whole CI-cost argument may be about queue time rather than money. Push-ruleset path restrictions only exist for private repos. Both points decide which cure is even available.
+. *Live server-side configuration.* Rulesets, branch protection, required contexts, token scopes and org policies are not in the clones. Verifiers disagree about how much ruleset JSON the clones hold (one reports 240 `.github/rulesets` files, another "6 repos").
+. *PR and issue bodies, review threads, closed-unmerged PRs.* Only titles were read, through the search API. Superseded PRs (1,440 closed-unmerged Dependabot PRs; the 17 mathesis census PRs) are not in the clones, so overlap and supersession analyses could not run.
+. *The 42 repos that genuinely failed to clone.* The log lists 48 FAILs. Six (typesnake, hottchpotch, frayed-knot-toolkit, cut-calculus, typefix-zero, echobox) are present but hold only about 50 commits, so their history is truncated. The 42 absent repos include several that are load-bearing for the candidates:
+** `hyperpolymath/squisher-corpus`: the tool behind the guix.scm clobber (about 53 repairs, 62 contradicting files).
+** `metadatastician/kyx`: the converter the migration candidate defers to.
+** `hyperpolymath/prover-images`: the images that receipts cite by digest.
+** `metadatastician/fleet-ledger` and `hyperpolymath/estate-scripts`: sweep and fleet tooling.
+** `hyperpolymath/hyperpolymath-sovereign-registry` and `metadatastician/proto-chora`: identity and registry material beside chora-registry.
+** `hyperpolymath/claude-memory`, `claude-config-vault` and `memory-vault`: probably the memory files that standards `.claude/CLAUDE.md` names as the canonical licence policy. That last part is inferred from the names only.
+** `hyperpolymath/007-lang`: one verifier reports it as the largest holder of the 5b1d0022 phantom pin.
+. *Agent session transcripts and harness configuration.* User-level and managed Claude settings, transcripts, and Codex/Gemini work carry no trailers. The agent share of every pain is therefore a lower bound (ai-errors.md: only 1,578 commits carry the author "Claude").
+. *Executed checkers.* No prover ran (agda, idris2, lean and coqc are absent; an idris2 build failed). Nickel and just are absent, so no mint replay ran. actionlint did not run. `gh actions-lock --verify` did not run. Every "PROVED" label is a repo record, and the two tools most often recommended as the adoption cure were never executed against estate data.
+. *Time-sliced pain rates.* Phase A totals cover all of 2026. The verifiers found several classes are now dormant:
+** G1 parse-dead: about 2 after 2026-10-01.
+** Pin-repair waves: 7 in October, 4 in November.
+** Half-nucleus lock commits: 20 of 869 after 15 October, once GitHub's lockfile and Dependabot regeneration landed.
+** Placeholder fixes: about 4 since September.
++
+No candidate was ranked by its forward rate.
+
+== 5. Claims that rest on unchecked assumptions
+
+* *That agents and the owner can be told apart.* This is false today. CI-GATE.adoc says "all agents act with the owner's account", and commit metadata shows the owner's noreply address and E/N signature status. Capability sessions, sealed regions, licence actor typing, the tamper guard, commit kinds and lease enforcement all assume it, and every one was refuted on this point. It is the single largest blocker, and no candidate addresses it directly.
+* *The codeql-action 4.38.1 "host-rejected ref".* standards#1093 refutes it ("4.38.1 was never broken; the cause was lock drift"). Yet `bumps.md` §8, hypatia `pr-automerge-policy.json` PIN-001, the `estate-pr-automerge.sh` header and `actions-bump-holds.txt` still assert it. Three candidates were built on it. The hold may still be freezing a security tool.
+* *GitHub semantics never confirmed against the forge:*
+** whether a transfer redirect is followed for job-level `uses:` (this decides whether 1,450 call sites are dead or merely stale);
+** whether a duplicate mapping key is rejected or silently last-wins (verifiers disagree, and this decides whether 14 files are dead or over-granted);
+** whether server-side merges ever run `.gitattributes` merge drivers (web search only).
+* *Counting by commit subject.* 845 "gate never ran" commits are about 29 incidents (trivial-syntax.md §4.2). The 10,095 fan-out fixes are mostly one sweep re-applied. Payoffs quoted in commits overstate effect by an order of magnitude in places.
+* *Kill tests on small samples.* For example: 110 commits for the typed-value replay, 40 for Scorecard, 25 lint findings, and 200 per kind for commit kinds. Each verifier said so. None was replicated.
+* *External figures taken from search summaries.* A number of ext-*.md statistics, for example Gallaba's 12% and the Google 31% configuration-push figure, were not re-read from primary text by Phase B.
+
+== 6. Departures met and not yet routed
+
+Verifiers found these while working read-only. None is in a departures ledger or has been put to the owner yet.
+
+* mathesis itself: `mathesis_chora.deed` lines 20–21 use `#u5` literals for `:beholding-chora` and `:repo-uuid`, which the current deed_lint rejects. `docs/status/PROOF-NEEDS.adoc` (lines 27, 45, 55, 63) and EXPLAINME say `PWG-1`, while the reader derives `PWG-2ii`. The `no-hand-typed-grade` probe passes because it does not read those files. I confirmed this today.
+* mathesis already carries `docs/proposals/types-tropes-estate-upkeep.adoc`. The final write-up must reconcile with it, not duplicate it.
+* PIN-001 rests on a refuted premise (see §5).
+* `hyperpolymath/formatrix-docs/Cargo.lock` contains committed conflict markers. merge-drift.md missed it.
+* `hyperpolymath/trigger/.gitattributes` sets `merge=union` on `*.adb *.ads *.zig *.idr`. developer-ecosystem sets `merge=ours` on `package-lock.json`.
+* Per-repo Dependabot still opened 108 GitHub Actions PRs after the 2026-11-21 single-writer ruling.
+* Required gates contain `|| true`: enaction-engine `quality.yml` `lint`/`docs`, and palimpsest-license `Fuzzing`.
+* kategoria lists `Demo_SafeAPI.idr` as verified, but it has the hole `?portBound`.
+* DYADT (standards) links `spec/CLAIMS.a2ml`, which does not exist.
+* `dependabot.yml` declares banned ecosystems: pip in 177 files, nix in 107, gomod in 4.
+* Only 2 of 65 arrival-pack repos wire `verify.sh`, and `arrival-pack.ncl` exists in 25 variants.
+
+== 7. A pattern across the whole set
+
+The ring-5 candidates all failed the same way. A type or trope moves the trusted part to a boundary that nothing verifies: an extractor, a declared support, an agent-written grade, a hand-kept mapping table, or an LLM-chosen neighbour. The theory still describes that boundary well, and it does not close it. The candidates that survived either adopt an existing tool or put a decidable check in a position where the agent cannot write to it.
+
+The finding that holds up best is therefore not "a new type system". It is "where the anchor lives". Build order should be:
+
+. Agent identity.
+. Required checks outside the write set.
+. Adopted linters.
+. Theory as the specification of what those checks decide.
+
+== 8. The three questions the owner most needs to answer before any build
+
+. *Will agents get their own principal?* That means a GitHub App or token without admin or label rights, and a signing key distinct from the owner's that `verification` data can tell apart.
+** _Yes (the elegant default; recommended)_: sealed regions, the licence-edit refusal, the tamper guard and commit-kind checks become enforceable rather than tamper-evident.
+** _No_: every enforcement claim must be downgraded to "detects", and the build list shrinks to linters.
+. *May the estate run third-party tools in CI that are written in languages the anchor forbids?* Examples: actionlint (Go), zizmor (Rust is fine), Mergiraf (GPL-3), the GitHub `gh actions-lock` extension, and REUSE/ScanCode (Python).
+** _Yes, as pinned binaries in CI only, never as estate source_: about half of the surviving cures become days of work.
+** _No_: each must be rebuilt in an allowed language, at weeks to months each.
+. *Which of the contradictory rulings is in force?* Several candidates derive their check from a ruling that disagrees with another:
+.. the order of `argued` against `tested-only` (resource-algebra and hypatia differ);
+.. SR-009 against LICENCE-POLICY Rule 1 for the first SPDX line;
+.. the A3 gate against `Assurance.Verdict` on an empty or all-exempt requirement set;
+.. whether PIN-001 and the codeql 4.38.x hold are withdrawn;
+.. whether the template stays inline, or returns to thin callers of canon reusables.
++
+Recommended: settle (d) and (e) first, because they block the bump and template work directly.
+
+A fourth question, if a slot is free: *should cures be ranked by the forward pain rate, measured from October 2026, rather than by year-to-date totals?* Several headline classes are already dormant (§4, item 8).
+
+== 9. Measurements to run before choosing what to build
+
+These are cheap and read-only. They need forge read access, which this session lacked.
+
+* Pull check-run conclusions for: the 16 predicted-dead call sites; the parents and children of the G1 repair commits; and the 53 plus 90 lock-judge disagreements.
+* Find repository visibility, and the billing plan per org.
+* Run actionlint and `gh actions-lock --verify` over all 8,005 workflow files and 329 locks, and compare with the closed-schema probe and the proven-lock verdicts.
+* Clone, or get owner access to, squisher-corpus, kyx, prover-images, fleet-ledger and 007-lang.
+* Recompute every Phase A pain count per month, and report the rate since 2026-10-01 with its denominator.

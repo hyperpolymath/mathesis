@@ -138,6 +138,9 @@ check_one() {
 # reported; Lean still warns on its sorry, and Rocq still compiles its Admitted.
 # On success the gate prints the receipt fields of PWG-1 (PROOF-POLICY 8.2) for
 # each gated module: the SHA-256 of the file and the axioms reported.
+#   idris2: no audit is defined here, so a gated module that compiles passes
+#   with no axiom report (AUDIT_SUMMARY empty). Its run writes no receipt
+#   report: "axioms: none" is a finding of an audit, never its absence.
 audit_one() {
   # $1 source-root, $2 module; sets LAST_OUT on failure; returns 0 iff clean.
   # On success AUDIT_NOTE holds the axiom report that a receipt records (PWG-1),
@@ -277,7 +280,9 @@ echo "=== $PROVER proof check ==="
 # Proof Policy Gate does, on main; PROOF-POLICY §8.5.1):
 #   1. the checker, "<command> <version>", from the version line printed below;
 #   2. the axioms the run reported: "none", since a run passes only when every
-#      gated module's audit found none;
+#      gated module's audit found none. A gated module that no audit inspected
+#      (an idris2 module) cannot support it, so then no report is written and
+#      the run fails;
 #   3. what the run reported: the result, then each gated module and the
 #      summary of its audit (AUDIT_SUMMARY), in MANIFEST order.
 # The file is removed here, before anything can fail (the toolchain check
@@ -336,6 +341,7 @@ fi
 
 fails=0
 reported=""
+unaudited=""
 unexpected_pass=0
 listed_tmp="$(mktemp)"
 trap 'rm -f "$listed_tmp"' EXIT
@@ -355,8 +361,13 @@ while IFS='|' read -r root rel status note; do
       echo "PASS"
       # The receipt fields of PWG-1: a digest of the input and the axioms reported.
       echo "        sha256 $(sha256sum "$ROOT/$root/$rel" | cut -d' ' -f1)"
-      echo "        $AUDIT_NOTE"
-      reported+="; $rel: $AUDIT_SUMMARY"
+      if [ -n "$AUDIT_SUMMARY" ]; then
+        echo "        $AUDIT_NOTE"
+        reported+="; $rel: $AUDIT_SUMMARY"
+      else
+        echo "        axioms: not audited ($PROVER has no axiom audit here)"
+        unaudited+=" $rel"
+      fi
     else
       echo "PASS -- UNEXPECTED (quarantined module now compiles)"
       echo "        Promote '$rel' to 'gated' in $MANIFEST_FILE and update docs/status/ROADMAP.adoc."
@@ -407,6 +418,7 @@ echo "RESULT: PASS -- gated modules compile; quarantined modules still fail as r
 if [ -n "${PROOF_REPORT_DIR:-}" ]; then
   version="$(grep -oE '[0-9]+(\.[0-9]+)+' <<<"$TOOL_VERSION" | head -1 || true)"
   [ -n "$version" ] || { echo "FAIL: no version in '$TOOL_VERSION', so the receipt report cannot name the checker" >&2; exit 1; }
+  [ -z "$unaudited" ] || { echo "FAIL: no axiom audit inspected$unaudited ($PROVER has none here), so no receipt report can record 'axioms: none'" >&2; exit 1; }
   [ -n "$reported" ] || { echo "FAIL: no gated module passed, so there is nothing for a receipt to record" >&2; exit 1; }
   printf '%s %s\nnone\ncheck-proofs.sh %s: RESULT: PASS%s\n' "$CMD" "$version" "$PROVER" "$reported" >"$PROOF_REPORT_DIR/$PROVER"
   echo "receipt report: $PROOF_REPORT_DIR/$PROVER"

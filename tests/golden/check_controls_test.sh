@@ -68,4 +68,25 @@ for prover in agda coq lean4 idris2; do
   fi
 done
 
+# "axioms: none" is a finding of an audit, never its absence. Idris2 has no axiom
+# audit here, so a passing idris2 run writes no receipt report and fails when
+# one is asked for: here a gated module that uses believe_me, and an idris2 on
+# PATH that passes it. Without PROOF_REPORT_DIR the same run passes, so the
+# refusal comes from the report alone.
+d=$(copy unaudited)
+mkdir -p "$d/verification/proofs/idris2" "$t/idris-bin" "$t/idris-reports"
+printf 'module Planted\nplanted : Nat\nplanted = believe_me ()\n' >"$d/verification/proofs/idris2/Planted.idr"
+printf 'verification/proofs/idris2|Planted.idr|gated| control\n' >"$d/verification/proofs/idris2/MANIFEST"
+printf '#!/bin/sh\n[ "$1" = --version ] && echo "Idris 2, version 0.7.0"\nexit 0\n' >"$t/idris-bin/idris2"
+chmod +x "$t/idris-bin/idris2"
+if ! PATH="$t/idris-bin:$PATH" bash "$d/scripts/check-proofs.sh" idris2 >/dev/null 2>&1; then
+  echo "FAIL: unaudited report: the control idris2 run fails without a report directory"; fail=1
+elif out=$(PATH="$t/idris-bin:$PATH" PROOF_REPORT_DIR="$t/idris-reports" bash "$d/scripts/check-proofs.sh" idris2 2>&1); then
+  echo "FAIL: unaudited report: an idris2 run with no axiom audit passed with a report"; fail=1
+elif [ -e "$t/idris-reports/idris2" ] || [[ "$out" != *"no axiom audit inspected Planted.idr"* ]]; then
+  printf 'FAIL: unaudited report: wrote a report, or failed for another reason:\n%s\n' "$(tail -3 <<<"$out")"; fail=1
+else
+  echo "PASS: unaudited report: an idris2 run writes no 'axioms: none' report"
+fi
+
 exit "$fail"

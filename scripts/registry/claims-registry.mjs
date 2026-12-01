@@ -283,7 +283,7 @@ export function importedRepositories(record) {
     Object.values(v).forEach(walk);
   };
   walk(record);
-  return [...repos].sort();
+  return [...repos].sort((a, b) => Number(a > b) - Number(a < b));
 }
 
 // The shared checker of the standards checkout, after the digest checks of both

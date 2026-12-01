@@ -190,8 +190,8 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
   receipts.** secret-types' nine rows move to its receipt at main `0bce5bd`
   (secret-types#58), which describes `89302d2`. The reader at standards
   `84c2d1c` derives `PWG-1` for N-1, N-2, N-3, N-7, N-8 and N-9, with every leg
-  checked in a digest-pinned image; from the old
-  `4ed0672` receipt it derived `ungraded`. Lintel's eight rows move to its receipt at main `434228b`
+  checked in a digest-pinned image; from the old `4ed0672` receipt it derived
+  `ungraded`. Lintel's eight rows move to its receipt at main `434228b`
   (lintel#31), which still describes `d7bdc21` and records no run, so its six
   theorems stay `ungraded`. Census: 6 at `PWG-1`, 5 at `PWG-2ii`, 31 at
   `PWG-2i`, 0 at `PWG-3`, 6 `ungraded`, of 48 theorems.

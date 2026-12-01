@@ -6,8 +6,10 @@
 :sectnums:
 :icons: font
 
-Status: *findings, not ratified* (2026-11-25). This document reports a
-research run that is unfinished. It claims no proved result and builds
+Status: *findings, not ratified* (2026-11-25; verification completed
+2026-11-30, see <<outcome>>). This document reports the first pass of a
+research run. The completed, re-ranked result is
+link:types-tropes-estate-upkeep-portfolio.adoc[the portfolio]. It claims no proved result and builds
 nothing. Every idea in it carries one of three marks, defined in
 <<marks>>. No idea is marked as a working cure, because none has been built.
 
@@ -87,10 +89,12 @@ standards, and no Proof Witness Grade is asserted here.
   grounding and soundness, then prior art and real effect. The model usage
   limit stopped the run after 10 of the 80 verdicts: ideas 1 to 4 under both
   lenses, ideas 5 and 6 under the grounding lens only. The portfolio synthesis and the
-  completeness critic did not run. This document is the hand-written
-  substitute for both.
-* *Not durable.* The raw findings (about 1 MB of notes and probe scripts)
-  live in the session container, not in any repository.
+  completeness critic did not run. This document was first written as the
+  hand-written substitute for both. The run was later resumed and
+  completed: see <<outcome>>.
+* *Raw findings.* The notes and probe scripts are kept on the branch
+  `claude/types-tropes-findings-interim` of this repository until a
+  dedicated private repository exists.
 
 == The pain, measured
 
@@ -268,7 +272,7 @@ proposed, and that corrected form is what is marked here.
   `check-mint-drift.sh`, a new `upgrade` recipe), the 12 repos that record
   `(mint-answers)`, then every future mint.
 
-=== Copy versus moment files — *tested* (grounding lens only)
+=== Copy versus moment files — *tested* (both lenses; refuted by both)
 
 * *Idea as written.* From formal ontology: a licence text depends
   generically on its pattern and must equal it; a proof file or status
@@ -292,7 +296,7 @@ proposed, and that corrected form is what is marked here.
 * *Changes.* rsr-template-repo (`check-mint-drift.sh`, mint stops copying
   proof stubs and status text), Mathesis census (`scripts/census`).
 
-=== Checks keyed by what they read — *tested* (grounding lens only)
+=== Checks keyed by what they read — *tested* (both lenses; survived reality)
 
 * *Idea as written.* A gate declares its read footprint; a sparse checkout
   enforces it; a verdict receipt is keyed by the footprint's content; a
@@ -320,8 +324,9 @@ proposed, and that corrected form is what is marked here.
 
 == The other thirty-four ideas
 
-Numbers continue from the six ideas above (1 to 6). None was independently
-verified. The verifiers' pattern above suggests the
+Numbers continue from the six ideas above (1 to 6). When this table was
+written none had been independently verified; each has been since, and
+<<outcome>> gives the verdicts. The verifiers' pattern above suggests the
 claims of novelty and of "prevents" in this list are optimistic. The
 "changes" column names the repository or tool each would alter.
 
@@ -490,6 +495,77 @@ one.
 |open |standards PROOF-POLICY §8, receipt deeds, invariant-path
 |===
 
+[[outcome]]
+== Verification outcome (2026-11-30)
+
+The stopped run was resumed on 2026-11-25 and finished on 2026-11-30. All
+80 verdicts are in (two lenses on each of the 40 ideas), with a
+completeness critic and a portfolio synthesis. The portfolio is
+link:types-tropes-estate-upkeep-portfolio.adoc[]: it applies every
+verifier's corrections, re-ranks the cures, and lists what was struck and
+why. Where this document and the portfolio differ, the portfolio governs.
+
+* 2 ideas survived both lenses: 18 (closed-world pre-flight) and 35 (a gate
+  has both fibres inhabited).
+* 7 survived one lens, in a reduced form: 4, 6, 15, 21, 22, 33 and 34.
+* 31 were refuted by both lenses. Each was either demoted to the smaller
+  form its verifiers named, or struck.
+* Every idea from ring 5 (new theory) was struck or demoted. What survives
+  is mostly adoption of existing tools on top of existing estate assets.
+
+The marks in the table of the other thirty-four ideas predate this
+verification and are kept as the record of the first pass. The table
+below supersedes them. G is the grounding-and-soundness lens, R the
+prior-art-and-effect lens; ✔ survived, ✘ refuted. "Rank" is the idea's
+place in the portfolio's primary ranking (elegance and correctness);
+"17+" is its list of smaller items below rank 16.
+
+[cols="1,5,1,1,4",options="header"]
+|===
+|# |Idea |G |R |Fate in the portfolio
+
+|1 |Lock: one writer, one judge |✘ |✘ |Demoted to rank 11
+|2 |No pass on absence (verdict kernel) |✘ |✘ |Demoted to rank 12
+|3 |Workflows as values |✘ |✘ |Demoted to rank 13
+|4 |Template sync as a lens |✘ |✔ |Rank 6
+|5 |Copy versus moment files |✘ |✘ |Demoted to 17+ (provenance validation of moment files)
+|6 |Checks keyed by what they read |✘ |✔ |Rank 8
+|7 |Criterial inherence |✘ |✘ |Struck; residue in rank 8
+|8 |Blob-borne verdicts |✘ |✘ |Struck; residue in rank 8
+|9 |Status as a derived meet |✘ |✘ |Demoted to rank 15
+|10 |Unlaunderable receipts |✘ |✘ |Demoted to rank 16
+|11 |Non-vacuity as a ledger obligation |✘ |✘ |Demoted to 17+
+|12 |Claims as Trope IR |✘ |✘ |Struck
+|13 |Synecdoche-free "all" |✘ |✘ |Demoted to 17+ (files-examined claim class)
+|14 |Resolver-minted references |✘ |✘ |Demoted to rank 4
+|15 |References as bound variables |✔ |✘ |Rank 9
+|16 |Sweep completion from a measured zero |✘ |✘ |Demoted to 17+
+|17 |Sweep as a typestate with a canary |✘ |✘ |Demoted into rank 2
+|18 |Closed-world pre-flight |✔ |✔ |Rank 2
+|19 |Resemblance towers |✘ |✘ |Struck; one check kept inside rank 2
+|20 |Capability-confined agent sessions |✘ |✘ |Demoted into decision D1 and rank 10
+|21 |Rules compiled to reference monitors |✘ |✔ |Rank 10
+|22 |Bump safety as call-site subsumption |✘ |✔ |Rank 3
+|23 |Proof-carrying bump certificate |✘ |✘ |Struck; residue in rank 11
+|24 |Bump as typed revision |✘ |✘ |Struck
+|25 |Class-borne acceptance for bumps |✘ |✘ |Struck
+|26 |Lawful keyed merge on values |✘ |✘ |Demoted to rank 14
+|27 |Foundation-closed deltas |✘ |✘ |Struck
+|28 |Footprint-typed work claims |✘ |✘ |Demoted to 17+ (merge queue)
+|29 |Affine leases with compare-and-swap |✘ |✘ |Struck; residue in the merge queue
+|30 |Licence class as a closed sum |✘ |✘ |Demoted to 17+ (flag-only coherence)
+|31 |Sealed regions |✘ |✘ |Demoted into rank 10
+|32 |One trope, many faces |✘ |✘ |Demoted into rank 5
+|33 |Rulings in force by projection |✘ |✔ |Rank 5
+|34 |Migration with a fidelity account |✘ |✔ |Rank 7
+|35 |A gate has both fibres inhabited |✔ |✔ |Rank 1
+|36 |Finish Coaptation |✘ |✘ |Demoted to 17+
+|37 |Error tropes as a generative vocabulary |✘ |✘ |Struck; residue in rank 1
+|38 |Certain repair |✘ |✘ |Struck
+|39 |Commit kinds as verdict transitions |✘ |✘ |Struck
+|40 |Separated evidence |✘ |✘ |Struck; residue is a shared-support report in the Mathesis census
+|===
+
 [[principles]]
 == What recurs: six principles
 
@@ -516,6 +592,14 @@ part most likely to last.
 . *A gate decides both ways.* A check with no planted failure it rejects is
   not known to be a check.
 
+The verifiers added a seventh, and it bounds the other six: *the binding
+constraint is identity and authority, not types.* Agents commit as the
+owner, so any anchor said to sit outside an agent's write set is today
+tamper-evident, not tamper-proof. Until agents have a principal of their
+own that the forge can tell apart, a type construction constrains models,
+not the estate. The portfolio puts this first in its dependability ranking
+(decision D1).
+
 Reading (the author's view): in each verified case the estate's maths
 supplied the specification and the soundness argument. In five of the six,
 an existing tool or canon design supplies the mechanism. The exception is
@@ -526,6 +610,15 @@ honest use of Mathesis here.
 
 [[recommendations]]
 == Recommendations
+
+The completed verification re-ranks these. The portfolio's top three, by
+elegance and correctness, are: a required check counts only with a kill
+receipt for each defect class it claims (rank 1); a closed-world
+pre-flight of every canon change and sweep over all local clones (rank 2);
+and call-site validity for the estate's own reusable workflows (rank 3).
+By dependability and security its first item is giving agents a principal
+of their own (decision D1). The three recommendations below remain, at
+portfolio ranks 11, 12 and 6.
 
 . *Adopt the first-party Actions lock, keeping one estate check.*
   `gh actions-lock` writes and `--verify` checks step-level actions, after
@@ -556,10 +649,11 @@ honest use of Mathesis here.
   calls and the proved judge demoted to a cross-check.
 * Which verdict function is normative where the Assurance kernel and A3 §7
   differ (empty set, all-exempt set, unrun advisory checks).
-* Whether to resume the verification run (34 ideas unverified, the critic
-  and portfolio not run), and on which model and effort.
-* Whether the raw findings and probe scripts should be kept, and where.
-  They are not in any repository now.
+* The portfolio's twelve questions (D1 to D12), above all D1: whether
+  agents get a principal of their own.
+* Resolved since the first pass: the verification run was resumed and
+  completed, and the raw findings are kept on a branch of this repository
+  until a private repository holds them.
 
 == Outside this repository
 

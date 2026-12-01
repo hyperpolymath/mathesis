@@ -311,10 +311,15 @@ export async function gitChecker(standardsDir = process.env.MATHESIS_STANDARDS) 
     return clones.get(repo);
   };
   const check = async (row, text, record = null) => {
+    // An imported repository names a clone directory and a URL, so it must be
+    // OWNER/REPO by GitHub's rule before anything is cloned (fail closed).
+    const imported = importedRepositories(record);
+    const bad = imported.find(repo => !GITHUB_REPO.test(repo));
+    if (bad !== undefined) return {ok: false, reason: `import ${JSON.stringify(bad)} is not OWNER/REPO`};
     const c = clone(row.repo);
     if (!c.dir) return {ok: false, reason: c.reason};
     const imports = [];
-    for (const repo of importedRepositories(record)) {
+    for (const repo of imported) {
       const i = clone(repo);
       if (!i.dir) return {ok: false, reason: i.reason};
       imports.push('--import', `${repo}=${i.dir}`);

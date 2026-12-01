@@ -249,3 +249,17 @@ test('the git check gets a clone of every repository a receipt imports', () => {
   expect(importedRepositories(null)).toEqual([]);
   expect(importedRepositories({claims: [{legs: [{receipts: [{imports: [{repository: 7}]}]}]}]})).toEqual([]);
 });
+
+test('an imported repository that is not OWNER/REPO is refused before any clone', async () => {
+  const check = await gitChecker();
+  try {
+    for (const repository of ['a/../../x', '../x', 'a/b/c', 'a']) {
+      const r = await check({...theorem, receipt: {path: 'r_praxis.deed', sha256: 'a'.repeat(64)}}, fixture(),
+        {imports: [{repository}]});
+      expect(r.ok).toBe(false);
+      expect(r.reason).toBe(`import ${JSON.stringify(repository)} is not OWNER/REPO`);
+    }
+  } finally {
+    await check.cleanup();
+  }
+});

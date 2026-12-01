@@ -186,6 +186,20 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Changed
 
+* **Lintel's claims are pinned to the receipt that records its runs.** Its
+  eight rows move to the receipt at main `e5e57cc` (metadatastician/lintel#36),
+  which describes `434228b` and records the three image-bound runs of
+  run `46174570112`. The reader at standards `84c2d1c` derives `PWG-1` for L-1,
+  L-2, L-3, L-4, L-6 and L-7. Census: 12 at `PWG-1`, 5 at `PWG-2ii`, 31 at
+  `PWG-2i`, 0 at `PWG-3`, 0 `ungraded`, of 48 theorems.
+* **The git check of the claims registry clones what a receipt imports.**
+  `gitChecker` in `scripts/registry/claims-registry.mjs` passed the shared
+  checker only the home repository's clone. A receipt with an `(import …)`
+  then failed §8.5.3 ("no clone given"), and its `PWG-1` was catalogued as
+  `PWG-2ii`; this happened to Lintel's receipt, which imports secret-types.
+  The checker now clones each imported repository once and passes it as
+  `--import OWNER/REPO=DIR`. `importedRepositories` reads the repositories from
+  the reader's record, and a test covers it.
 * **The claims of secret-types and Lintel are pinned to their current
   receipts.** secret-types' nine rows move to its receipt at main `0bce5bd`
   (secret-types#58), which describes `89302d2` (hyperpolymath/mathesis#133).

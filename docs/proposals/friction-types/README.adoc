@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Friction types: sketches and a proof plan
+:toc: preamble
+
+Status: *sketch, not admitted* (2026-12-03). These files are work in
+progress. They are not on the theory shelf, they are not in
+`verification/proofs/agda/MANIFEST`, and no receipt exists for them. Every
+theorem here is `ungraded`.
+
+Prepared by metadatastician, with Claude, as a response to a discussion
+draft. The draft is not reproduced here.
+
+== Source and name
+
+The source is a discussion draft by Jonathan D. A. Jewell: _Effortless
+types: a stage-indexed refinement for multiparty processes_, Mathesis
+research specification, 3 December 2026. This folder holds only work done
+in response to it: an analysis, a proof plan and one checked sketch.
+
+"Friction types" is a proposed family name for the same judgement. In
+short, the judgement certifies, at one stage of a multiparty process, that
+the right parties hold a resource and that every adjacent region that does
+not need it carries a nil grade in both directions. The proposed name:
+
+* states the subject, as occupancy, echo and tropical types do, and not a
+  result ("effortless" states the best verdict);
+* covers every grade (a retained lease is a cost that nobody feels as
+  effort), while "effortless" stays the plain label for the human-handoff
+  grade;
+* has a necessity split already in its plain sense: user-experience work
+  separates positive friction (a deliberate check) from negative friction.
+
+Rejected candidates and why: overhead and burden (in accounting both mean
+indirect cost, much of it necessary), sticky (cost stickiness in management
+accounting; sticky sessions in networking), toll and resistance (no
+necessity split; resistance clashes with collision resistance),
+frictional and frictionful, and friction-graded (it names the grade, which
+is the part that already exists in the estate). The name is a proposal for
+the owner of the draft.
+
+== What the files are
+
+[cols="2,3,3"]
+|===
+| File | Content | Invocation that passed
+
+| `FrictionSlice.agda`
+| Plan steps 5 to 7: `drift-hom`, `drift-order-free`,
+  `peak-order-sensitive`, `merge-hides`, `absent≡free`, `Route`,
+  `entry-drift`, `restrict`, `local-decides-nil`
+| `agda -i . -i <resource-algebra>/src --safe` (flags in the file), with
+  resource-algebra at `8226ad7`
+
+| `reject/PeakOrderFree.agda`
+| Negative control: claims that peak does not depend on order
+| Refused, as it must be (`3 != 5`)
+
+| `reject/LeakIsNil.agda`
+| Negative control: claims that a route with 1 leaking step is nil
+| Refused, as it must be (`1 != 0`)
+|===
+
+== Findings from the pinned estate files
+
+. *Drift is order-free; peak is not.* In the high-water-mark algebra the
+  drift of a sequence is the sum of the drifts. The peak is not: release 2
+  then hold 3 peaks at 3, the other order at 5. The regional nil test uses
+  drift, so it has no order problem. Only a capacity check at the stage does.
+. *Nil and absent are the same value for occupancy.* The algebra sets
+  `𝟘 = 𝟙 = hwm 0 0`. Max-plus keeps them apart (`val 0`, `bot`); occupancy
+  does not. A nil grade can therefore never show that a branch was
+  examined, so coverage must be a separate list of regions and never a
+  property of the grade.
+. *The choice merge hides the arm.* Componentwise max gives the same grade
+  for a leak on the left and a leak on the right (`merge-hides`). A
+  certificate must read each arm on its own.
+. *Local views do not decide peak occupancy.* choreographic-types records
+  (ledger A-8) two projection-equivalent states with global peaks 3 and 5.
+  The existing theorem `occupancy≤cost` (occupancy-types) gives an
+  order-free bound that is safe but conservative.
+. *The algebra is a proposal.* `ResourceAlgebra.Instances.HWM` is marked
+  DESIGNED. Results over it must be re-checked if occupancy-types publishes
+  its own definition.
+. *The trope point already has a witness.* epistemic-types
+  `Kripke/Residual.agda` proves "presence without identification": the
+  evidence shows that something is present, not which one. A seat count
+  can show that a right party holds the seat without showing which party.
+
+== Proof plan for coverage
+
+Two decisions come first:
+
+* *D1. Incidence.* Which regions count as adjacent to a stage. Proposal:
+  the other arms of the choices on the path to the stage, plus the arms of
+  the next choice after it.
+* *D2. Return direction.* Today's global types are trees, so a branch never
+  returns to the stage. "Toward the stage" needs a join or a loop. Proposal:
+  one direction first, then a join construct (finite), not recursion.
+
+[cols="1,5,2,2",options="header"]
+|===
+| Step | Claim | Kind | Status
+
+| 1 | Positions in a global type; a region is one arm of one choice | Definition | Open (needs D1)
+| 2 | An independent rule for "this arm is adjacent to this stage" | Definition | Open
+| 3 | A function that lists the adjacent arms by walking the type | Definition | Open
+| 4 | Coverage: the list is sound and complete for the rule of step 2 | Theorem | Open
+| 5 | Read the drift on the route into one arm, with no merge | Definition | Sketch here
+| 6 | Drift of a sequence does not depend on order | Theorem | Sketch here
+| 7 | Nil drift on a route iff each party sees nil drift on its own steps | Theorem | Sketch here
+| 8 | Stage capacity: `occupancy≤cost` as an order-free bound, or a named order | Theorem | Open (bound exists)
+| 9 | Certificate soundness: an unneeded region gives nil in each direction | Theorem | On paper in the draft
+| 10 | Two observation maps: the maximum keeps the verdict; the seat count loses it (the swap) | Finite counterexamples | Open
+|===
+
+Step 2 must stay independent of step 3. If the rule and the listing
+function are one definition, step 4 proves nothing.
+
+== Position of the trope
+
+The draft treats holder identity as an optional obligation. The proposal
+here puts it first: a type is an observation of tropes, and the fibre of a
+type is the set of tropes that it identifies. The fibre criterion of the
+draft then decides when a type-level check is enough: exactly when the
+verdict is the same across each fibre. The seat-count swap (step 10) is the
+first test. A compromise that keeps the draft's small first formalisation:
+add the swap as one of its two observation maps.
+
+== What is not established
+
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-12-03. The
+  pinned Guix shell has Agda 2.7.0.1. No run used the pinned shell.
+* No Rocq recheck and no Lean recheck exists.
+* `FrictionSlice.agda` imports resource-algebra, which is outside this
+  repository. Nothing here copies its proofs.
+* The route is written by hand. Plan steps 1 to 4 are not done.
+* `restrict` is defined in the sketch. Nothing proves that it matches
+  `Choreographic.Projection`.
+* Only the direction into an arm is covered (D2).
+* Each party can decide whether the drift is nil, not the exact total: a
+  step counts for its sender and for its receiver.
+* The home of each result is open. Statements that name the
+  high-water-mark type may belong to resource-algebra; the coverage results
+  may belong to choreographic-types. Only theory that no single system owns
+  can enter the theory shelf here, and it then needs a dependant.
+
+== Open questions for the owner
+
+. The family name: friction types, or the draft name.
+. D1 and D2.
+. The home of each result.
+. Whether the judgement gets its own repository, and when.

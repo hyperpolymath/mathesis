@@ -272,9 +272,25 @@ export async function checkerScript(standardsDir = process.env.MATHESIS_STANDARD
   return pinned(CHECKER.path, CHECKER.sha256);
 }
 
+// The repositories that a receipt's (import …) forms name, read from the
+// reader's record: every `imports` list it holds, at any depth, sorted.
+export function importedRepositories(record) {
+  const repos = new Set();
+  const walk = v => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (!v || typeof v !== 'object') return;
+    if (Array.isArray(v.imports)) for (const i of v.imports) if (typeof i?.repository === 'string') repos.add(i.repository);
+    Object.values(v).forEach(walk);
+  };
+  walk(record);
+  return [...repos].sort((a, b) => Number(a > b) - Number(a < b));
+}
+
 // The shared checker of the standards checkout, after the digest checks of both
-// pinned scripts. It returns (row, text) => {ok, reason}, cloning each home
-// repository once, with the pull-request heads that a squashed echo source needs.
+// pinned scripts. It returns (row, text, record) => {ok, reason}, cloning each
+// repository once, with the pull-request heads that a squashed echo source needs:
+// the home repository, and each repository the receipt imports, which the
+// checker takes as `--import OWNER/REPO=DIR` (PROOF-POLICY §8.5.3).
 export async function gitChecker(standardsDir = process.env.MATHESIS_STANDARDS) {
   const script = await checkerScript(standardsDir);
   const work = await mkdtemp(path.join(tmpdir(), 'mathesis-git-'));
@@ -294,12 +310,23 @@ export async function gitChecker(standardsDir = process.env.MATHESIS_STANDARDS) 
     }
     return clones.get(repo);
   };
-  const check = async (row, text) => {
+  const check = async (row, text, record = null) => {
+    // An imported repository names a clone directory and a URL, so it must be
+    // OWNER/REPO by GitHub's rule before anything is cloned (fail closed).
+    const imported = importedRepositories(record);
+    const bad = imported.find(repo => !GITHUB_REPO.test(repo));
+    if (bad !== undefined) return {ok: false, reason: `import ${JSON.stringify(bad)} is not OWNER/REPO`};
     const c = clone(row.repo);
     if (!c.dir) return {ok: false, reason: c.reason};
+    const imports = [];
+    for (const repo of imported) {
+      const i = clone(repo);
+      if (!i.dir) return {ok: false, reason: i.reason};
+      imports.push('--import', `${repo}=${i.dir}`);
+    }
     const file = path.join(await mkdtemp(path.join(work, 'r-')), path.basename(row.receipt.path));
     await writeFile(file, text);
-    const r = run('bash', [script, '--branch', c.branch, file, c.dir]);
+    const r = run('bash', [script, '--branch', c.branch, ...imports, file, c.dir]);
     if (r.status === 0) return {ok: true};
     const why = `${r.stdout}${r.stderr}`.trim().split('\n').filter(l => !l.startsWith('ok ')).slice(-2).join('; ');
     return {ok: false, reason: `check-proof-receipt.sh exit ${r.status}: ${why}`};
@@ -342,7 +369,7 @@ export async function deriveAll(rows, receiptsDir, readProofReceipt, gitCheck = 
   const derived = rows.map(row => ({row, ...derive(row, reads.get(receiptKey(row)) ?? null)}));
   const graded = derived.filter(d => d.pwg === 'PWG-1').map(d => d.row);
   const checks = new Map(await Promise.all(once(graded).map(async ([key, row]) =>
-    [key, gitCheck ? await gitCheck(row, reads.get(key).text) : {ok: false, reason: 'no git check ran'}])));
+    [key, gitCheck ? await gitCheck(row, reads.get(key).text, reads.get(key).record) : {ok: false, reason: 'no git check ran'}])));
   return derived.map(d => (d.pwg === 'PWG-1' ? withGitCheck(d, checks.get(receiptKey(d.row))) : d));
 }
 

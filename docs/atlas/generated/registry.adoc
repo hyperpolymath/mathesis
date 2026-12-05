@@ -10,7 +10,7 @@ assigned (§8.5). A grade is not a discharge (§8.4): `PWG-3` theorems still
 owe their Rocq and Lean legs. Status of this slice: accepted in
 link:../../decisions/0004-claims-registry.adoc[ADR 0004], ratified by the owner.
 
-Census: 12 at `PWG-1`, 5 at `PWG-2ii`, 31 at `PWG-2i`, 0 at `PWG-3`, 0 `ungraded`, of 48 theorems. 6 demonstrations and assumptions are listed and not graded.
+Census: 12 at `PWG-1`, 5 at `PWG-2ii`, 31 at `PWG-2i`, 0 at `PWG-3`, 8 `ungraded`, of 56 theorems. 6 demonstrations and assumptions are listed and not graded.
 
 [cols="2,1,1,4,3",options="header"]
 |===
@@ -25,6 +25,22 @@ Census: 12 at `PWG-1`, 5 at `PWG-2ii`, 31 at `PWG-2i`, 0 at `PWG-3`, 0 `ungraded
 |https://github.com/hyperpolymath/mathesis/blob/10f9f46ff7e1c8a0433164bc8bf6d8f30842fd4c/docs/status/PROOF-STATUS.adoc[hyperpolymath/mathesis#APP-4] at `10f9f46ff7e1`; the receipt describes `8c55804163fd` |theorem |`PWG-2ii` |Status never upgrades: the evidence status of an output is never stronger than the weakest status of the inputs that it depends on. (`Applied.Missing`: `Proofs.members-needs`, `Proofs.receipts-needs`, `Proofs.payments-needs`, `Proofs.closing-needs`, `Proofs.shortfall-needs`, `Proofs.cashOk-needs`, `Proofs.hours-needs`, `Proofs.capacityOk-needs`, `Proofs.gap-needs`) |the reader derives PWG-2ii from the legs and receipts at `8c55804163fd`
 
 |https://github.com/hyperpolymath/mathesis/blob/10f9f46ff7e1c8a0433164bc8bf6d8f30842fd4c/docs/status/PROOF-STATUS.adoc[hyperpolymath/mathesis#THY-1] at `10f9f46ff7e1`; the receipt describes `8c55804163fd` |theorem |`PWG-2ii` |In a dependency graph whose edges are guarded by features closed under Horn rules, and by an arbitrary per-target condition, a node unreachable with every feature requested is unreachable under any request, on each target (`Cargo.absent-under-all-features`). The general form is `Monotone.reach-mono`: reachability over a monotone family of edge sets is monotone. (`FeatureReachability`: `Cargo.absent-under-all-features`, `Monotone.reach-mono`) |the reader derives PWG-2ii from the legs and receipts at `8c55804163fd`
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-1] at `41e03283ee7a` |theorem |`ungraded` |Three-way merge is symmetric in its two sides. (`MergeHeal`: `merge3-sym`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-2] at `41e03283ee7a` |theorem |`ungraded` |Where the landing kept the parent value, the oracle keeps the child value and has no conflict. This holds for whole trees also. (`MergeHeal`: `oracle-faithful`, `heal-keeps-child`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-3] at `41e03283ee7a` |theorem |`ungraded` |Where the child did not change a region, the oracle takes the value on main. (`MergeHeal`: `oracle-untouched`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-4] at `41e03283ee7a` |theorem |`ungraded` |Where the parent, or the child, did not change a region, plain merge equals the oracle. (`MergeHeal`: `naive-exact`, `naive-child-untouched`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-5] at `41e03283ee7a` |theorem |`ungraded` |Where parent and child both changed a region, plain merge reports a conflict that the oracle does not have. (`MergeHeal`: `naive-false-conflict`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-6] at `41e03283ee7a` |theorem |`ungraded` |Where the child put a region back to the fork value, plain merge is clean and differs from the oracle: the child change is lost. (`MergeHeal`: `naive-silent-loss`, `naive-not-oracle`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-7] at `41e03283ee7a` |theorem |`ungraded` |On a landing that kept the parent tree, `rebase --onto` reproduces each child tree and agrees with the oracle. (`MergeHeal`: `replay-faithful`, `replay-is-oracle`) |no machine receipt in the home repository
+
+|https://github.com/hyperpolymath/oikosbot/blob/41e03283ee7ac21242187e31cfe9324374e62f05/verification/proofs/README.adoc[hyperpolymath/oikosbot#MH-8] at `41e03283ee7a` |theorem |`ungraded` |Off such a landing, `rebase --onto` and the oracle can both be clean and differ. (`MergeHeal`: `replay-not-oracle`) |no machine receipt in the home repository
 
 |https://github.com/hyperpolymath/proven/blob/4ac09e36c6b710099b4ceadb26066a83d949dd8f/docs/status/LIFECYCLE-PROOF-STATUS.adoc[hyperpolymath/proven#ABI-LC-D1] at `4ac09e36c6b7`; the receipt describes `8da3131d19ef` |demonstration |`ungraded` |The production Idris lifecycle policy reaches the Linux x86_64 static and shared libraries through the Zig/RefC bridge; actual C and Rust callers observe the specified initialization, shutdown and readiness behavior, and a corrupted generated lifecycle reply is rejected with readiness false. |demonstration, not a theorem (§8.1); engineering identity, declared source binding and evidence digests checked; execution and source correspondence not re-proved
 

@@ -135,6 +135,8 @@ than one.
 
 |https://github.com/hyperpolymath/invariant-path[hyperpolymath/invariant-path] |1 |0 |agda 1 |16 |0 |0 |0 |0 |—
 
+|https://github.com/hyperpolymath/oikosbot[hyperpolymath/oikosbot] |1 |0 |agda 1 |12 |0 |0 |0 |0 |—
+
 |https://github.com/hyperpolymath/zerostep[hyperpolymath/zerostep] |1 |0 |isabelle 1 |16 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 |===
 

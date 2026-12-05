@@ -9,7 +9,7 @@ import {readFileSync, mkdtempSync, mkdirSync, writeFileSync, copyFileSync} from 
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {isClaimId, validate, loadReader, derive, deriveAll, withGitCheck, findTool, gitChecker, checkerScript, render, READER, CHECKER, GENERATOR} from '../../scripts/registry/claims-registry.mjs';
+import {isClaimId, validate, loadReader, derive, deriveAll, withGitCheck, findTool, gitChecker, checkerScript, importedRepositories, render, READER, CHECKER, GENERATOR} from '../../scripts/registry/claims-registry.mjs';
 import {parseJsonl} from '../../scripts/atlas/census-atlas.mjs';
 
 const rows = parseJsonl(readFileSync(new URL('../../docs/atlas/claims/claims.jsonl', import.meta.url), 'utf8'));
@@ -238,4 +238,28 @@ test('the checker runs only beside the pinned canon reader and generator', async
 test('a claim id names a GitHub repository by GitHub\'s own rule', () => {
   expect(isClaimId('hyperpolymath/resource-algebra#C-1')).toBe(true);
   for (const id of ['../..#C-1', 'o/..#C-1', 'o_x/r#C-1', 'o#C-1', '#C-1', 'o/r#']) expect(isClaimId(id)).toBe(false);
+});
+
+test('the git check gets a clone of every repository a receipt imports', () => {
+  const record = {claims: [
+    {legs: [{receipts: [{imports: [{repository: 'b/two'}, {repository: 'a/one'}]}]}]},
+    {legs: [{receipts: [{imports: [{repository: 'a/one'}]}, {imports: []}]}]},
+  ]};
+  expect(importedRepositories(record)).toEqual(['a/one', 'b/two']);
+  expect(importedRepositories(null)).toEqual([]);
+  expect(importedRepositories({claims: [{legs: [{receipts: [{imports: [{repository: 7}]}]}]}]})).toEqual([]);
+});
+
+test('an imported repository that is not OWNER/REPO is refused before any clone', async () => {
+  const check = await gitChecker();
+  try {
+    for (const repository of ['a/../../x', '../x', 'a/b/c', 'a']) {
+      const r = await check({...theorem, receipt: {path: 'r_praxis.deed', sha256: 'a'.repeat(64)}}, fixture(),
+        {imports: [{repository}]});
+      expect(r.ok).toBe(false);
+      expect(r.reason).toBe(`import ${JSON.stringify(repository)} is not OWNER/REPO`);
+    }
+  } finally {
+    await check.cleanup();
+  }
 });

@@ -207,6 +207,7 @@
 * `hyperpolymath/ochrance` — engineering; 48 own proof files, 404 detected declarations; provers: idris2 48
 * `hyperpolymath/ochrance-framework` — engineering; 14 own proof files, 123 detected declarations; provers: idris2 14
 * `hyperpolymath/odds-and-sods-package-manager` — engineering; 4 own proof files, 41 detected declarations; provers: idris2 4
+* `hyperpolymath/oikosbot` — theory; 1 own proof files, 12 detected declarations; provers: agda 1
 * `hyperpolymath/ordinal-notation` — theory; 78 own proof files, 625 detected declarations; provers: agda 78
 * `hyperpolymath/otpiser` — engineering; 9 own proof files, 157 detected declarations; provers: idris2 9
 

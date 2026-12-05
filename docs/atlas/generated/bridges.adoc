@@ -10,11 +10,14 @@ stays `unassessed` until a person reviews a comparison that a home repository
 holds. The full record, with the commit, path and blob digest at each end, comes
 with re-anchoring plan WO 5.2.
 
-Candidates: 3.
+Candidates: 4.
 
 [cols="2,4,4,1,1,3",options="header"]
 |===
 |Bridge |Subject |Endpoints (§2.2 state) |Relation |State |Source; note
+
+|`absolute-zero-ond-epistemic-blind` |Observational Null Disclosure (is-OND, OND-1) of absolute-zero and its restatement in epistemic-types, where it is linked to the grades Blind and ClassBlind |https://github.com/hyperpolymath/absolute-zero[hyperpolymath/absolute-zero] agda `is-OND (proofs/agda/OND.agda)` (INVENTORIED) +
+https://github.com/hyperpolymath/epistemic-types[hyperpolymath/epistemic-types] agda `is-OND, blind->ond, ond-all->blind (src/EpistemicTypes/Kripke/NullDisclosure.agda)` (AGDA-PENDING) |`unassessed` |`BRIDGE-PENDING` |hyperpolymath/epistemic-types draft pull request 58 at fdc58cd (ledger row SS-5, docs/socratic-standpoint.adoc), which restates hyperpolymath/absolute-zero proofs/agda/OND.agda at 00ae6fb; epistemic-types restates is-OND by hand with builtins only, because the original uses agda-stdlib; no tool compares the two texts and neither repository imports the other. Inside epistemic-types it is proved that Blind gives OND under every observation model and that OND under O-all gives Blind. The epistemic-types module is in a draft pull request, not on main, and was checked with Agda 2.6.3 before its hosted run. The absolute-zero side was read and not run. Only OND-1 is restated; OND-2 to OND-6 are not
 
 |`choreographic-maxplus-tropical` |The MaxPlus rows of choreographic-types and the MaxPlus instance of tropical-types |https://github.com/hyperpolymath/choreographic-types[hyperpolymath/choreographic-types] agda `MaxPlus rows` (AGDA-PENDING) +
 https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] lean `MaxPlus instance` (NOT-INVENTORIED) |`unassessed` |`BRIDGE-PENDING` |reconciliation register of 2026-11-09 (choreographic-types row); choreographic-types says the rows equal the tropical-types Lean instance; that is not proved, and the Lean side is not audited

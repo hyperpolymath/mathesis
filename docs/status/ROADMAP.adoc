@@ -218,6 +218,16 @@ One pull request that changes census rows is open at a time (atlas README,
   `claims.jsonl` gains no record, because trope-checker has no receipt in the
   form that the pinned canon reader accepts. Open at the same time: pull
   request 100, which changes the row of `hyperpolymath/ddraig-ssg` only.
+* 2026-12-05: the row of `hyperpolymath/oikosbot`, taken by
+  `scripts/census/update-rows.sh`. The repository had no row: its first proof
+  file, `verification/proofs/agda/MergeHeal.agda`, merged into its main
+  branch as commit `d22fe75` (pull request 126). The row is at commit
+  `41e0328` (pull request 127, which gave the claims the ids MH-1 to MH-8). It
+  counts 1 own file and 12 declarations, with 0 holes, 0 axioms and 0 unsafe
+  flags. `claims.jsonl` pins the 8 claims at the same commit with a null
+  receipt, so the registry derives `ungraded` for each: oikosbot has no
+  receipt yet. Open at the same time: pull request 100, which changes the row
+  of `hyperpolymath/ddraig-ssg` only.
 
 === Re-anchoring: stage 3 (2026-11-11)
 

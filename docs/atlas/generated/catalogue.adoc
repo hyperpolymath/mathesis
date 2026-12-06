@@ -537,9 +537,6 @@ than one.
 
 == Not reached
 
-The listing of 2026-11-09 also counted 40 private repositories. The census
-does not read them, and this catalogue names none of them.
+The listing of 2026-11-09 also counted 40 private repositories. 
+The census does not read them, and this catalogue names none of them.
 
-These public repositories could not be cloned:
-
-* hyperpolymath/proven-cicd

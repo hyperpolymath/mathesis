@@ -53,7 +53,7 @@
 * `metadatastician/cerro-torre` — engineering; 38 own proof files, 91 detected declarations; provers: idris2 8, spark 28, other 2
 * `hyperpolymath/chapeliser` — engineering; 9 own proof files, 136 detected declarations; provers: idris2 9
 * `hyperpolymath/checky-monkey` — engineering; 3 own proof files, 33 detected declarations; provers: idris2 3
-* `hyperpolymath/choreographic-types` — theory; 34 own proof files, 214 detected declarations; provers: agda 34
+* `hyperpolymath/choreographic-types` — theory; 36 own proof files, 218 detected declarations; provers: agda 36
 * `catachresis-colloquium/chronicles-of-slavia` — engineering; 11 own proof files, 73 detected declarations; provers: agda 1, lean 1, rocq 1, idris2 7, tla 1
 * `hyperpolymath/cicd-squabbler` — engineering; 4 own proof files, 6 detected declarations; provers: spark 2, creusot 1, other 1
 * `hyperpolymath/civic-connect` — engineering; 4 own proof files, 46 detected declarations; provers: idris2 4
@@ -88,14 +88,14 @@
 
 * `hyperpolymath/echidna` — theory; 163 own proof files, 1676 detected declarations; provers: agda 28, lean 18, rocq 9, isabelle 6, idris2 41, spark 17, smt-atp 31, why3 1, fstar 6, dafny 1, alloy 1, other 4
 * `hyperpolymath/echidnabot` — theory; 12 own proof files, 82 detected declarations; provers: agda 2, lean 4, rocq 3, idris2 3
-* `hyperpolymath/echo-types` — theory; 165 own proof files, 1759 detected declarations; provers: agda 163, lean 1, rocq 1
+* `hyperpolymath/echo-types` — theory; 165 own proof files, 1762 detected declarations; provers: agda 163, lean 1, rocq 1
 * `hyperpolymath/eclexia` — theory; 11 own proof files, 218 detected declarations; provers: agda 1, rocq 6, idris2 4
 * `hyperpolymath/eclexiaiser` — engineering; 9 own proof files, 121 detected declarations; provers: idris2 9
 * `catachresis-colloquium/enaction-engine` — engineering; 20 own proof files, 199 detected declarations; provers: agda 1, lean 1, rocq 1, idris2 16, tla 1
 * `catachresis-colloquium/enterglide-ncc-137-k` — engineering; 1 own proof files, 13 detected declarations; provers: idris2 1
 * `hyperpolymath/ephapax` — engineering; 48 own proof files, 719 detected declarations; provers: rocq 24, idris2 24
 * `hyperpolymath/ephapaxiser` — engineering; 9 own proof files, 133 detected declarations; provers: idris2 9
-* `hyperpolymath/epistemic-types` — theory; 60 own proof files, 513 detected declarations; provers: agda 60
+* `hyperpolymath/epistemic-types` — theory; 69 own proof files, 590 detected declarations; provers: agda 69
 * `hyperpolymath/error-lang` — engineering; 5 own proof files, 57 detected declarations; provers: idris2 5
 * `catachresis-colloquium/evil-weevil` — engineering; 12 own proof files, 274 detected declarations; provers: idris2 12
 * `hyperpolymath/ExactCounts.jl` — theory; 15 own proof files, 236 detected declarations; provers: agda 15
@@ -208,7 +208,7 @@
 * `hyperpolymath/ochrance-framework` — engineering; 14 own proof files, 123 detected declarations; provers: idris2 14
 * `hyperpolymath/odds-and-sods-package-manager` — engineering; 4 own proof files, 41 detected declarations; provers: idris2 4
 * `hyperpolymath/oikosbot` — theory; 1 own proof files, 12 detected declarations; provers: agda 1
-* `hyperpolymath/ordinal-notation` — theory; 78 own proof files, 625 detected declarations; provers: agda 78
+* `hyperpolymath/ordinal-notation` — theory; 82 own proof files, 656 detected declarations; provers: agda 78, idris2 2, tla 2
 * `hyperpolymath/otpiser` — engineering; 9 own proof files, 157 detected declarations; provers: idris2 9
 
 == P

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Claims: the primary record (pilot)
+:toc: preamble
+
+This folder is the claims-first pilot (experiment X4 of the discoverability
+audit). The aim is a Mathesis that a person can read: each entry says *what is
+claimed, in words*, how settled it is, where it was argued, what it rests on,
+and which formal artefacts bear on it. The census becomes a *validator* over
+these claims rather than the thing a reader has to decode.
+
+== Files
+
+[cols="1,3",options="header"]
+|===
+|Path |Contents
+
+|`claims.jsonl`
+|One Claim per line: `id` (`topic/slug`), `title`, `statement` in plain words,
+`status`, `source` (a fixed git address: repository, full commit, path),
+`depends_on`, `formal` pointers, `cites`, `note`, and who proposed and reviewed it.
+
+|`topics.jsonl`
+|One topic per line: its title, a plain summary, and its home repository.
+
+|`../reader/<topic>.adoc`
+|Generated Reader pages (`just claims`). Do not edit them.
+|===
+
+== Status
+
+A Claim can be `DEFINITION`, `STANDARD` (a cited known result), `PAPER`
+(argued in full, no machine check yet), `MECHANISED` (receipted), `CONJECTURE`,
+`OPEN` or `OUT-OF-SCOPE`. Unlike the registry in `docs/atlas/claims/`, which
+admits receipted theorems only, a Claim may record work that is argued but not
+yet mechanised. That is what lets work done on paper be found at all.
+
+== What the validator enforces (`just claims-check`)
+
+* Only a `MECHANISED` claim names a receipt, and that receipt must be a claim
+  of the registry (`docs/atlas/claims/claims.jsonl`).
+* A `PAPER` or `MECHANISED` claim may not rest on a `CONJECTURE`, `OPEN` or
+  `OUT-OF-SCOPE` claim, and dependencies may not form a cycle.
+* Every repository named is public and in the census inventory. Every source
+  and formal pointer names a full commit.
+* No formal pointer may point into a generator template (a `templates/`
+  directory, or a file name holding a double-brace or `@@NAME@@` generator placeholder).
+
+`stubAudit` applies the same template test to the files the census counted. On
+the census row for `hyperpolymath/maa-framework` (commit `314750d`) it returns
+`STUB-ONLY`: all eight counted proof files are `aletheia/templates/...`
+generator stubs. The row's `agda 3, spark 3, other 2` therefore says nothing
+about MAA. The test `tests/claims/claims.test.mjs` pins this.
+
+== Where the first claims come from
+
+The MPR claims transcribe `MPR-FOUNDATIONS.adoc` (2026-10-22). Its only
+surviving copy is inside `mpr-handover-complete.zip` in maa-framework commit
+`a5a76dc`, uploaded and deleted the same day. None of its patches was applied.
+The sources cite that commit, so they stay reachable even though the file is
+gone from `main`.

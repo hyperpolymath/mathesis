@@ -1,0 +1,8 @@
+{"blob":"e6e837cdd323fc6659df3a387312d14cb3c682db","ext":"gpr","path":"aletheia/templates/ada/@@MOD_NAME@@.gpr","repo":"hyperpolymath/maa-framework"}
+{"blob":"f01d40941138d381d929854573354550d134359f","ext":"adb","path":"aletheia/templates/ada/src/@@MOD_NAME@@.adb","repo":"hyperpolymath/maa-framework"}
+{"blob":"03c577d684ec1d41bcd76f1b9a3e49878cb40cf6","ext":"ads","path":"aletheia/templates/ada/src/@@MOD_NAME@@.ads","repo":"hyperpolymath/maa-framework"}
+{"blob":"b639a37f803443812c2c0cdc26683e8c4aac8b93","ext":"adb","path":"aletheia/templates/ada/src/main.adb","repo":"hyperpolymath/maa-framework"}
+{"blob":"2c2fcc956885fc84175a7b54b7fbd5df64bedbb4","ext":"gpr","path":"aletheia/templates/ada/tests/tests.gpr","repo":"hyperpolymath/maa-framework"}
+{"blob":"d947bebdefe0d4dcce79692ebc0f657d00deb148","ext":"agda-lib","path":"aletheia/templates/agda/@@PROJECT_NAME@@.agda-lib","repo":"hyperpolymath/maa-framework"}
+{"blob":"5e81fda652023e1de75e6f6ea60f760c6fcf03fb","ext":"agda","path":"aletheia/templates/agda/src/@@MOD_CAMEL@@.agda","repo":"hyperpolymath/maa-framework"}
+{"blob":"2f2f2906f49658bef74628c86c818b32ea12ca0b","ext":"agda","path":"aletheia/templates/agda/src/Properties.agda","repo":"hyperpolymath/maa-framework"}

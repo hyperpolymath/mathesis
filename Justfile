@@ -711,8 +711,8 @@ check: check-views site-check check-proofs receipt-check
 
 # Needs bun, network for the receipts, and MATHESIS_STANDARDS (see `registry`).
 # Views current: catalogue, census tests, atlas, claims registry, bridges and
-# the worked cohort examples
-check-views: catalogue-check census-test atlas-check registry-check applied-check ultraplan-check adr-check repo-files-test
+# the worked cohort examples, and the claims-first Reader (docs/reader/)
+check-views: catalogue-check census-test atlas-check registry-check applied-check ultraplan-check adr-check repo-files-test claims-check
 
 # Needs agda, coqc and lean, e.g. in the pinned Guix:
 #   guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- just check-proofs
@@ -767,6 +767,16 @@ registry:
     bun scripts/registry/claims-registry.mjs build
 
 # Fail if the committed registry view is stale (needs MATHESIS_STANDARDS, as above)
+# Claims-first pilot (docs/claims/README.adoc): validate the typed claims and
+# write the plain-language Reader pages to docs/reader/. Needs bun only.
+claims:
+    bun scripts/claims/claims.mjs build
+
+# Fail if a claim is invalid or a Reader page is stale
+claims-check:
+    bun scripts/claims/claims.mjs check
+    bun test tests/claims/
+
 registry-check:
     bun scripts/registry/claims-registry.mjs check
     bun scripts/registry/theory-ledger.mjs verify

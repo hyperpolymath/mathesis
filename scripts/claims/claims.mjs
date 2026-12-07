@@ -57,12 +57,12 @@ const closed = (o, allowed, label, where) => {
 // template blobs; this catches every other generator (aletheia's, for one).
 export const isStubPath = p => /(^|\/)templates?\//.test(p) || /@@[A-Z_]+@@|\{\{[A-Z_]+\}\}/.test(p);
 
-// Audit the files the census counted for one repository (census-repo.sh
-// files.jsonl records). TEMPLATE-ONLY means every counted file is a stub, so the
-// row's prover counts say nothing about the repository's own proofs.
 // Plain code-unit order: the same on every machine, unlike localeCompare.
 const byCodeUnit = (a, b) => Number(a > b) - Number(a < b);
 
+// Audit the files the census counted for one repository (census-repo.sh
+// files.jsonl records). TEMPLATE-ONLY means every counted file is a stub, so the
+// row's prover counts say nothing about the repository's own proofs.
 export function stubAudit(files) {
   const stubs = files.filter(f => isStubPath(f.path));
   const own = files.length, stub = stubs.length, substantive = own - stub;

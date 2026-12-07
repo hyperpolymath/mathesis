@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
 import {test, expect} from 'bun:test';
 import {readFileSync} from 'node:fs';
-import {validateClaims, stubAudit, isStubPath, renderReader} from '../../scripts/claims/claims.mjs';
+import {validateClaims, stubAudit, isStubPath, renderReader, readerPlan, GENERATED_MARK} from '../../scripts/claims/claims.mjs';
 import {parseJsonl} from '../../scripts/atlas/census-atlas.mjs';
 
 const read = p => parseJsonl(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -19,7 +19,10 @@ const top = [{topic: 't', title: 'T', summary: 'S', home_repository: 'o/a'}];
 const good = {id: 't/x', topic: 't', title: 'X', status: 'PAPER', statement: 'x holds',
   source: {repository: 'o/a', commit: C, path: 'a.adoc'}, depends_on: [], formal: [], cites: [],
   proposed_by: 'agent', reviewed_by: null};
-const tctx = {topics: top, inventory: inv, registry: [{id: 'o/a#N-1', receipt: 'r1'}, {id: 'o/a#N-2', receipt: null}]};
+const tctx = {topics: top, inventory: inv, registry: [
+  {id: 'o/a#N-1', kind: 'theorem', receipt: 'r1'}, {id: 'o/a#N-2', kind: 'theorem', receipt: null},
+  {id: 'o/a#A-1', kind: 'assumption', receipt: 'r3'}, {id: 'o/a#D-1', kind: 'demonstration', receipt: 'r4'},
+]};
 const v = cs => validateClaims(cs, tctx);
 
 test('the committed claims validate against the census inventory and the registry', () => {
@@ -61,6 +64,9 @@ test('only a mechanised claim names a receipt, and only a registry receipt', () 
   expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#N-9'}])).toThrow(/needs a receipt/);
   expect(v([{...good, status: 'MECHANISED', receipt: 'o/a#N-1'}])).toHaveLength(1);
   expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#N-2'}])).toThrow(/needs a receipt/);
+  // A receipted assumption or demonstration is not a mechanised theorem.
+  expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#A-1'}])).toThrow(/needs a receipt/);
+  expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#D-1'}])).toThrow(/needs a receipt/);
   expect(() => v([{...good, receipt: 'o/a#N-1'}])).toThrow(/Only a MECHANISED/);
 });
 
@@ -79,6 +85,7 @@ test('validation fails closed', () => {
   expect(() => v([good, good])).toThrow(/Duplicate/);
   expect(() => v([{...good, pwg: 'PWG-1'}])).toThrow(/Unknown field/);
   expect(() => v([{...good, status: 'PROVEN'}])).toThrow(/Unknown status/);
+  expect(() => v([{...good, status: ['MECHANISED']}])).toThrow(/Unknown status/);
   expect(() => v([{...good, id: 'u/x'}])).toThrow(/prefix/);
   expect(() => v([{...good, source: {...good.source, commit: 'abc1234'}}])).toThrow(/full commit/);
   expect(() => v([{...good, source: {...good.source, repository: 'o/p'}}])).toThrow(/not public/);
@@ -95,4 +102,24 @@ test('the reader states each claim in words before its evidence, and is determin
   const p2 = renderReader(t2, [{...good, id: 'u/z', topic: 'u', depends_on: ['t/x', 'u/w']}]);
   expect(p2).toContain('xref:t.adoc#t--x[t/x]');
   expect(p2).toContain('<<u--w>>');
+});
+
+test('evidence links encode path segments and the overview escapes pipes', () => {
+  const t = {topic: 't', title: 'T', summary: 'S', home_repository: 'o/a'};
+  const page = renderReader(t, [{...good, title: 'A | B', source: {...good.source, path: 'notes/R#1 x.adoc'}}]);
+  expect(page).toContain('/blob/' + C + '/notes/R%231%20x.adoc[');
+  expect(page).toContain(String.raw`|<<t--x,A \| B>> |PAPER`);
+  expect(page).toContain('== A | B');
+});
+
+test('build removes generated pages whose topic is gone, and never a hand-written page', () => {
+  const t = {topic: 't', title: 'T', summary: 'S', home_repository: 'o/a'};
+  const existing = new Map([
+    ['t.adoc', GENERATED_MARK + '\nold\n'],
+    ['gone.adoc', '// SPDX-License-Identifier: CC-BY-SA-4.0\n' + GENERATED_MARK + '\n= Gone\n'],
+    ['notes.adoc', '= Hand-written notes\n'],
+  ]);
+  const {write, remove} = readerPlan([t], [good], existing);
+  expect([...write.keys()]).toEqual(['t.adoc']);
+  expect(remove).toEqual(['gone.adoc']);
 });

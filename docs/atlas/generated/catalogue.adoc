@@ -45,6 +45,8 @@ than one.
 
 |https://github.com/metadatastician/MetaManifold-Evidence[metadatastician/MetaManifold-Evidence] |49 |0 |agda 13, lean 18, rocq 18 |341 |0 |1 |0 |0 |`PROOF-STATUS.adoc`
 
+|https://github.com/hyperpolymath/marches[hyperpolymath/marches] |46 |14 |agda 29, lean 17 |370 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/absolute-zero[hyperpolymath/absolute-zero] |42 |0 |agda 7, lean 11, rocq 16, isabelle 2, idris2 5, smt-atp 1 |1074 |7 |87 |0 |4 |`PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/protocol-squisher[hyperpolymath/protocol-squisher] |42 |0 |agda 10, lean 4, rocq 4, isabelle 2, idris2 12, tla 6, smt-atp 4 |365 |0 |2 |0 |0 |`provenance/PROOF-NEEDS.adoc`
@@ -64,8 +66,6 @@ than one.
 |https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] |29 |15 |agda 26, lean 2, rocq 1 |575 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] |29 |0 |lean 20, isabelle 9 |564 |4 |0 |0 |0 |`PROOF-STATUS.adoc`
-
-|https://github.com/hyperpolymath/marches[hyperpolymath/marches] |27 |4 |agda 10, lean 17 |244 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/my-lang[hyperpolymath/my-lang] |25 |0 |rocq 16, idris2 9 |617 |0 |26 |0 |0 |`docs/proof-debt.md`
 

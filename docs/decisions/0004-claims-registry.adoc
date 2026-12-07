@@ -58,12 +58,14 @@ and the tests prove each failure.
 `docs/atlas/census/repos.jsonl`: the registry never names a private
 repository, so it cannot leak one (brief §7).
 |`claim` |The claim's id in the home repository's proof-status file (`N-7`, `L-6`).
-|`kind` |`theorem` (graded, §8.1), `demonstration` (a TESTED example) or `assumption`
-(an ASSUMED hypothesis). Only theorems are graded.
+|`kind` |`theorem` (graded, §8.1), `engineering` (an engineering proof, §8.1:
+never graded), `demonstration` (a TESTED example) or `assumption` (an ASSUMED
+hypothesis). Only theorems are graded.
 |`statement` |The statement in the home repository's own wording. Mathesis
 does not restate mathematics.
 |`status_doc` |The home repository's proof-status file.
-|`agda` |For a theorem: `{module, names}`, the Agda source of truth (§1). `null`
+|`agda` |For a theorem: `{module, names}`, the Agda source of truth (§1). An
+engineering proof checked in Agda may name its module the same way. `null`
 otherwise.
 |`shelf` |For a theorem whose home is Mathesis only: `theory` or `applied`
 (owner ruling 2026-11-12). A theory-shelf theorem needs an admission record
@@ -147,6 +149,31 @@ grade. It refuses the secret-types receipt at `eee4e40` ("unexpected clause
 (identity) in the receipt"): the receipt predates the §8.5.1 shape. The same
 change adds `hyperpolymath/mathesis#THY-1`, pinned at `9aa1662`, the commit
 that holds its CI receipts. The reader derives `PWG-1` for it.
+
+==== Engineering proofs (amendment 2026-12-07)
+
+Owner ruling 2026-12-07, through the selector: an engineering proof is a kind
+of its own, `engineering`, and not a demonstration carrying an ADR 0006
+receipt. PROOF-POLICY §8.1 grades theory theorems only. A machine-checked
+statement about an implementation (Creusot with Pearlite, Verus, SPARK, Idris 2,
+or Agda about the home repository's own functions and types) carries a §5
+token in its home status file and no grade.
+
+* `validate` accepts `engineering`, with or without `agda` names, and never
+  with a `shelf`.
+* The derivation gives `ungraded` with the reason "engineering proof: §5
+  tokens only, never graded (§8.1)", whatever the receipt derives for the same
+  claim id. A receipt the reader refuses is still shown, as for the other kinds
+  that are not theorems.
+* An ADR 0006 JSON receipt on an `engineering` row is refused and stops the
+  build: that profile is for demonstrations only.
+* The census line counts engineering proofs, demonstrations and assumptions
+  apart from the theorems, each by kind.
+
+The registry reads no §5 token: a record still holds none, and the token
+stays in the home repository's status file. Reading it from a receipt needs
+a receipt shape for engineering proofs, which PROOF-POLICY does not yet
+define.
 
 === Alternatives considered
 

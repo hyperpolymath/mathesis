@@ -30,16 +30,20 @@ these claims rather than the thing a reader has to decode.
 
 A Claim can be `DEFINITION`, `STANDARD` (a cited known result), `PAPER`
 (argued in full, no machine check yet), `MECHANISED` (receipted), `CONJECTURE`,
-`OPEN` or `OUT-OF-SCOPE`. Unlike the registry in `docs/atlas/claims/`, which
-admits receipted theorems only, a Claim may record work that is argued but not
-yet mechanised. That is what lets work done on paper be found at all.
+`OPEN` or `OUT-OF-SCOPE`. The registry in `docs/atlas/claims/` holds theorems
+and demonstrations taken from prover sources, some with a receipt and some with
+a null one. A Claim may also record work that is argued but not yet in any
+prover. That is what lets work done on paper be found at all. A `MECHANISED`
+Claim is stricter than the registry: it must name a registry record whose
+receipt is not null.
 
 == What the validator enforces (`just claims-check`)
 
 * Only a `MECHANISED` claim names a receipt, and that receipt must be a claim
-  of the registry (`docs/atlas/claims/claims.jsonl`).
+  of the registry (`docs/atlas/claims/claims.jsonl`) with a non-null receipt.
 * A `PAPER` or `MECHANISED` claim may not rest on a `CONJECTURE`, `OPEN` or
-  `OUT-OF-SCOPE` claim, and dependencies may not form a cycle.
+  `OUT-OF-SCOPE` claim, directly or through other claims, and dependencies may
+  not form a cycle.
 * Every repository named is public and in the census inventory. Every source
   and formal pointer names a full commit.
 * No formal pointer may point into a generator template (a `templates/`

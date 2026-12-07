@@ -19,7 +19,7 @@ const top = [{topic: 't', title: 'T', summary: 'S', home_repository: 'o/a'}];
 const good = {id: 't/x', topic: 't', title: 'X', status: 'PAPER', statement: 'x holds',
   source: {repository: 'o/a', commit: C, path: 'a.adoc'}, depends_on: [], formal: [], cites: [],
   proposed_by: 'agent', reviewed_by: null};
-const tctx = {topics: top, inventory: inv, registry: [{id: 'o/a#N-1'}]};
+const tctx = {topics: top, inventory: inv, registry: [{id: 'o/a#N-1', receipt: 'r1'}, {id: 'o/a#N-2', receipt: null}]};
 const v = cs => validateClaims(cs, tctx);
 
 test('the committed claims validate against the census inventory and the registry', () => {
@@ -60,6 +60,7 @@ test('only a mechanised claim names a receipt, and only a registry receipt', () 
   expect(() => v([{...good, status: 'MECHANISED'}])).toThrow(/needs a receipt/);
   expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#N-9'}])).toThrow(/needs a receipt/);
   expect(v([{...good, status: 'MECHANISED', receipt: 'o/a#N-1'}])).toHaveLength(1);
+  expect(() => v([{...good, status: 'MECHANISED', receipt: 'o/a#N-2'}])).toThrow(/needs a receipt/);
   expect(() => v([{...good, receipt: 'o/a#N-1'}])).toThrow(/Only a MECHANISED/);
 });
 
@@ -68,6 +69,8 @@ test('dependencies exist, do not cycle, and do not rest an assertion on a conjec
   expect(() => v([{...good, depends_on: ['t/z']}])).toThrow(/Unknown dependency/);
   expect(() => v([{...good, depends_on: ['t/y']}, y])).toThrow(/rests on t\/y \(CONJECTURE\)/);
   expect(v([{...good, status: 'CONJECTURE', depends_on: ['t/y']}, y])).toHaveLength(2);
+  const d = {...good, id: 't/d', status: 'DEFINITION', depends_on: ['t/y']};
+  expect(() => v([{...good, depends_on: ['t/d']}, d, y])).toThrow(/rests on t\/y \(CONJECTURE\) via t\/d/);
   const a = {...good, id: 't/a', depends_on: ['t/b']}, b = {...good, id: 't/b', depends_on: ['t/a']};
   expect(() => v([a, b])).toThrow(/cycle/);
 });
@@ -88,4 +91,8 @@ test('the reader states each claim in words before its evidence, and is determin
   expect(page).toContain('No machine has checked it yet.');
   expect(page.indexOf('== Confinement')).toBeLessThan(page.indexOf('== The guarantee survives compilation'));
   expect(page).not.toMatch(/\{\{|@@/);
+  const t2 = {topic: 'u', title: 'U', summary: 'S', home_repository: 'o/a'};
+  const p2 = renderReader(t2, [{...good, id: 'u/z', topic: 'u', depends_on: ['t/x', 'u/w']}]);
+  expect(p2).toContain('xref:t.adoc#t--x[t/x]');
+  expect(p2).toContain('<<u--w>>');
 });

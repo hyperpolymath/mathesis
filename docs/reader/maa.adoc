@@ -23,7 +23,7 @@ Because reversibility and obliteration exclude each other on the same data, Mutu
 
 *Status:* PAPER. Argued in full on paper. No machine has checked it yet.
 
-*Rests on:* <<mpr--R6-rmr-rmo-tension>>
+*Rests on:* xref:mpr.adoc#mpr--R6-rmr-rmo-tension[mpr/R6-rmr-rmo-tension]
 
 *Argued in:* https://github.com/hyperpolymath/maa-framework/blob/a5a76dc891dd6534c92e0eb29ed210d18a8e59a8/mpr-handover-complete.zip[hyperpolymath/maa-framework@a5a76dc: mpr-handover-complete.zip → MPR-FOUNDATIONS.adoc], §3, R6, consequences for MAA
 

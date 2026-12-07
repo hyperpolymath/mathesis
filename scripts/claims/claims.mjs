@@ -86,7 +86,9 @@ export function validateClaims(claims, {topics, inventory, registry = []}) {
   const visibility = new Map(inventory.map(r => [r.full_name, r.visibility]));
   validateTopics(topics, visibility);
   const topicNames = new Set(topics.map(t => t.topic));
-  const receipted = new Set(registry.map(r => r.id));
+  // A registry record with a null receipt (a demonstration, or a theorem not yet
+  // receipted) does not count: MECHANISED needs an actual receipt.
+  const receipted = new Set(registry.filter(r => r.receipt != null).map(r => r.id));
   const byId = new Map();
   for (const c of claims) {
     const where = c.id ?? JSON.stringify(c).slice(0, 60);
@@ -120,10 +122,7 @@ export function validateClaims(claims, {topics, inventory, registry = []}) {
     byId.set(c.id, c);
   }
   // Dependencies exist, do not cycle, and an asserting claim rests on no unsettled one.
-  for (const c of claims) for (const d of c.depends_on) {
-    need(byId.has(d), `Unknown dependency ${d}: ${c.id}`);
-    if (ASSERTING.has(c.status)) need(!UNSETTLED.has(byId.get(d).status), `${c.id} is ${c.status} but rests on ${d} (${byId.get(d).status})`);
-  }
+  for (const c of claims) for (const d of c.depends_on) need(byId.has(d), `Unknown dependency ${d}: ${c.id}`);
   const state = new Map();
   const visit = (id, path) => {
     if (state.get(id) === 'done') return;
@@ -133,11 +132,29 @@ export function validateClaims(claims, {topics, inventory, registry = []}) {
     state.set(id, 'done');
   };
   for (const c of claims) visit(c.id, []);
+  // An asserting claim rests on no unsettled claim, directly or through others
+  // (a DEFINITION or STANDARD in between does not launder an OPEN premise).
+  for (const c of claims) {
+    if (!ASSERTING.has(c.status)) continue;
+    const seen = new Set();
+    const walk = (id, via) => {
+      for (const d of byId.get(id).depends_on) {
+        if (seen.has(d)) continue;
+        seen.add(d);
+        const st = byId.get(d).status;
+        need(!UNSETTLED.has(st), `${c.id} is ${c.status} but rests on ${d} (${st})${via.length ? ` via ${via.join(' -> ')}` : ''}`);
+        walk(d, [...via, d]);
+      }
+    };
+    walk(c.id, []);
+  }
   return claims;
 }
 
 const gh = (repo, commit, path) => `https://github.com/${repo}/blob/${commit}/${path}`;
 const short = s => s.slice(0, 7);
+// A dependency on another topic links to that topic's Reader page.
+const depLink = (d, here) => d.split('/')[0] === here ? `<<${d.replace('/', '--')}>>` : `xref:${d.split('/')[0]}.adoc#${d.replace('/', '--')}[${d}]`;
 
 // Render one topic's Reader page: plain words first, evidence after.
 export function renderReader(topic, claims) {
@@ -164,7 +181,7 @@ export function renderReader(topic, claims) {
   for (const c of mine) {
     out.push(`[[${c.id.replace('/', '--')}]]`, `== ${c.title}`, '', c.statement, '',
       `*Status:* ${c.status}. ${STATUSES[c.status]}`, '');
-    if (c.depends_on.length) out.push(`*Rests on:* ${c.depends_on.map(d => `<<${d.replace('/', '--')}>>`).join(', ')}`, '');
+    if (c.depends_on.length) out.push(`*Rests on:* ${c.depends_on.map(d => depLink(d, topic.topic)).join(', ')}`, '');
     if (c.cites.length) out.push(`*Cites:* ${c.cites.join('; ')}`, '');
     const s = c.source;
     out.push(`*Argued in:* ${gh(s.repository, s.commit, s.path)}[${s.repository}@${short(s.commit)}: ${s.path}${s.member ? ` → ${s.member}` : ''}]${s.section ? `, ${s.section}` : ''}`, '');

@@ -47,7 +47,7 @@ yet mechanised. That is what lets work done on paper be found at all.
 
 `stubAudit` applies the same template test to the files the census counted. On
 the census row for `hyperpolymath/maa-framework` (commit `314750d`) it returns
-`STUB-ONLY`: all eight counted proof files are `aletheia/templates/...`
+`TEMPLATE-ONLY`: all eight counted proof files are `aletheia/templates/...`
 generator stubs. The row's `agda 3, spark 3, other 2` therefore says nothing
 about MAA. The test `tests/claims/claims.test.mjs` pins this.
 

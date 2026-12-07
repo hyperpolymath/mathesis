@@ -33,7 +33,7 @@ test('X4 pass condition: the census row for maa-framework counts only template s
   expect(row.commit).toBe('314750d03ec580e2404c70173ac0a0f6f5ea86be');
   expect(files).toHaveLength(row.own_files);
   const audit = stubAudit(files);
-  expect(audit.verdict).toBe('STUB-ONLY');
+  expect(audit.verdict).toBe('TEMPLATE-ONLY');
   expect(audit.substantive).toBe(0);
   expect(audit.stub).toBe(8);
 });

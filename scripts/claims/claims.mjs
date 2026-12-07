@@ -58,12 +58,12 @@ const closed = (o, allowed, label, where) => {
 export const isStubPath = p => /(^|\/)templates?\//.test(p) || /@@[A-Z_]+@@|\{\{[A-Z_]+\}\}/.test(p);
 
 // Audit the files the census counted for one repository (census-repo.sh
-// files.jsonl records). STUB-ONLY means every counted file is a stub, so the
+// files.jsonl records). TEMPLATE-ONLY means every counted file is a stub, so the
 // row's prover counts say nothing about the repository's own proofs.
 export function stubAudit(files) {
   const stubs = files.filter(f => isStubPath(f.path));
   const own = files.length, stub = stubs.length, substantive = own - stub;
-  const verdict = own === 0 ? 'NONE' : substantive === 0 ? 'STUB-ONLY' : stub > 0 ? 'MIXED' : 'SUBSTANTIVE';
+  const verdict = own === 0 ? 'NONE' : substantive === 0 ? 'TEMPLATE-ONLY' : stub > 0 ? 'MIXED' : 'SUBSTANTIVE';
   return {own, stub, substantive, verdict, stub_paths: stubs.map(f => f.path).sort()};
 }
 

@@ -123,3 +123,14 @@ test('build removes generated pages whose topic is gone, and never a hand-writte
   expect([...write.keys()]).toEqual(['t.adoc']);
   expect(remove).toEqual(['gone.adoc']);
 });
+
+test('a topic name must be a string, not merely coerce to a valid one', () => {
+  expect(() => validateClaims([], {...tctx, topics: [{...top[0], topic: ['t']}]})).toThrow('Bad topic name');
+  expect(validateClaims([], tctx)).toEqual([]);
+});
+
+test('build refuses a topic whose page name is taken by a hand-written page', () => {
+  const t = {topic: 't', title: 'T', summary: 'S', home_repository: 'o/a'};
+  expect(() => readerPlan([t], [good], new Map([['t.adoc', '= Hand-written\n']]))).toThrow('t.adoc is hand-written');
+  expect(readerPlan([t], [good], new Map()).write.has('t.adoc')).toBe(true);
+});

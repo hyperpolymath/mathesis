@@ -18,6 +18,8 @@
 // claim of the registry.
 
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {parseJsonl} from '../atlas/census-atlas.mjs';
 
 export const STATUSES = {
@@ -75,7 +77,7 @@ export function validateTopics(topics, visibility) {
   for (const t of topics) {
     const where = `topic ${t.topic}`;
     closed(t, TOPIC_FIELDS, 'Unknown topic field', where);
-    need(/^[a-z][a-z0-9-]*$/.test(t.topic ?? ''), `Bad topic name: ${where}`);
+    need(typeof t.topic === 'string' && /^[a-z][a-z0-9-]*$/.test(t.topic), `Bad topic name: ${where}`);
     need(!seen.has(t.topic), `Duplicate topic: ${where}`);
     seen.add(t.topic);
     need(text(t.title) && text(t.summary), `Missing title or summary: ${where}`);
@@ -202,12 +204,19 @@ export function renderReader(topic, claims) {
 }
 
 
+const isGenerated = page => page.split('\n', 3).includes(GENERATED_MARK);
+
 // What build writes and removes in docs/reader/: one page per topic, and every
-// generated page whose topic is gone. A hand-written page is never touched.
+// generated page whose topic is gone. A hand-written page is never touched: a
+// topic whose page name is already taken by one is refused before anything is written.
 export function readerPlan(topics, claims, existing) {
   const write = new Map(topics.map(t => [`${t.topic}.adoc`, renderReader(t, claims) + '\n']));
+  for (const name of write.keys()) {
+    need(!existing.has(name) || isGenerated(existing.get(name)),
+      `docs/reader/${name} is hand-written; rename it or choose another topic name`);
+  }
   const remove = [...existing.entries()]
-    .filter(([name, text]) => !write.has(name) && text.split('\n', 3).includes(GENERATED_MARK))
+    .filter(([name, page]) => !write.has(name) && isGenerated(page))
     .map(([name]) => name).sort(byCodeUnit);
   return {write, remove};
 }
@@ -223,7 +232,7 @@ function load(root) {
 
 if (import.meta.main) {
   const root = new URL('../../', import.meta.url);
-  const dir = new URL('docs/reader/', root);
+  const dir = fileURLToPath(new URL('docs/reader/', root));
   const mode = process.argv[2];
   if (mode !== 'build' && mode !== 'check') {
     console.error('usage: claims.mjs build|check');
@@ -231,15 +240,15 @@ if (import.meta.main) {
   }
   const {topics, claims} = load(root);
   mkdirSync(dir, {recursive: true});
-  const existing = new Map(readdirSync(dir).filter(n => n.endsWith('.adoc')).map(n => [n, readFileSync(new URL(n, dir), 'utf8')]));
+  const existing = new Map(readdirSync(dir).filter(n => n.endsWith('.adoc')).map(n => [n, readFileSync(join(dir, n), 'utf8')]));
   const {write, remove} = readerPlan(topics, claims, existing);
   let stale = 0;
   for (const [name, page] of write) {
-    if (mode === 'build') writeFileSync(new URL(name, dir), page);
+    if (mode === 'build') writeFileSync(join(dir, name), page);
     else if (existing.get(name) !== page) { console.error(`stale: docs/reader/${name} (run just claims)`); stale++; }
   }
   for (const name of remove) {
-    if (mode === 'build') unlinkSync(new URL(name, dir));
+    if (mode === 'build') unlinkSync(join(dir, name));
     else { console.error(`obsolete: docs/reader/${name} has no topic (run just claims)`); stale++; }
   }
   console.log(`${claims.length} claims in ${topics.length} topics: ${mode === 'check' ? (stale ? 'STALE' : 'views current') : 'written'}`);

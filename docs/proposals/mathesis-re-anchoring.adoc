@@ -1,4 +1,7 @@
-// SPDX-License-Identifier: CC-BY-SA-4.0
+|Rule in A; row and wording in D. The relabel is moot: the receipt it cites
+has been on the `main` of echidna since `50da1ee` (2026-11-10), and the
+register it was for was dissolved the same day
+(`docs/status/CROSS-PROVER-RECONCILIATION.adoc`). Closed.// SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 = Mathesis re-anchoring: assessment, identity and reorganisation plan
 :toc: preamble

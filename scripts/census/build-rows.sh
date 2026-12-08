@@ -4,7 +4,7 @@
 #
 # Usage: build-rows.sh RAW_DIR TEMPLATE > rows.jsonl
 #   RAW_DIR   files.jsonl, holes.jsonl, decls.jsonl, repos-with-status.jsonl,
-#             meta.jsonl
+#             meta.jsonl, corpora.jsonl
 #             (written by census-repo.sh + summarise.sh; not committed)
 #   TEMPLATE  template-blobs.tsv: "path<TAB>blob" for every blob the RSR
 #             template has had at a proof-file path (template-blobs.sh). A
@@ -24,7 +24,14 @@
 #
 # Rows carry counts only, never file paths, so the committed data neither
 # grows with the estate's file trees nor repeats other repositories' paths.
-# Files under tests/, fixtures/, corpus/, benches/ count as fixtures. "theory"
+# A repository that declares its prover corpora in the (proof-scope) clause of
+# its chora deed (PROOF-POLICY §3; corpora.jsonl, written by census-repo.sh)
+# has exactly the files under those corpora counted as fixtures: the
+# declaration replaces the path guess below, so a tests/ tree the repository
+# keeps out of its corpora is its own. An error record in corpora.jsonl (a
+# clause the standards reader refused, or no reader) stops the run.
+# For any other repository, files under tests/, fixtures/, corpus/, benches/
+# count as fixtures. "theory"
 # is a first-pass heuristic: more Agda/Lean/Rocq/Isabelle files than
 # Idris2/SPARK/Creusot/Verus files. A human confirms each row.
 #
@@ -44,6 +51,14 @@ home=hyperpolymath/rsr-template-repo
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 : > "$tmp/template.tsv"
 
+# Declared corpora: one "repo<TAB>corpus/" line per declared directory. The
+# file is required (summarise.sh always writes it), so a census that never
+# looked for declarations cannot pass as one that found none.
+[ -f "$R/corpora.jsonl" ] || { echo "build-rows: $R/corpora.jsonl is missing" >&2; exit 1; }
+jq -r 'select(has("error")) | "build-rows: proof-scope of \(.repo): \(.error)"' "$R/corpora.jsonl" > "$tmp/scope-errors"
+if [ -s "$tmp/scope-errors" ]; then cat "$tmp/scope-errors" >&2; exit 1; fi
+jq -r '.repo as $r | .corpora[] | [$r, .] | @tsv' "$R/corpora.jsonl" > "$tmp/corpora.tsv"
+
 # Split files into template boilerplate ($tmp/template.tsv: repo, path) and
 # the repository's own files (passed on).
 jq -r '[.repo,.path,.ext,(.blob // "")]|@tsv' "$R/files.jsonl" \
@@ -51,7 +66,9 @@ jq -r '[.repo,.path,.ext,(.blob // "")]|@tsv' "$R/files.jsonl" \
     FILENAME == ARGV[1] { tp[$1]=1; if (NF >= 2 && $2 != "") { tb[$1 "\t" $2]=1; nb++ }; next }
     { tmpl = ($1 == home) ? 0 : ($4 != "" && nb > 0) ? (($2 "\t" $4) in tb) : ($2 in tp)
       if (tmpl) print $1 "\t" $2 > TM; else print }' "$T" - \
-| awk -F'\t' 'BEGIN{OFS="\t"} {
+| awk -F'\t' 'BEGIN{OFS="\t"}
+    FILENAME == ARGV[1] { decl[$1]=1; cp[$1, ++nc[$1]]=$2; next }
+    {
     e=$3; p="other"
     if (e ~ /agda/) p="agda"; else if (e ~ /idr|ipkg/) p="idris2"
     else if (e ~ /lean|lakefile/) p="lean"; else if (e == "v" || e ~ /CoqProject/) p="rocq"
@@ -60,8 +77,11 @@ jq -r '[.repo,.path,.ext,(.blob // "")]|@tsv' "$R/files.jsonl" \
     else if (e ~ /ad[sbc]/) p="spark"; else if (e == "mlw") p="why3"
     else if (e == "fst") p="fstar"; else if (e == "dfy") p="dafny"; else if (e == "als") p="alloy"
     else if (e == "rs-creusot") p="creusot"; else if (e == "rs-verus") p="verus"
-    fx = ($2 ~ /(^|\/)(tests?|fixtures?|corpus|corpus_fixtures|benches|benchmarks?)\//) ? 1 : 0
-    print $1, p, fx }' > "$tmp/cls.tsv"
+    if ($1 in decl) {
+      fx = 0
+      for (i = 1; i <= nc[$1]; i++) if (index($2, cp[$1, i]) == 1) { fx = 1; break }
+    } else fx = ($2 ~ /(^|\/)(tests?|fixtures?|corpus|corpus_fixtures|benches|benchmarks?)\//) ? 1 : 0
+    print $1, p, fx }' "$tmp/corpora.tsv" - > "$tmp/cls.tsv"
 
 jq -r '[.repo,.file,.class]|@tsv' "$R/holes.jsonl" \
 | awk -F'\t' 'FILENAME==ARGV[1]{t[$1 "\t" $2]=1;next} !(($1 "\t" $2) in t){print $1"\t"$3}' "$tmp/template.tsv" - > "$tmp/holes.tsv"

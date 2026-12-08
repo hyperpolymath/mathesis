@@ -66,6 +66,7 @@ done
 
 # Provenance fixture: one meta record per repository (census-repo.sh writes it).
 jq -cS '{repo, commit: "0123456789abcdef0123456789abcdef01234567", censused_at: "2026-11-10T00:00:00Z"}' "$work/files.jsonl" | sort -u > "$work/meta.jsonl"
+: > "$work/corpora.jsonl"
 run_rows() {
   bash "$repo/scripts/census/build-rows.sh" "$work" "$work/templates.txt" | jq -cs . > "$work/actual.json"
 }

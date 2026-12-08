@@ -10,7 +10,7 @@ stays `unassessed` until a person reviews a comparison that a home repository
 holds. The full record, with the commit, path and blob digest at each end, comes
 with re-anchoring plan WO 5.2.
 
-Candidates: 4.
+Candidates: 5.
 
 [cols="2,4,4,1,1,3",options="header"]
 |===
@@ -21,6 +21,9 @@ https://github.com/hyperpolymath/epistemic-types[hyperpolymath/epistemic-types] 
 
 |`choreographic-maxplus-tropical` |The MaxPlus rows of choreographic-types and the MaxPlus instance of tropical-types |https://github.com/hyperpolymath/choreographic-types[hyperpolymath/choreographic-types] agda `MaxPlus rows` (AGDA-PENDING) +
 https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] lean `MaxPlus instance` (NOT-INVENTORIED) |`unassessed` |`BRIDGE-PENDING` |reconciliation register of 2026-11-09 (choreographic-types row); choreographic-types says the rows equal the tropical-types Lean instance; that is not proved, and the Lean side is not audited
+
+|`echidna-echidnabot-receipt-warrant` |The receipt/warrant separation as echidna and echidnabot state it in Agda |https://github.com/hyperpolymath/echidna[hyperpolymath/echidna] agda `Echidna.Receipt (meta-checker/src/Echidna/Receipt.agda), RCP-1 to RCP-10` (AGDA-VERIFIED) +
+https://github.com/hyperpolymath/echidnabot[hyperpolymath/echidnabot] agda `T-RECEIPT (proofs/agda/ReceiptBoundary.agda)` (AGDA-VERIFIED) |`unassessed` |`BRIDGE-PENDING` |hyperpolymath/echidna docs/PROOF-STATUS.adoc at 8cc3ac7 (R11) and hyperpolymath/echidnabot docs/PROOF-STATUS.adoc at 7a5b8c4 (T-RECEIPT, R-AGDA); both modules say they are informed by the receipt/warrant distinction of hyperpolymath/epistemic-types (echidna names 5422cd5) and port neither it nor each other. echidna proves it as a two-world Kripke countermodel (a warrant is not factive, no uniform promotion of warrants to receipts); echidnabot proves that a general evidence token does not imply its claim (no-unconditional-reflection). No tool compares the two statements, and they are not the same statement on their face. The epistemic-types side was not read
 
 |`resource-algebra-maxplus-tropical` |resource-algebra MaxPlus (M-2) and the tropical-types instance : CommSemiring Tropical |https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] lean `RA.MaxPlus (verification/proofs/lean4/ResourceAlgebra.lean)` (LEAN-CHECKED) +
 https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] lean `instance : CommSemiring Tropical (TropicalSessionTypes.lean)` (NOT-INVENTORIED) |`unassessed` |`LEAN-CHECKED` |hyperpolymath/resource-algebra verification/bridges/tropical-types/TropicalBridge.lean (maxplus_agrees_tropical), in the proof receipt at c31bf1a (claim M-2), importing tropical-types at f2e465c; proved in Lean with no axiom: toHT and ofHT are inverse, and toHT sends the four MaxPlus operations to the instance fields. Agent-proposed, so the relation stays unassessed until a person reviews it; there is no Agda statement, so resource-algebra grades M-2 ungraded

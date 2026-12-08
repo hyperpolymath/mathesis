@@ -158,6 +158,7 @@ printf '%s\n' \
   > "$raw/repos-with-status.jsonl"
 # Provenance fixture: one meta record per repository (census-repo.sh writes it).
 jq -cS '{repo, commit: "0123456789abcdef0123456789abcdef01234567", censused_at: "2026-11-10T00:00:00Z"}' "$raw/files.jsonl" | sort -u > "$raw/meta.jsonl"
+: > "$raw/corpora.jsonl"
 doc=$(bash "$census/build-rows.sh" "$raw" "$work/template-paths.txt" | head -n 1 | jq -r .status_doc)
 [ "$doc" = "PROOF-NEEDS.adoc" ] || fail "nested status page won over the top-level needs list: $doc"
 

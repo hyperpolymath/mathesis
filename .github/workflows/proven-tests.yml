@@ -66,7 +66,23 @@ jobs:
         run: |
           bun scripts/atlas/census-atlas.mjs check
           bun test tests/atlas/census-atlas.test.mjs
+      # The census reads a repository's declared prover corpora, the
+      # (proof-scope) clause of its chora deed, through the standards reader
+      # (checkProofScope). The receipt reader's pin above predates that
+      # profile, so it has its own pinned, sparse checkout.
+      - name: Fetch the pinned proof-scope reader
+        run: |
+          set -euo pipefail
+          r="$RUNNER_TEMP/scope-reader"
+          git init -q "$r"
+          git -C "$r" remote add origin https://github.com/metadatastician/standards.git
+          git -C "$r" config core.sparseCheckout true
+          printf '1-formats/deed/tools/\n' > "$r/.git/info/sparse-checkout"
+          git -C "$r" fetch -q --depth 1 origin 28e2cb6539af89ddd0c0424948dbeb1a5bbeb262
+          git -C "$r" checkout -q FETCH_HEAD
       - name: Mathesis census tests (offline fixtures) and catalogue currency
+        env:
+          MATHESIS_STANDARDS: ${{ runner.temp }}/scope-reader
         run: |
           for t in tests/census/*.sh; do bash "$t"; done
           bash scripts/census/render-catalogue.sh docs/atlas/census | diff -u docs/atlas/generated/catalogue.adoc -

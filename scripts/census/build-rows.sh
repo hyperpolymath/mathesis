@@ -54,9 +54,9 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # Declared corpora: one "repo<TAB>corpus/" line per declared directory. The
 # file is required (summarise.sh always writes it), so a census that never
 # looked for declarations cannot pass as one that found none.
-[ -f "$R/corpora.jsonl" ] || { echo "build-rows: $R/corpora.jsonl is missing" >&2; exit 1; }
+[[ -f $R/corpora.jsonl ]] || { echo "build-rows: $R/corpora.jsonl is missing" >&2; exit 1; }
 jq -r 'select(has("error")) | "build-rows: proof-scope of \(.repo): \(.error)"' "$R/corpora.jsonl" > "$tmp/scope-errors"
-if [ -s "$tmp/scope-errors" ]; then cat "$tmp/scope-errors" >&2; exit 1; fi
+if [[ -s $tmp/scope-errors ]]; then cat "$tmp/scope-errors" >&2; exit 1; fi
 jq -r '.repo as $r | .corpora[] | [$r, .] | @tsv' "$R/corpora.jsonl" > "$tmp/corpora.tsv"
 
 # Split files into template boilerplate ($tmp/template.tsv: repo, path) and

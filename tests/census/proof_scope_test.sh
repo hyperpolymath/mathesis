@@ -33,7 +33,7 @@ jq -cS '{repo, commit: "0123456789abcdef0123456789abcdef01234567", censused_at: 
 printf '%s\n' '{"corpora":["proofs/"],"deed":"declared_chora.deed","repo":"x/declared"}' > "$R/corpora.jsonl"
 : > "$work/template.txt"
 out=$(bash "$census/build-rows.sh" "$R" "$work/template.txt")
-row() { jq -c --arg r "$1" 'select(.repo == $r)' <<<"$out"; }
+row() { local name=$1; jq -c --arg r "$name" 'select(.repo == $r)' <<<"$out"; }
 check "declared: only the two files under proofs/ are fixtures" [ "$(row x/declared | jq .fixture_files)" = 2 ]
 check "declared: tests/abi/ is kept out of the corpora, so it is own" [ "$(row x/declared | jq .own_files)" = 4 ]
 check "undeclared: the path guess still counts tests/ and not proofs/" [ "$(row x/guessed | jq .fixture_files)" = 1 ]
@@ -48,10 +48,11 @@ check "a missing corpora.jsonl stops the run" \
 # --- census-repo.sh against throwaway repositories over file:// ----------
 forge=$work/forge
 mkrepo() { # NAME DEED-BODY (empty: no deed); one Agda file under proofs/
-  local src=$forge/fixture/$1
+  local name=$1 body=$2
+  local src=$forge/fixture/$name
   mkdir -p "$src/proofs/agda"
   echo 'module A where' > "$src/proofs/agda/A.agda"
-  if [ -n "$2" ]; then printf '%s\n' "$2" > "$src/$1_chora.deed"; fi
+  if [[ -n $body ]]; then printf '%s\n' "$body" > "$src/${name}_chora.deed"; fi
   git -C "$src" init -q; git -C "$src" add -A
   git -C "$src" -c user.name=t -c user.email=t@example.invalid commit -q -m fixture
   git -C "$src" config uploadpack.allowFilter true
@@ -64,9 +65,10 @@ mkrepo bad "$(deed '(proof-scope :corpora ())')"
 mkrepo plain "$(deed '(identity :owner "fixture")')"
 mkrepo none ""
 census_of() { # NAME [READER]: run census-repo.sh, print its corpora record
-  MATHESIS_DATA=$work/data MATHESIS_GIT_BASE="file://$forge" MATHESIS_STANDARDS=${2-} \
-    bash "$census/census-repo.sh" "fixture/$1" >/dev/null 2>&1
-  cat "$work/data/out/fixture__$1.corpora.jsonl" 2>/dev/null || true  # an empty output file is removed
+  local name=$1 reader=${2-}
+  MATHESIS_DATA=$work/data MATHESIS_GIT_BASE="file://$forge" MATHESIS_STANDARDS=$reader \
+    bash "$census/census-repo.sh" "fixture/$name" >/dev/null 2>&1
+  cat "$work/data/out/fixture__$name.corpora.jsonl" 2>/dev/null || true  # an empty output file is removed
 }
 check "a declaration is read through the standards reader" \
   [ "$(census_of good "$std" | jq -c .corpora)" = '["proofs/","tests/fixtures/"]' ]
@@ -78,4 +80,4 @@ check "a deed without the clause records nothing and needs no reader" [ -z "$(ce
 check "a repository without a deed records nothing" [ -z "$(census_of none "")" ]
 
 echo "proof_scope_test: $pass passed, $fail failed"
-[ "$fail" -eq 0 ]
+[[ $fail -eq 0 ]]

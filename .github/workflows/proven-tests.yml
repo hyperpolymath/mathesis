@@ -78,7 +78,7 @@ jobs:
           git -C "$r" remote add origin https://github.com/metadatastician/standards.git
           git -C "$r" config core.sparseCheckout true
           printf '1-formats/deed/tools/\n' > "$r/.git/info/sparse-checkout"
-          git -C "$r" fetch -q --depth 1 origin 28e2cb6539af89ddd0c0424948dbeb1a5bbeb262
+          git -C "$r" fetch -q --depth 1 origin b8b20d66756b3532914d291c04b7ee13d043e0f1
           git -C "$r" checkout -q FETCH_HEAD
       - name: Mathesis census tests (offline fixtures) and catalogue currency
         env:

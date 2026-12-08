@@ -72,7 +72,7 @@ export async function readEngineeringReceipt(text, loadFile) {
 }
 
 export function deriveEngineering(row, r) {
-  need(row.kind === 'demonstration' && row.agda == null, 'cannot promote engineering evidence to a theorem');
+  need(row.kind === 'demonstration' && row.agda == null, 'ADR 0006 evidence belongs to a demonstration that names no Agda module: it is never a theorem or an engineering proof');
   for (const [field, source] of [['repo', 'repository'], ['claim', 'claim'], ['statement', 'statement'], ['status_doc', 'status_doc']])
     need(row[field] === r[source], `${field} does not match the receipt`);
   return {pwg: 'ungraded', evidence: r.source_commit,

@@ -3,8 +3,8 @@
 :toc:
 
 This is a dated, source-anchored record of the proofs the echidna proof route
-rests on. It is *not* a claims registry: the atlas README leaves that design
-open. Each theorem lives in its home repository, which owns its statement,
+rests on. It is *not* a claims registry. When it was written the atlas README
+left that design open; the registry has since been accepted (ADR 0004). Each theorem lives in its home repository, which owns its statement,
 receipts and status (PROOF-POLICY §2.2, §8.5). This page points at them. The
 Proof Witness Grades (PWG) below are derived from those receipts, not
 assigned here.
@@ -20,6 +20,12 @@ and the claims registry
 (link:../../atlas/generated/registry.adoc[`docs/atlas/generated/registry.adoc`])
 pins no echidna claim yet. Read these grades as history, not as a current
 record.
+
+NOTE: 2026-12-07: the census below counts the four theorems of this route
+only. It is not echidna's count: echidna's own ledger
+(`docs/PROOF-STATUS.adoc`, section "Census of theory theorems") lists the
+theory theorems homed there, each with a claim id, and the receipt its grades
+are derived from.
 
 The plan these rows come from is
 https://github.com/metadatastician/standards/blob/main/docs/ULTRAPLAN-ECHIDNA-PROOF-ROUTE-2026-11-04.adoc[the echidna proof-route ultraplan]

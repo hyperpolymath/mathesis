@@ -85,7 +85,9 @@ test('refuses absent evidence and theorem promotion through actual registry disp
   const text = jcs(fixture());
   await withReceipt(text, async (dir, root) => {
     await expect(deriveAll([{...rowFor(text), kind: 'theorem', agda: {module: 'M', names: ['x']}}], dir, noTheoremReader))
-      .rejects.toThrow(/cannot promote/);
+      .rejects.toThrow(/never a theorem or an engineering proof/);
+    await expect(deriveAll([{...rowFor(text), kind: 'engineering'}], dir, noTheoremReader))
+      .rejects.toThrow(/never a theorem or an engineering proof/);
     await rm(path.join(root, 'evidence/run.log'));
     await expect(deriveAll([rowFor(text)], dir, noTheoremReader)).rejects.toThrow(/ENOENT/);
   });

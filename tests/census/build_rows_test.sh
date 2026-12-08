@@ -36,6 +36,7 @@ EOF
 
 # Provenance fixture: one meta record per repository (census-repo.sh writes it).
 jq -cS '{repo, commit: "0123456789abcdef0123456789abcdef01234567", censused_at: "2026-11-10T00:00:00Z"}' "$R/files.jsonl" | sort -u > "$R/meta.jsonl"
+: > "$R/corpora.jsonl"
 out=$(bash "$build" "$R" "$T/template.tsv")
 row() { local repo=$1; jq -c --arg r "$repo" 'select(.repo == $r)' <<<"$out"; }
 check "customised Types.idr is own (2 own files)" [ "$(row x/custom | jq .own_files)" = 2 ]

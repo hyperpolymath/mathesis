@@ -263,3 +263,22 @@ test('an imported repository that is not OWNER/REPO is refused before any clone'
     await check.cleanup();
   }
 });
+
+// ADR 0004, amendment 2026-12-07 (owner ruling): an engineering proof is its
+// own kind. It validates without Agda names, and with them (an Agda statement
+// about the home repository's own functions); it is never graded, whatever its
+// receipt derives; and the census counts it apart from the theorems.
+test('an engineering proof is listed, never graded, and kept out of the theorem census', () => {
+  const eng = {...theorem, id: 'o/r#E-1', claim: 'E-1', kind: 'engineering'};
+  expect(validate([eng, {...eng, id: 'o/r#E-2', claim: 'E-2', agda: null}], inv)).toHaveLength(2);
+  expect(() => validate([{...eng, shelf: 'theory'}], inv)).toThrow(/Only a home theorem names a shelf/);
+  const accepted = derive({...eng, claim: 'T-1'}, read(fixture({pwg: 'PWG-3'})));
+  expect(accepted.pwg).toBe('ungraded');
+  expect(accepted.reasons).toEqual(['engineering proof: §5 tokens only, never graded (§8.1)']);
+  const refused = derive(eng, read(fixture({pwg: 'PWG-1'})));
+  expect(refused.pwg).toBe('ungraded');
+  expect(refused.reasons[1]).toContain('the canon reader refuses the receipt');
+  const view = render([{row: theorem, pwg: 'PWG-3', reasons: []}, {row: eng, ...accepted}]);
+  expect(view).toContain('0 `ungraded`, of 1 theorems. 1 engineering proof, 0 demonstrations and 0 assumptions are listed and not graded (§8.1).');
+  expect(view).toContain('|engineering |`ungraded` |');
+});

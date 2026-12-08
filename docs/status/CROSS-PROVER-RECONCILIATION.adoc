@@ -40,6 +40,9 @@ catalogue names that document for each repository
 (link:../atlas/generated/catalogue.adoc[`docs/atlas/generated/catalogue.adoc`],
 column "Proof-status doc"). On 2026-11-10 the canon reader accepted no
 receipt from these repositories, so the registry pins none of their claims.
+Since then the registry has pinned claims of `absolute-zero`,
+`choreographic-types`, `echo-types` and `secret-types`;
+`docs/atlas/claims/claims.jsonl` is the current list.
 The homes are:
 +
 `hyperpolymath/absolute-zero`, `hyperpolymath/affinescript`,

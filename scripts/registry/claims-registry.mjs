@@ -58,7 +58,7 @@ async function ledgerOnMain() {
   return res.text();
 }
 
-const KINDS = new Set(['theorem', 'demonstration', 'assumption']);
+const KINDS = new Set(['theorem', 'engineering', 'demonstration', 'assumption']);
 const PWG = new Set(['PWG-1', 'PWG-2ii', 'PWG-2i', 'PWG-3', 'ungraded']);
 const SHELVES = new Set(['theory', 'applied']);
 // ADR 0004: a record has exactly these fields, and holds no grade, token, leg
@@ -176,6 +176,15 @@ export async function loadReader(standardsDir = process.env.MATHESIS_STANDARDS) 
 
 // ── The derivation: the canon reader, PROOF-POLICY §8.1, §8.2, §8.5.1 ────────
 
+// Why a row that is not a theorem has no grade (PROOF-POLICY §8.1). An
+// engineering proof is a machine-checked statement about an implementation
+// (Creusot, Verus, SPARK, Idris 2, or Agda about the home repository's own
+// functions and types): it carries a §5 token in its home status file, never a
+// grade (ADR 0004, amendment 2026-12-07).
+const notGraded = row => row.kind === 'engineering'
+  ? 'engineering proof: §5 tokens only, never graded (§8.1)'
+  : `${row.kind}, not a theorem (§8.1)`;
+
 // Derive one row's grade from the reader's record of its receipt. `read` is
 // {record} when the reader accepted the receipt, {refusal} when it refused it,
 // or null when the row pins no receipt. Returns {pwg, reasons, evidence}: `reasons` say
@@ -184,9 +193,9 @@ export async function loadReader(standardsDir = process.env.MATHESIS_STANDARDS) 
 export function derive(row, read) {
   if (read?.engineering) return deriveEngineering(row, read.engineering);
   if (row.kind !== 'theorem' && read?.refusal)
-    return {pwg: 'ungraded', reasons: [`${row.kind}, not a theorem (§8.1)`,
+    return {pwg: 'ungraded', reasons: [notGraded(row),
       `the canon reader refuses the receipt: ${read.refusal}`]};
-  if (row.kind !== 'theorem') return {pwg: 'ungraded', reasons: [`${row.kind}, not a theorem (§8.1)`]};
+  if (row.kind !== 'theorem') return {pwg: 'ungraded', reasons: [notGraded(row)]};
   if (read === null) return {pwg: 'ungraded', reasons: ['no machine receipt in the home repository']};
   if (read.refusal) return {pwg: 'ungraded', reasons: [`the canon reader refuses the receipt: ${read.refusal}`]};
   const {record} = read;
@@ -378,6 +387,12 @@ export async function deriveAll(rows, receiptsDir, readProofReceipt, gitCheck = 
 const cell = s => String(s).replaceAll('|', String.raw`\|`).replaceAll('\n', ' ');
 const label = p => `\`${p}\``;
 
+// The rows that are not theorems, counted by kind, for the census line.
+const ungradedKinds = derived => {
+  const n = (k, one, many) => { const c = derived.filter(d => d.row.kind === k).length; return `${c} ${c === 1 ? one : many}`; };
+  return `${n('engineering', 'engineering proof', 'engineering proofs')}, ${n('demonstration', 'demonstration', 'demonstrations')} and ${n('assumption', 'assumption', 'assumptions')}`;
+};
+
 // Render the derived registry as AsciiDoc: a census line (§8.4.7: counts per
 // grade with the denominator, never a percentage), then one row per claim.
 export function render(derived) {
@@ -399,7 +414,7 @@ export function render(derived) {
     'owe their Rocq and Lean legs. Status of this slice: accepted in',
     'link:../../decisions/0004-claims-registry.adoc[ADR 0004], ratified by the owner.',
     '',
-    `Census: ${census}. ${derived.length - theorems.length} demonstrations and assumptions are listed and not graded.`,
+    `Census: ${census}. ${ungradedKinds(derived)} are listed and not graded (§8.1).`,
     '',
     '[cols="2,1,1,4,3",options="header"]',
     '|===',

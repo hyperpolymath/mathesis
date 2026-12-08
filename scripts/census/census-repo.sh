@@ -37,6 +37,46 @@ if ! [ -s "$O.tree" ]; then rm -rf "$D" "$O.tree"; exit 0; fi
 grep -iE '(^|/)(PROOF-STATUS[^/]*|PROOF-NEEDS[^/]*|[^/]*proof-debt[^/]*)$' "$O.tree" \
   | jq -RcS --arg r "$FN" '{path:., repo:$r}' > "$O.status.jsonl"
 
+# Declared prover corpora (PROOF-POLICY §3). A repository names the trees
+# that exercise provers in the (proof-scope :corpora (...)) clause of its
+# chora deed (standards clauses/proof-scope.abnf). build-rows.sh then counts
+# its fixtures from that declaration instead of guessing from path names.
+# The clause is read by the standards reader (checkProofScope in
+# deed_lint.js under MATHESIS_SCOPE_READER), never parsed here. A deed the
+# reader refuses, or a clause with no reader to read it, is recorded as an
+# error, and build-rows.sh stops on it: a declaration is never silently
+# replaced by the guess. A deed without the clause costs no reader.
+: > "$O.corpora.jsonl"
+scope_err() { local msg=$1; jq -cnS --arg r "$FN" --arg e "$msg" '{repo:$r,error:$e}' > "$O.corpora.jsonl"; }
+mapfile -t deeds < <(grep -E '^[^/]+_chora\.deed$' "$O.tree" || true)
+if [[ ${#deeds[@]} -gt 1 ]]; then
+  scope_err "more than one chora deed at the root: ${deeds[*]}"
+elif [[ ${#deeds[@]} -eq 1 ]]; then
+  deed=${deeds[0]}
+  (cd "$D" && timeout 600 git checkout -q HEAD -- "$deed" >/dev/null 2>&1) || true
+  if grep -q '(proof-scope' "$D/$deed" 2>/dev/null; then
+    lint=${MATHESIS_SCOPE_READER:+$MATHESIS_SCOPE_READER/1-formats/deed/tools/deed_lint.js}
+    if [[ -z $lint || ! -f $lint ]]; then
+      scope_err "$deed declares (proof-scope) and MATHESIS_SCOPE_READER names no deed reader"
+    elif ! got=$(LINT=$lint DEED=$D/$deed NAME=$deed bun -e '
+        try {
+          const { checkProofScope } = await import(process.env.LINT);
+          if (typeof checkProofScope !== "function")
+            throw new Error("the deed reader has no checkProofScope; pin a standards commit with the proof-scope profile");
+          const { readFileSync } = await import("node:fs");
+          const s = checkProofScope(readFileSync(process.env.DEED, "utf8"), process.env.NAME);
+          process.stdout.write(JSON.stringify(s === null ? null : s.corpora));
+        } catch (e) {
+          process.stdout.write(`${e.name}: ${String(e.message).split("\n")[0]}`);
+          process.exit(1);
+        }' 2>/dev/null); then
+      scope_err "$deed: ${got:-the deed reader failed without a message}"
+    elif [[ $got != null ]]; then
+      jq -cnS --arg r "$FN" --arg d "$deed" --argjson c "$got" '{repo:$r,deed:$d,corpora:$c}' > "$O.corpora.jsonl"
+    fi
+  fi
+fi
+
 # candidate paths
 grep -E '\.(agda|lagda|lagda\.md|idr|lidr|ipkg|lean|v|thy|tla|cfg|dk|lp|smt2|tptp|p|ads|adb|adc|mlw|fst|dfy|als|gpr)$|(^|/)(\.?lean-toolchain|lakefile\.lean|lakefile\.toml|_CoqProject|dune|dune-project)$|\.agda-lib$' "$O.tree" > "$O.cand"
 

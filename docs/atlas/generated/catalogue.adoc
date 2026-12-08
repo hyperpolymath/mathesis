@@ -29,7 +29,7 @@ than one.
 
 |https://github.com/hyperpolymath/echo-types[hyperpolymath/echo-types] |165 |0 |agda 163, lean 1, rocq 1 |1762 |0 |1 |0 |1 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/echidna[hyperpolymath/echidna] |163 |21 |agda 28, lean 18, rocq 9, isabelle 6, idris2 41, spark 17, smt-atp 31, why3 1, fstar 6, dafny 1, alloy 1, other 4 |1676 |3 |1 |4 |27 |`docs/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/echidna[hyperpolymath/echidna] |163 |84 |agda 28, lean 18, rocq 9, isabelle 6, idris2 41, spark 17, smt-atp 31, why3 1, fstar 6, dafny 1, alloy 1, other 4 |1676 |3 |1 |4 |27 |`docs/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/system-et[hyperpolymath/system-et] |102 |0 |agda 80, lean 22 |773 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 

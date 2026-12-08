@@ -5,7 +5,7 @@
 # declaration, read through the standards reader. A refused clause, or a
 # clause with no reader, stops the census; it never falls back to the guess.
 #
-# Needs MATHESIS_STANDARDS: a metadatastician/standards checkout whose
+# Needs MATHESIS_SCOPE_READER: a metadatastician/standards checkout whose
 # deed_lint.js exports checkProofScope. Without one the test fails: it is the
 # reader this census depends on, so its absence is a failure, not a skip.
 set -euo pipefail
@@ -14,7 +14,7 @@ census=$here/../../scripts/census
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 pass=0 fail=0
 check() { local msg=$1; shift; if "$@"; then pass=$((pass + 1)); else echo "FAIL: $msg"; fail=$((fail + 1)); fi; }
-std=${MATHESIS_STANDARDS:?set MATHESIS_STANDARDS to a standards checkout with the proof-scope profile}
+std=${MATHESIS_SCOPE_READER:?set MATHESIS_SCOPE_READER to a standards checkout with the proof-scope profile}
 grep -q 'export function checkProofScope' "$std/1-formats/deed/tools/deed_lint.js" \
   || { echo "proof_scope_test: $std has no checkProofScope" >&2; exit 1; }
 
@@ -66,7 +66,7 @@ mkrepo plain "$(deed '(identity :owner "fixture")')"
 mkrepo none ""
 census_of() { # NAME [READER]: run census-repo.sh, print its corpora record
   local name=$1 reader=${2-}
-  MATHESIS_DATA=$work/data MATHESIS_GIT_BASE="file://$forge" MATHESIS_STANDARDS=$reader \
+  MATHESIS_DATA=$work/data MATHESIS_GIT_BASE="file://$forge" MATHESIS_SCOPE_READER=$reader \
     bash "$census/census-repo.sh" "fixture/$name" >/dev/null 2>&1
   cat "$work/data/out/fixture__$name.corpora.jsonl" 2>/dev/null || true  # an empty output file is removed
 }

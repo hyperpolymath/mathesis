@@ -82,7 +82,7 @@ jobs:
           git -C "$r" checkout -q FETCH_HEAD
       - name: Mathesis census tests (offline fixtures) and catalogue currency
         env:
-          MATHESIS_STANDARDS: ${{ runner.temp }}/scope-reader
+          MATHESIS_SCOPE_READER: ${{ runner.temp }}/scope-reader
         run: |
           for t in tests/census/*.sh; do bash "$t"; done
           bash scripts/census/render-catalogue.sh docs/atlas/census | diff -u docs/atlas/generated/catalogue.adoc -

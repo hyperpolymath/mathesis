@@ -11,6 +11,7 @@ cat_sorted agdaopts > agda-options.jsonl
 cat_sorted status > repos-with-status.jsonl
 cat_sorted unreach > unreachable.jsonl
 cat_sorted meta > meta.jsonl
+cat_sorted corpora > corpora.jsonl
 
 PROVER='def prover: (.ext) as $e |
   if ($e|test("^(agda|lagda|lagda.md|agda-lib)$")) then "agda"

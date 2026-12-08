@@ -42,22 +42,22 @@ grep -iE '(^|/)(PROOF-STATUS[^/]*|PROOF-NEEDS[^/]*|[^/]*proof-debt[^/]*)$' "$O.t
 # chora deed (standards clauses/proof-scope.abnf). build-rows.sh then counts
 # its fixtures from that declaration instead of guessing from path names.
 # The clause is read by the standards reader (checkProofScope in
-# deed_lint.js under MATHESIS_STANDARDS), never parsed here. A deed the
+# deed_lint.js under MATHESIS_SCOPE_READER), never parsed here. A deed the
 # reader refuses, or a clause with no reader to read it, is recorded as an
 # error, and build-rows.sh stops on it: a declaration is never silently
 # replaced by the guess. A deed without the clause costs no reader.
 : > "$O.corpora.jsonl"
-scope_err() { jq -cnS --arg r "$FN" --arg e "$1" '{repo:$r,error:$e}' > "$O.corpora.jsonl"; }
+scope_err() { local msg=$1; jq -cnS --arg r "$FN" --arg e "$msg" '{repo:$r,error:$e}' > "$O.corpora.jsonl"; }
 mapfile -t deeds < <(grep -E '^[^/]+_chora\.deed$' "$O.tree" || true)
-if [ ${#deeds[@]} -gt 1 ]; then
+if [[ ${#deeds[@]} -gt 1 ]]; then
   scope_err "more than one chora deed at the root: ${deeds[*]}"
-elif [ ${#deeds[@]} -eq 1 ]; then
+elif [[ ${#deeds[@]} -eq 1 ]]; then
   deed=${deeds[0]}
   (cd "$D" && timeout 600 git checkout -q HEAD -- "$deed" >/dev/null 2>&1) || true
   if grep -q '(proof-scope' "$D/$deed" 2>/dev/null; then
-    lint=${MATHESIS_STANDARDS:+$MATHESIS_STANDARDS/1-formats/deed/tools/deed_lint.js}
-    if [ -z "$lint" ] || ! [ -f "$lint" ]; then
-      scope_err "$deed declares (proof-scope) and MATHESIS_STANDARDS names no deed reader"
+    lint=${MATHESIS_SCOPE_READER:+$MATHESIS_SCOPE_READER/1-formats/deed/tools/deed_lint.js}
+    if [[ -z $lint || ! -f $lint ]]; then
+      scope_err "$deed declares (proof-scope) and MATHESIS_SCOPE_READER names no deed reader"
     elif ! got=$(LINT=$lint DEED=$D/$deed NAME=$deed bun -e '
         try {
           const { checkProofScope } = await import(process.env.LINT);
@@ -71,7 +71,7 @@ elif [ ${#deeds[@]} -eq 1 ]; then
           process.exit(1);
         }' 2>/dev/null); then
       scope_err "$deed: ${got:-the deed reader failed without a message}"
-    elif [ "$got" != null ]; then
+    elif [[ $got != null ]]; then
       jq -cnS --arg r "$FN" --arg d "$deed" --argjson c "$got" '{repo:$r,deed:$d,corpora:$c}' > "$O.corpora.jsonl"
     fi
   fi

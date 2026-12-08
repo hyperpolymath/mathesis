@@ -721,12 +721,14 @@ check-proofs: proof-check-agda proof-check-coq proof-check-lean4
 
 # Re-run the proof census over docs/atlas/census/repos.jsonl and regenerate the
 # catalogue and the atlas built from the same rows (CI checks both, so a census
-# that refreshes one leaves the other stale)
+# that refreshes one leaves the other stale). A censused repository that declares
+# its corpora in (proof-scope) needs MATHESIS_STANDARDS, as for census-test
 census:
     bash scripts/census/run-census.sh
     bun scripts/atlas/census-atlas.mjs build
 
 # Refresh the census rows of the named repositories only, then re-render the catalogue
+# (MATHESIS_STANDARDS as for census)
 update-rows +repos:
     bash scripts/census/update-rows.sh {{repos}}
     bun scripts/atlas/census-atlas.mjs build
@@ -735,7 +737,9 @@ update-rows +repos:
 template-blobs:
     bash scripts/census/template-blobs.sh docs/atlas/census/template-paths.txt > docs/atlas/census/template-blobs.tsv
 
-# Offline census tests: row folding, status documents, template blobs, scanner, Rust proofs
+# Offline census tests: row folding, status documents, template blobs, scanner, Rust proofs,
+# declared corpora. Needs MATHESIS_STANDARDS: a standards checkout whose deed_lint.js
+# exports checkProofScope (the proof-scope pin in .github/workflows/proven-tests.yml)
 census-test:
     for t in tests/census/*.sh; do bash "$t" || exit 1; done
 

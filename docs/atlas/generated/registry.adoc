@@ -10,7 +10,7 @@ assigned (§8.5). A grade is not a discharge (§8.4): `PWG-3` theorems still
 owe their Rocq and Lean legs. Status of this slice: accepted in
 link:../../decisions/0004-claims-registry.adoc[ADR 0004], ratified by the owner.
 
-Census: 12 at `PWG-1`, 6 at `PWG-2ii`, 31 at `PWG-2i`, 136 at `PWG-3`, 8 `ungraded`, of 193 theorems. 0 engineering proofs, 5 demonstrations and 1 assumption are listed and not graded (§8.1).
+Census: 12 at `PWG-1`, 6 at `PWG-2ii`, 31 at `PWG-2i`, 136 at `PWG-3`, 12 `ungraded`, of 197 theorems. 0 engineering proofs, 5 demonstrations and 1 assumption are listed and not graded (§8.1).
 
 [cols="2,1,1,4,3",options="header"]
 |===
@@ -413,5 +413,13 @@ Census: 12 at `PWG-1`, 6 at `PWG-2ii`, 31 at `PWG-2i`, 136 at `PWG-3`, 8 `ungrad
 |https://github.com/metadatastician/lintel/blob/e5e57cc66a32615c3375cb717aa3a171b5d63610/docs/status/PROOF-STATUS.adoc[metadatastician/lintel#L-6] at `e5e57cc66a32`; the receipt describes `434228bc923a` |theorem |`PWG-1` |tini holds at this lattice over the address, the query name and the client's local state, for each role's observer and for any two roles observing together (`Lintel.Instance`: `tini-per-role`, `tini-coalition`) |—
 
 |https://github.com/metadatastician/lintel/blob/e5e57cc66a32615c3375cb717aa3a171b5d63610/docs/status/PROOF-STATUS.adoc[metadatastician/lintel#L-7] at `e5e57cc66a32`; the receipt describes `434228bc923a` |theorem |`PWG-1` |Self-defeating privacy compositions cannot be built as programs: a typed command writes a value depending on both fields only into a variable the client alone may read (`Lintel.Composition`: `writes-flow`, `link-written-to-client`, `link-written-to-local`, `link-writable`) |—
+
+|https://github.com/metadatastician/standards/blob/d2aca57be5db729976e1b948ad86dc70f50a51c8/3-practice/ZIGZAG-TESTING-PAPER.adoc[metadatastician/standards#ZZ-1] at `d2aca57be5db` |theorem |`ungraded` |Zigzag assertion-discipline soundness: a checked route ends in a state satisfying every aspect invariant and started in one (conditional on per-step assertions evaluating invariants on real executor state; model-executor correspondence assumed, not proved). Agda scaffold checked --safe --without-K and full Cubical, no postulates; Idris 2 port unchecked; paper in standards PR #1813, not yet merged (`ZigzagScaffold`: `Model.sound-end`, `Model.sound-start`) |no machine receipt in the home repository
+
+|https://github.com/metadatastician/standards/blob/d2aca57be5db729976e1b948ad86dc70f50a51c8/3-practice/ZIGZAG-TESTING-PAPER.adoc[metadatastician/standards#ZZ-2] at `d2aca57be5db` |theorem |`ungraded` |Zigzag negative-control soundness is definitional: a caught control really violates its aspect invariant if the harness assertion is exactly that invariant (oracle strength assumed, not proved). Agda scaffold checked --safe --without-K and full Cubical, no postulates; Idris 2 port unchecked; paper in standards PR #1813, not yet merged (`ZigzagScaffold`: `Model.control-sound`) |no machine receipt in the home repository
+
+|https://github.com/metadatastician/standards/blob/d2aca57be5db729976e1b948ad86dc70f50a51c8/3-practice/ZIGZAG-TESTING-PAPER.adoc[metadatastician/standards#ZZ-3] at `d2aca57be5db` |theorem |`ungraded` |Zigzag grade derivation soundness: the top derived grade is unreachable unless every receipt evidence field holds, so a grade is derived from receipts and never self-assigned. Agda scaffold checked --safe --without-K and full Cubical, no postulates; Idris 2 port unchecked; paper in standards PR #1813, not yet merged (`ZigzagScaffold`: `gradeA-sound`) |no machine receipt in the home repository
+
+|https://github.com/metadatastician/standards/blob/d2aca57be5db729976e1b948ad86dc70f50a51c8/3-practice/ZIGZAG-TESTING-PAPER.adoc[metadatastician/standards#ZZ-4] at `d2aca57be5db` |theorem |`ungraded` |Zigzag OND residue safety: any residue channel factoring through a noninterfering observation is itself noninterfering (residue factorisation assumed, not proved). Agda scaffold checked --safe --without-K and full Cubical, no postulates; Idris 2 port unchecked; paper in standards PR #1813, not yet merged (`ZigzagScaffold`: `OND.residue-safe`) |no machine receipt in the home repository
 
 |===

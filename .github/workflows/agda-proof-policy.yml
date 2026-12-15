@@ -124,7 +124,7 @@ jobs:
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: |
           set -euo pipefail
-          r="$RUNNER_TEMP/standards"
+          r="$RUNNER_TEMP/standards-pin"
           git init -q "$r"
           git -C "$r" remote add origin https://github.com/metadatastician/standards.git
           git -C "$r" config core.sparseCheckout true
@@ -135,7 +135,7 @@ jobs:
       - name: Golden path (just check), then its controls
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         env:
-          MATHESIS_STANDARDS: ${{ runner.temp }}/standards
+          MATHESIS_STANDARDS: ${{ runner.temp }}/standards-pin
         run: |
           # The receipt's git checks (PROOF-POLICY §8.5.3) need origin/main with its
           # history: the checkout is shallow.
@@ -159,7 +159,7 @@ jobs:
       - name: Ledger rows of this run (main only)
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
-          MATHESIS_STANDARDS: ${{ runner.temp }}/standards
+          MATHESIS_STANDARDS: ${{ runner.temp }}/standards-pin
         run: |
           set -euo pipefail
           report="$RUNNER_TEMP/proof-report"

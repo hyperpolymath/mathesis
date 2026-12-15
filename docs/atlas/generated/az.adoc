@@ -331,4 +331,5 @@
 * `hyperpolymath/zerostep` — theory; 1 own proof files, 16 detected declarations; provers: isabelle 1
 * `hyperpolymath/zerotier-k8s-link` — engineering; 12 own proof files, 110 detected declarations; provers: idris2 12
 * `hyperpolymath/zig-dnssec` — engineering; 8 own proof files, 110 detected declarations; provers: agda 1, lean 1, rocq 1, idris2 5
+* `hyperpolymath/zigzag-testing` — theory; 11 own proof files, 60 detected declarations; provers: agda 5, lean 3, rocq 1, idris2 2
 * `hyperpolymath/zotero-tools` — theory; 15 own proof files, 94 detected declarations; provers: lean 9, idris2 3, tla 3

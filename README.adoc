@@ -127,5 +127,8 @@ generated theorem index
 
 == License
 
-Code (`scripts/`, `Justfile`): MPL-2.0. Documentation and the catalogue:
-CC-BY-SA-4.0. See link:LICENSE[] and `LICENSES/`.
+Code, proofs, scripts and configuration: MPL-2.0. Prose, documentation
+and the catalogue: CC-BY-SA-4.0. Full texts are in
+`LICENSES/MPL-2.0.txt` and `LICENSES/CC-BY-SA-4.0.txt`; link:LICENSE[]
+summarises the split, per-file SPDX identifiers and `REUSE.toml` record
+it machine-readably, and any third-party material keeps its own licence.

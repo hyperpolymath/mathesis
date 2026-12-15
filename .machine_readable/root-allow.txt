@@ -31,6 +31,7 @@ README.adoc
 EXPLAINME.adoc             # the evidence for each README claim; the README and EXPLAINME authoring standard puts it at the root
 LICENSE
 LICENSES/                  # REUSE licence texts, dual-licence model (code MPL-2.0 / docs CC-BY-SA-4.0)
+REUSE.toml                 # REUSE annotations: MPL-2.0 code / CC-BY-SA-4.0 prose
 CHANGELOG.adoc             # AsciiDoc is the estate-standard documentation format
 CITATION.cff               # citation metadata; GitHub reads it from the root of the default branch only
 mathesis_chora.deed # the repo deed: universal AI entry point; family-7 allocation manifest + ply tree folded in (standards#837 pilot). Filename carries the repo slug (deed dispatch <stem>_chora.deed), so repo-init renames it at mint

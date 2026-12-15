@@ -8,7 +8,9 @@ version: 0.1.0
 date-released: "2026-10-29"
 url: "https://github.com/hyperpolymath/mathesis"
 repository-code: "https://github.com/hyperpolymath/mathesis"
-license: MPL-2.0
+license:
+  - MPL-2.0
+  - CC-BY-SA-4.0
 keywords:
   - "rsr"
   - "formal-verification"

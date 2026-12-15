@@ -121,6 +121,10 @@ predecessors did.
 | yes
 | -
 
+| `REUSE.toml`
+| yes
+| REUSE annotations: MPL-2.0 code / CC-BY-SA-4.0 prose
+
 | `applied-systems/`
 | yes
 | owner-requested reusable applications area (2026-11-07)

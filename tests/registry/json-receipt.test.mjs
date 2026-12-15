@@ -18,12 +18,18 @@ import path from 'node:path';
 import {loadReader, READER} from '../../scripts/registry/claims-registry.mjs';
 import {readJsonReceipt as realRead, JsonReceiptError, MAX_VALUE_OCTETS} from '../../scripts/registry/json-receipt.mjs';
 import {jcs} from '../../scripts/registry/theory-ledger.mjs';
+import {readerWithList} from './reader-with-list.mjs';
 
 const stub = text => JSON.parse(typeof text === 'string' ? text : new TextDecoder().decode(text));
 const STUBBED = process.env.JSON_RECEIPT_STUB === '1';
 let readProofReceipt;
 const readJson = text => (STUBBED ? stub(text) : realRead(text, readProofReceipt));
-beforeAll(async () => { readProofReceipt = await loadReader(); });
+// The worked echo example names illustrative prover images and derives PWG-1
+// only under a checker-image list that names them (§8.2), so the reader here
+// has them added to the pinned list.
+const echoImages = [['agda', 'agda 2.6.4.3'], ['rocq', 'rocq 9.0.0'], ['lean', 'lean 4.19.0']]
+  .map(([p, checker]) => [p, `ghcr.io/hyperpolymath/prover-images/${p}@sha256:${'e'.repeat(64)}`, checker]);
+beforeAll(async () => { readProofReceipt = await readerWithList(echoImages); });
 
 const standards = rel => readFileSync(path.join(process.env.MATHESIS_STANDARDS, rel), 'utf8');
 const ownReceipt = readFileSync(new URL('../../verification/receipts/theory_praxis.deed', import.meta.url), 'utf8');

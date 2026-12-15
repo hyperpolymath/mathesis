@@ -406,6 +406,19 @@ One pull request that changes census rows is open at a time (atlas README,
    Open: CI does not write the rows to the repository. A recorder that does
    (a trusted publisher) is the piece standards PR 1675 leaves open, in
    standards, not here.
+** Eighth change (2026-12-15): one standards pin. The canon reader, the
+   git checker, the generator and the checker-image list of §8.2
+   (`3-practice/proof-checker-images.json`, now pinned by digest beside
+   them) move to standards `b8b20d6`, the commit whose reader also reads
+   `(proof-scope)` for the census, so CI fetches one checkout and
+   `MATHESIS_STANDARDS` replaces `MATHESIS_SCOPE_READER`. A run counts
+   toward `PWG-1` only when its (prover, image, checker) triple is on that
+   list, which names one Rocq image only. Mathesis's own receipt is
+   unchanged (`PWG-2ii` for all five). secret-types' and lintel's
+   receipts record `PWG-1` for twelve theorems that their legs now support
+   only at `PWG-2ii`, so the reader refuses them and the twelve are
+   `ungraded` until those receipts are recorded again. Census: 0 `PWG-1`,
+   6 `PWG-2ii`, 31 `PWG-2i`, 136 `PWG-3`, 24 `ungraded`, of 197 theorems.
 
 [[stages]]
 == Stages

@@ -186,6 +186,13 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Changed
 
+* **secret-types' and lintel's claims are pinned to their current receipts.**
+  Both repositories recorded their receipts again under the 2026-11-30 ruling
+  (secret-types PR 64 at main `8dabf21`, lintel PR 41 at main `aff267a`).
+  Their 17 rows move there, and the reader at standards `b8b20d6` derives
+  `PWG-2ii` for N-1, N-2, N-3, N-7, N-8, N-9, L-1, L-2, L-3, L-4, L-6 and
+  L-7. Census: 0 at `PWG-1`, 18 at `PWG-2ii`, 31 at `PWG-2i`, 136 at
+  `PWG-3`, 12 `ungraded`, of 197 theorems.
 * **One standards pin.** The claims registry pins the canon reader, the git
   checker, the generator and, new, the checker-image list of PROOF-POLICY §8.2
   (`3-practice/proof-checker-images.json`) at standards `b8b20d6` (was

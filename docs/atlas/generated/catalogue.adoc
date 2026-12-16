@@ -39,6 +39,8 @@ than one.
 
 |https://github.com/hyperpolymath/valence-shell[hyperpolymath/valence-shell] |68 |0 |agda 12, lean 17, rocq 12, isabelle 9, idris2 12, dedukti 1, smt-atp 5 |1031 |5 |0 |0 |0 |`docs/proof-debt.md`
 
+|https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] |60 |33 |agda 54, lean 5, rocq 1 |1361 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/affinescript[hyperpolymath/affinescript] |54 |0 |agda 23, lean 1, rocq 21, idris2 9 |568 |0 |0 |0 |0 |`docs/PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/gnpl[hyperpolymath/gnpl] |53 |8 |lean 49, idris2 4 |737 |4 |7 |0 |0 |`docs/proof-debt.adoc`
@@ -63,17 +65,15 @@ than one.
 
 |https://github.com/hyperpolymath/secret-types[hyperpolymath/secret-types] |30 |6 |agda 22, lean 7, rocq 1 |304 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] |29 |15 |agda 26, lean 2, rocq 1 |575 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
 |https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] |29 |0 |lean 20, isabelle 9 |564 |4 |0 |0 |0 |`PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/my-lang[hyperpolymath/my-lang] |25 |0 |rocq 16, idris2 9 |617 |0 |26 |0 |0 |`docs/proof-debt.md`
 
+|https://github.com/hyperpolymath/occupancy-types[hyperpolymath/occupancy-types] |24 |2 |agda 8, lean 6, idris2 8, tla 2 |121 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/januskey[hyperpolymath/januskey] |23 |12 |agda 11, lean 2, rocq 2, idris2 8 |223 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/metadatastician/lintel[metadatastician/lintel] |21 |9 |agda 13, lean 7, rocq 1 |240 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
-|https://github.com/hyperpolymath/occupancy-types[hyperpolymath/occupancy-types] |20 |2 |agda 8, lean 6, idris2 6 |90 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/hvn-dehallucinator[metadatastician/hvn-dehallucinator] |19 |7 |agda 10, lean 1, rocq 1, idris2 1, tla 6 |640 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
@@ -164,11 +164,11 @@ than one.
 
 |https://github.com/hyperpolymath/ambientops[hyperpolymath/ambientops] |64 |0 |idris2 39, spark 20, other 5 |777 |39 |0 |8 |0 |`PROOF-NEEDS.adoc`
 
+|https://github.com/hyperpolymath/typed-wasm[hyperpolymath/typed-wasm] |64 |23 |idris2 64 |1112 |0 |0 |0 |0 |`docs/proof-debt.adoc`
+
 |https://github.com/metadatastician/paint-type[metadatastician/paint-type] |64 |8 |agda 3, lean 2, rocq 1, idris2 51, tla 7 |1149 |4 |0 |8 |3 |`PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/gossamer[metadatastician/gossamer] |62 |10 |idris2 53, tla 9 |1868 |0 |0 |8 |0 |`PROOF-NEEDS.md`
-
-|https://github.com/hyperpolymath/typed-wasm[hyperpolymath/typed-wasm] |52 |17 |idris2 52 |896 |0 |0 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/hyperpolymath/ephapax[hyperpolymath/ephapax] |48 |0 |rocq 24, idris2 24 |719 |0 |12 |1 |0 |`formal/PROOF-STATUS.a2ml`
 

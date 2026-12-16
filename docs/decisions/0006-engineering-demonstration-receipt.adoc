@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = 0006: Validate engineering demonstration receipts
+:status: ACCEPTED
+
+== Status
+
+*Accepted (owner ruling via hub selector, 2026-12-15).*
 
 == Scope and decision
 

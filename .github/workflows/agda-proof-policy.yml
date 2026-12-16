@@ -117,39 +117,25 @@ jobs:
           unzip -q -j bun.zip bun-linux-x64/bun -d "$b"
           echo "$b" >> "$GITHUB_PATH"
 
-      - name: Canon proof-receipt reader (metadatastician/standards, pinned)
+      # One standards checkout at the commit scripts/registry/claims-registry.mjs
+      # pins by digest: the receipt reader and its checker-image list (§8.2), the
+      # git checker and the generator, and the (proof-scope) reader of the census.
+      - name: Canon standards checkout (metadatastician/standards, pinned)
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: |
           set -euo pipefail
-          r="$RUNNER_TEMP/receipt-reader"
+          r="$RUNNER_TEMP/standards-pin"
           git init -q "$r"
           git -C "$r" remote add origin https://github.com/metadatastician/standards.git
           git -C "$r" config core.sparseCheckout true
-          printf '1-formats/deed/tools/\nscripts/check-proof-receipt.sh\nscripts/proof-inputs-sha256.sh\nscripts/proof-receipt.sh\n' > "$r/.git/info/sparse-checkout"
-          git -C "$r" fetch -q --depth 1 origin 84c2d1c1b040c9d7b8924532fa77e71e63d72c66
-          git -C "$r" checkout -q FETCH_HEAD
-
-      # The census tests in `just check` read a repository's declared prover
-      # corpora, its (proof-scope) clause, through checkProofScope. The receipt
-      # reader's pin above predates that profile, so the proof-scope reader has
-      # its own pin, the same as in proven-tests.yml.
-      - name: Proof-scope reader (metadatastician/standards, pinned)
-        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
-        run: |
-          set -euo pipefail
-          r="$RUNNER_TEMP/scope-reader"
-          git init -q "$r"
-          git -C "$r" remote add origin https://github.com/metadatastician/standards.git
-          git -C "$r" config core.sparseCheckout true
-          printf '1-formats/deed/tools/\n' > "$r/.git/info/sparse-checkout"
+          printf '1-formats/deed/tools/\n3-practice/proof-checker-images.json\nscripts/check-proof-receipt.sh\nscripts/proof-inputs-sha256.sh\nscripts/proof-receipt.sh\n' > "$r/.git/info/sparse-checkout"
           git -C "$r" fetch -q --depth 1 origin b8b20d66756b3532914d291c04b7ee13d043e0f1
           git -C "$r" checkout -q FETCH_HEAD
 
       - name: Golden path (just check), then its controls
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         env:
-          MATHESIS_STANDARDS: ${{ runner.temp }}/receipt-reader
-          MATHESIS_SCOPE_READER: ${{ runner.temp }}/scope-reader
+          MATHESIS_STANDARDS: ${{ runner.temp }}/standards-pin
         run: |
           # The receipt's git checks (PROOF-POLICY §8.5.3) need origin/main with its
           # history: the checkout is shallow.
@@ -173,7 +159,7 @@ jobs:
       - name: Ledger rows of this run (main only)
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
-          MATHESIS_STANDARDS: ${{ runner.temp }}/receipt-reader
+          MATHESIS_STANDARDS: ${{ runner.temp }}/standards-pin
         run: |
           set -euo pipefail
           report="$RUNNER_TEMP/proof-report"

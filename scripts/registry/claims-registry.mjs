@@ -78,9 +78,9 @@ const closed = (object, allowed, label, where) => {
 // that is not this file is refused, so a grade never comes from an unpinned rule.
 export const READER = {
   repository: 'metadatastician/standards',
-  commit: '84c2d1c1b040c9d7b8924532fa77e71e63d72c66',
+  commit: 'b8b20d66756b3532914d291c04b7ee13d043e0f1',
   path: '1-formats/deed/tools/deed_lint.js',
-  sha256: 'bd276e4046066926bdfb65f474271e2ddba57467cc237e9e7ec56c894577b04d',
+  sha256: 'c4bb7b7f529f46e5963f2e366944b59290e0c44dee09ec37685cb3659ea2d462',
 };
 
 // The git checks of PROOF-POLICY §8.5.3, from the same standards commit as the
@@ -88,18 +88,36 @@ export const READER = {
 // the home repository; the checker calls the digest script, so both are pinned.
 export const CHECKER = {
   path: 'scripts/check-proof-receipt.sh',
-  sha256: 'f2375747238464535d1b4a61f658f07cb2f8504c69bfb1812311c79429a4e23e',
+  sha256: 'f18d798a32bfb0ab65d0935752c000b4464776c459a4ec05bf0284d28475107a',
   digest: 'scripts/proof-inputs-sha256.sh',
   digestSha256: 'dfc6dde01a3a79df638eebe4cad0eae584d8f17280077e149174c0667e9508f4',
 };
 
 // The shared receipt generator (PROOF-POLICY §8.5.1), from the same standards
 // commit: scripts/grade-receipt.sh sources it to write and check the receipt
-// of Mathesis. One commit pins all four files, as the generator requires.
+// of Mathesis. One commit pins all five files, as the generator requires.
 export const GENERATOR = {
   path: 'scripts/proof-receipt.sh',
-  sha256: 'f56edf5eb5c78f510f65877a7f24c1fe099b4f60873d2804427fef6a52fd6f65',
+  sha256: 'b5b34b9d322024f0eeec92d6392908348c62efa30e832b3066d62787715590dc',
 };
+
+// The checker-image list of PROOF-POLICY §8.2, from the same standards commit.
+// The reader loads it from beside itself (deed_lint.js CHECKER_IMAGES_URL), and
+// a run counts toward PWG-1 only when its (prover, image, checker) triple is on
+// it, so the list is a rule and is pinned like the reader.
+export const CHECKER_IMAGES = {
+  path: '3-practice/proof-checker-images.json',
+  sha256: '7ed480d915b8c135bd4cfbed048e546d83e6d93ff2275c4a2c0580e555d6ff7f',
+};
+
+// The standards files of one checkout, each checked against its pinned digest.
+export const PINNED_FILES = [
+  [READER.path, READER.sha256],
+  [CHECKER.digest, CHECKER.digestSha256],
+  [GENERATOR.path, GENERATOR.sha256],
+  [CHECKER_IMAGES.path, CHECKER_IMAGES.sha256],
+  [CHECKER.path, CHECKER.sha256],
+];
 
 // ── Validation of the registry rows ──────────────────────────────────────────
 
@@ -168,6 +186,12 @@ export async function loadReader(standardsDir = process.env.MATHESIS_STANDARDS) 
   const digest = createHash('sha256').update(await readFile(file)).digest('hex');
   if (digest !== READER.sha256) {
     throw new Error(`${file} is not the pinned canon reader (sha256 ${digest}, pinned ${READER.sha256} at ${READER.commit})`);
+  }
+  // The reader reads the checker-image list beside it, so that list is checked too.
+  const list = path.resolve(standardsDir, CHECKER_IMAGES.path);
+  const listDigest = createHash('sha256').update(await readFile(list)).digest('hex');
+  if (listDigest !== CHECKER_IMAGES.sha256) {
+    throw new Error(`${list} is not the pinned checker-image list (sha256 ${listDigest}, pinned ${CHECKER_IMAGES.sha256} at ${READER.commit})`);
   }
   const {readProofReceipt} = await import(pathToFileURL(file).href);
   if (typeof readProofReceipt !== 'function') throw new Error(`${file} exports no readProofReceipt`);
@@ -275,10 +299,9 @@ export async function checkerScript(standardsDir = process.env.MATHESIS_STANDARD
     if (digest !== sha) throw new Error(`${file} is not the pinned file (sha256 ${digest}, pinned ${sha} at ${READER.commit})`);
     return file;
   };
-  await pinned(READER.path, READER.sha256);
-  await pinned(CHECKER.digest, CHECKER.digestSha256);
-  await pinned(GENERATOR.path, GENERATOR.sha256);
-  return pinned(CHECKER.path, CHECKER.sha256);
+  let last;
+  for (const [rel, sha] of PINNED_FILES) last = await pinned(rel, sha);
+  return last;
 }
 
 // The repositories that a receipt's (import …) forms name, read from the

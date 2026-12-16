@@ -192,7 +192,7 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
   Their 17 rows move there, and the reader at standards `b8b20d6` derives
   `PWG-2ii` for N-1, N-2, N-3, N-7, N-8, N-9, L-1, L-2, L-3, L-4, L-6 and
   L-7. Census: 0 at `PWG-1`, 18 at `PWG-2ii`, 31 at `PWG-2i`, 136 at
-  `PWG-3`, 12 `ungraded`, of 197 theorems.
+  `PWG-3`, 40 `ungraded`, of 225 theorems.
 * **One standards pin.** The claims registry pins the canon reader, the git
   checker, the generator and, new, the checker-image list of PROOF-POLICY §8.2
   (`3-practice/proof-checker-images.json`) at standards `b8b20d6` (was
@@ -203,7 +203,9 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
   image. It refuses the secret-types and lintel receipts that record `PWG-1`
   for twelve theorems, so those are `ungraded` until the receipts are
   recorded again. Census: 0 at `PWG-1`, 6 at `PWG-2ii`, 31 at `PWG-2i`,
-  136 at `PWG-3`, 24 `ungraded`, of 197 theorems.
+  136 at `PWG-3`, 52 `ungraded`, of 225 theorems. 28 of the `ungraded` are
+  the resource-algebra and occupancy-types rows from #157, none of which has
+  a receipt the reader grades.
 * **Lintel's claims are pinned to the receipt that records its runs.** Its
   eight rows move to the receipt at main `e5e57cc` (metadatastician/lintel#36),
   which describes `434228b` and records the three image-bound runs of

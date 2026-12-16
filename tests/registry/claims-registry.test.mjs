@@ -9,8 +9,9 @@ import {readFileSync, mkdtempSync, mkdirSync, writeFileSync, copyFileSync} from 
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {isClaimId, validate, loadReader, derive, deriveAll, withGitCheck, findTool, gitChecker, checkerScript, importedRepositories, render, READER, CHECKER, GENERATOR} from '../../scripts/registry/claims-registry.mjs';
+import {isClaimId, validate, loadReader, derive, deriveAll, withGitCheck, findTool, gitChecker, checkerScript, importedRepositories, render, READER, CHECKER, GENERATOR, CHECKER_IMAGES, PINNED_FILES} from '../../scripts/registry/claims-registry.mjs';
 import {parseJsonl} from '../../scripts/atlas/census-atlas.mjs';
+import {readerWithList} from './reader-with-list.mjs';
 
 const rows = parseJsonl(readFileSync(new URL('../../docs/atlas/claims/claims.jsonl', import.meta.url), 'utf8'));
 const inventory = parseJsonl(readFileSync(new URL('../../docs/atlas/census/repos.jsonl', import.meta.url), 'utf8'));
@@ -20,8 +21,13 @@ const theorem = {id: 'o/r#T-1', repo: 'o/r', claim: 'T-1', kind: 'theorem', stat
   status_doc: 'PROOF-STATUS.adoc', source_commit: commit, agda: {module: 'M', names: ['t']}, receipt: null};
 const inv = [{full_name: 'o/r', visibility: 'public'}];
 
-let readProofReceipt;
-beforeAll(async () => { readProofReceipt = await loadReader(); });
+// The pinned reader with the pinned checker-image list, and the same reader with
+// the fixture's illustrative images added to its list (§8.2).
+let readProofReceipt, readWithFixtureList;
+beforeAll(async () => {
+  readProofReceipt = await loadReader();
+  readWithFixtureList = await readerWithList(['agda', 'rocq', 'lean'].map(p => [p, `example/${p}@sha256:${'d'.repeat(64)}`, p]));
+});
 
 // A receipt in the §8.5.1 shape (the proof-receipt profile of praxis-deed).
 // `rocq` and `lean` are leg states, or null for no leg; `*At` is the commit of
@@ -47,10 +53,12 @@ const fixture = ({repo = 'o/r', pwg = 'PWG-3', invocation = 'agda --safe --witho
     '    (leg :prover agda :route source :token proven :state AGDA-VERIFIED\n' + run('agda', commit, invocation) +
     leg('rocq', rocq, rocqAt) + leg('lean', lean, leanAt) + '))\n';
 };
-// Read a fixture as deriveAll does: {record} or {refusal}.
-const read = text => {
-  try { return {record: readProofReceipt(text, 'fixture_praxis.deed')}; } catch (e) { return {refusal: String(e)}; }
+// Read a fixture as deriveAll does: {record} or {refusal}. The fixture's images
+// are on the test's list; `canon` reads with the pinned list instead.
+const read = (text, reader = readWithFixtureList) => {
+  try { return {record: reader(text, 'fixture_praxis.deed')}; } catch (e) { return {refusal: String(e)}; }
 };
+const canon = text => read(text, readProofReceipt);
 
 test('the committed registry validates against the census inventory', () => {
   expect(validate(rows, inventory).length).toBe(rows.length);
@@ -103,6 +111,10 @@ test('only the pinned reader is loaded', async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'reader-'));
   mkdirSync(path.join(dir, path.dirname(READER.path)), {recursive: true});
   copyFileSync(path.join(process.env.MATHESIS_STANDARDS, READER.path), path.join(dir, READER.path));
+  // The reader reads the checker-image list beside it, so a layout without it is refused.
+  await expect(loadReader(dir)).rejects.toThrow(/proof-checker-images\.json/);
+  mkdirSync(path.join(dir, path.dirname(CHECKER_IMAGES.path)), {recursive: true});
+  copyFileSync(path.join(process.env.MATHESIS_STANDARDS, CHECKER_IMAGES.path), path.join(dir, CHECKER_IMAGES.path));
   expect(typeof await loadReader(dir)).toBe('function');
   writeFileSync(path.join(dir, READER.path), readFileSync(path.join(dir, READER.path), 'utf8') + '\n// changed\n');
   await expect(loadReader(dir)).rejects.toThrow(/not the pinned canon reader/);
@@ -123,6 +135,12 @@ test('the grade is the one the reader derives (§8.2)', () => {
   const noImage = derive(theorem, read(fixture({pwg: 'PWG-1', rocq: 'RECONCILED', lean: 'RECONCILED'})));
   expect(noImage.pwg).toBe('ungraded');
   expect(noImage.reasons.join()).toMatch(/records :pwg PWG-1, but its legs and receipts support PWG-2ii/);
+  // Under the pinned list the fixture's images are not listed (§8.2): the same
+  // receipt supports PWG-2ii, so its recorded PWG-1 is refused.
+  const unlisted = derive(theorem, canon(fixture({pwg: 'PWG-1', rocq: 'RECONCILED', lean: 'RECONCILED', image: true})));
+  expect(unlisted.pwg).toBe('ungraded');
+  expect(unlisted.reasons.join()).toMatch(/records :pwg PWG-1, but its legs and receipts support PWG-2ii/);
+  expect(derive(theorem, canon(fixture({pwg: 'PWG-2ii', rocq: 'RECONCILED', lean: 'RECONCILED', image: true}))).pwg).toBe('PWG-2ii');
 });
 
 test('a receipt the reader refuses is ungraded, with the reader\'s reason', () => {
@@ -192,10 +210,10 @@ test('a PWG-1 is catalogued only when the git checks of §8.5.3 hold', async () 
   const row = {...theorem, receipt: {path: 'r_praxis.deed', sha256: createHash('sha256').update(text).digest('hex')}};
   let calls = 0;
   const ok = async () => { calls += 1; return {ok: true}; };
-  const both = await deriveAll([row, {...row, id: 'o/r#T-1b'}], dir, readProofReceipt, ok);
+  const both = await deriveAll([row, {...row, id: 'o/r#T-1b'}], dir, readWithFixtureList, ok);
   expect(both.map(d => d.pwg)).toEqual(['PWG-1', 'PWG-1']);
   expect(calls).toBe(1);
-  expect((await deriveAll([row], dir, readProofReceipt))[0].pwg).toBe('PWG-2ii');
+  expect((await deriveAll([row], dir, readWithFixtureList))[0].pwg).toBe('PWG-2ii');
 });
 
 test('git and bash run only from an absolute directory of PATH', () => {
@@ -219,7 +237,7 @@ test('a git check that cannot run gives a failed result, not a crash', async () 
 
 test('the checker runs only beside the pinned canon reader and generator', async () => {
   const std = mkdtempSync(path.join(tmpdir(), 'mathesis-std-'));
-  for (const rel of [READER.path, CHECKER.path, CHECKER.digest, GENERATOR.path]) {
+  for (const [rel] of PINNED_FILES) {
     mkdirSync(path.dirname(path.join(std, rel)), {recursive: true});
     copyFileSync(path.join(process.env.MATHESIS_STANDARDS, rel), path.join(std, rel));
   }
@@ -228,6 +246,12 @@ test('the checker runs only beside the pinned canon reader and generator', async
   writeFileSync(path.join(std, GENERATOR.path), '# changed\n', {flag: 'a'});
   await expect(checkerScript(std)).rejects.toThrow(/proof-receipt\.sh is not the pinned file/);
   copyFileSync(path.join(process.env.MATHESIS_STANDARDS, GENERATOR.path), path.join(std, GENERATOR.path));
+  expect(await checkerScript(std)).toBe(path.resolve(std, CHECKER.path));
+  // The reader reads the checker-image list beside it (§8.2), so a changed list is refused.
+  writeFileSync(path.join(std, CHECKER_IMAGES.path), '\n', {flag: 'a'});
+  await expect(checkerScript(std)).rejects.toThrow(/proof-checker-images\.json is not the pinned file/);
+  await expect(loadReader(std)).rejects.toThrow(/is not the pinned checker-image list/);
+  copyFileSync(path.join(process.env.MATHESIS_STANDARDS, CHECKER_IMAGES.path), path.join(std, CHECKER_IMAGES.path));
   expect(await checkerScript(std)).toBe(path.resolve(std, CHECKER.path));
   writeFileSync(path.join(std, READER.path), '// changed\n', {flag: 'a'});
   await expect(checkerScript(std)).rejects.toThrow(/is not the pinned file/);

@@ -228,6 +228,19 @@ One pull request that changes census rows is open at a time (atlas README,
   receipt, so the registry derives `ungraded` for each: oikosbot has no
   receipt yet. Open at the same time: pull request 100, which changes the row
   of `hyperpolymath/ddraig-ssg` only.
+* 2026-12-15: closed, census frame refresh for `hyperpolymath/zigzag-testing`.
+  The repository is public but has no record in `census/repos.jsonl`, so
+  registry validation rejected the claims ZZ-1..ZZ-4 added by #150. Owner
+  ruling of 2026-12-15: those four rows are removed from `claims.jsonl`
+  (pull request 154) and return once the frame is refreshed for
+  zigzag-testing, with `just update-rows hyperpolymath/zigzag-testing`.
+  The rows cited home commit `7f8b38f` with a null receipt, so each derived
+  `ungraded`.
+  Closed by pull request 158: it adds the repository to `census/repos.jsonl`
+  and censuses it with `scripts/census/update-rows.sh` at `69f3396` (theory;
+  0 holes, 0 axioms). ZZ-1..ZZ-4 are back in `claims.jsonl` as #150 wrote
+  them, without the blank line, and each still derives `ungraded`: the
+  repository has no machine receipt yet.
 
 === Re-anchoring: stage 3 (2026-11-11)
 
@@ -406,6 +419,28 @@ One pull request that changes census rows is open at a time (atlas README,
    Open: CI does not write the rows to the repository. A recorder that does
    (a trusted publisher) is the piece standards PR 1675 leaves open, in
    standards, not here.
+** Eighth change (2026-12-15): one standards pin. The canon reader, the
+   git checker, the generator and the checker-image list of §8.2
+   (`3-practice/proof-checker-images.json`, now pinned by digest beside
+   them) move to standards `b8b20d6`, the commit whose reader also reads
+   `(proof-scope)` for the census, so CI fetches one checkout and
+   `MATHESIS_STANDARDS` replaces `MATHESIS_SCOPE_READER`. A run counts
+   toward `PWG-1` only when its (prover, image, checker) triple is on that
+   list, which names one Rocq image only. Mathesis's own receipt is
+   unchanged (`PWG-2ii` for all five). secret-types' and lintel's
+   receipts record `PWG-1` for twelve theorems that their legs now support
+   only at `PWG-2ii`, so the reader refuses them and the twelve are
+   `ungraded` until those receipts are recorded again. Census: 0 `PWG-1`,
+   6 `PWG-2ii`, 31 `PWG-2i`, 136 `PWG-3`, 52 `ungraded`, of 225 theorems; 28 of the
+   `ungraded` are the resource-algebra and occupancy-types rows from #157,
+   none of which has a receipt the reader grades.
+** Ninth change (2026-12-15): secret-types and lintel had already recorded
+   their receipts again under the 2026-11-30 ruling (secret-types PR 64 at
+   main `8dabf21`, lintel PR 41 at main `aff267a`), each recording
+   `PWG-2ii`. Their 17 rows move to those receipts, and the reader at
+   standards `b8b20d6` derives `PWG-2ii` for the twelve theorems. Census:
+   0 `PWG-1`, 18 `PWG-2ii`, 31 `PWG-2i`, 136 `PWG-3`, 40 `ungraded`,
+   of 225 theorems.
 
 [[stages]]
 == Stages

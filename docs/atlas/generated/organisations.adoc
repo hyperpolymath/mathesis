@@ -153,7 +153,7 @@
 * `hyperpolymath/nimiser` — engineering; 9 own proof files, 147 detected declarations; provers: idris2 9
 * `hyperpolymath/oblibeniser` — engineering; 9 own proof files, 156 detected declarations; provers: idris2 9
 * `hyperpolymath/oblibeny` — engineering; 9 own proof files, 99 detected declarations; provers: idris2 9
-* `hyperpolymath/occupancy-types` — theory; 20 own proof files, 90 detected declarations; provers: agda 8, lean 6, idris2 6
+* `hyperpolymath/occupancy-types` — theory; 24 own proof files, 121 detected declarations; provers: agda 8, lean 6, idris2 8, tla 2
 * `hyperpolymath/ochrance` — engineering; 48 own proof files, 404 detected declarations; provers: idris2 48
 * `hyperpolymath/ochrance-framework` — engineering; 14 own proof files, 123 detected declarations; provers: idris2 14
 * `hyperpolymath/odds-and-sods-package-manager` — engineering; 4 own proof files, 41 detected declarations; provers: idris2 4
@@ -189,7 +189,7 @@
 * `hyperpolymath/reposystem` — engineering; 5 own proof files, 7 detected declarations; provers: idris2 1, spark 2, other 2
 * `hyperpolymath/residual-evidence-types` — theory; 37 own proof files, 391 detected declarations; provers: agda 37
 * `hyperpolymath/ResidualEvidenceTypes.jl` — theory; 1 own proof files, 1 detected declarations; provers: agda 1
-* `hyperpolymath/resource-algebra` — theory; 29 own proof files, 575 detected declarations; provers: agda 26, lean 2, rocq 1
+* `hyperpolymath/resource-algebra` — theory; 60 own proof files, 1361 detected declarations; provers: agda 54, lean 5, rocq 1
 * `hyperpolymath/robodog-defensive-systems-lab` — engineering; 13 own proof files, 64 detected declarations; provers: idris2 6, spark 6, other 1
 * `hyperpolymath/rpa-elysium` — engineering; 6 own proof files, 74 detected declarations; provers: idris2 6
 * `hyperpolymath/rsr-template-repo` — engineering; 18 own proof files, 136 detected declarations; provers: agda 1, lean 2, rocq 1, idris2 11, tla 3
@@ -209,7 +209,7 @@
 * `hyperpolymath/trigger` — engineering; 9 own proof files, 165 detected declarations; provers: agda 2, idris2 5, spark 1, other 1
 * `hyperpolymath/trope-checker` — theory; 38 own proof files, 514 detected declarations; provers: agda 10, lean 12, idris2 16
 * `hyperpolymath/tropical-types` — theory; 29 own proof files, 564 detected declarations; provers: lean 20, isabelle 9
-* `hyperpolymath/typed-wasm` — engineering; 52 own proof files, 896 detected declarations; provers: idris2 52
+* `hyperpolymath/typed-wasm` — engineering; 64 own proof files, 1112 detected declarations; provers: idris2 64
 * `hyperpolymath/typedqliser` — engineering; 11 own proof files, 155 detected declarations; provers: idris2 11
 * `hyperpolymath/typell` — engineering; 6 own proof files, 159 detected declarations; provers: idris2 6
 * `hyperpolymath/ubicity` — engineering; 7 own proof files, 76 detected declarations; provers: idris2 7
@@ -231,6 +231,7 @@
 * `hyperpolymath/zerostep` — theory; 1 own proof files, 16 detected declarations; provers: isabelle 1
 * `hyperpolymath/zerotier-k8s-link` — engineering; 12 own proof files, 110 detected declarations; provers: idris2 12
 * `hyperpolymath/zig-dnssec` — engineering; 8 own proof files, 110 detected declarations; provers: agda 1, lean 1, rocq 1, idris2 5
+* `hyperpolymath/zigzag-testing` — theory; 11 own proof files, 60 detected declarations; provers: agda 5, lean 3, rocq 1, idris2 2
 * `hyperpolymath/zotero-tools` — theory; 15 own proof files, 94 detected declarations; provers: lean 9, idris2 3, tla 3
 
 == metadatastician

@@ -228,7 +228,7 @@ One pull request that changes census rows is open at a time (atlas README,
   receipt, so the registry derives `ungraded` for each: oikosbot has no
   receipt yet. Open at the same time: pull request 100, which changes the row
   of `hyperpolymath/ddraig-ssg` only.
-* 2026-12-15: open, census frame refresh for `hyperpolymath/zigzag-testing`.
+* 2026-12-15: closed, census frame refresh for `hyperpolymath/zigzag-testing`.
   The repository is public but has no record in `census/repos.jsonl`, so
   registry validation rejected the claims ZZ-1..ZZ-4 added by #150. Owner
   ruling of 2026-12-15: those four rows are removed from `claims.jsonl`
@@ -236,6 +236,11 @@ One pull request that changes census rows is open at a time (atlas README,
   zigzag-testing, with `just update-rows hyperpolymath/zigzag-testing`.
   The rows cited home commit `7f8b38f` with a null receipt, so each derived
   `ungraded`.
+  Closed by pull request 158: it adds the repository to `census/repos.jsonl`
+  and censuses it with `scripts/census/update-rows.sh` at `69f3396` (theory;
+  0 holes, 0 axioms). ZZ-1..ZZ-4 are back in `claims.jsonl` as #150 wrote
+  them, without the blank line, and each still derives `ungraded`: the
+  repository has no machine receipt yet.
 
 === Re-anchoring: stage 3 (2026-11-11)
 

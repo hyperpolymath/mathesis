@@ -186,6 +186,19 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Changed
 
+* **One standards pin.** The claims registry pins the canon reader, the git
+  checker, the generator and, new, the checker-image list of PROOF-POLICY §8.2
+  (`3-practice/proof-checker-images.json`) at standards `b8b20d6` (was
+  `84c2d1c`). That reader also reads `(proof-scope)`, so CI fetches one
+  standards checkout and `MATHESIS_STANDARDS` replaces
+  `MATHESIS_SCOPE_READER`. The reader counts a run toward `PWG-1` only when
+  its (prover, image, checker) triple is on the list, which names one Rocq
+  image. It refuses the secret-types and lintel receipts that record `PWG-1`
+  for twelve theorems, so those are `ungraded` until the receipts are
+  recorded again. Census: 0 at `PWG-1`, 6 at `PWG-2ii`, 31 at `PWG-2i`,
+  136 at `PWG-3`, 52 `ungraded`, of 225 theorems. 28 of the `ungraded` are
+  the resource-algebra and occupancy-types rows from #157, none of which has
+  a receipt the reader grades.
 * **Lintel's claims are pinned to the receipt that records its runs.** Its
   eight rows move to the receipt at main `e5e57cc` (metadatastician/lintel#36),
   which describes `434228b` and records the three image-bound runs of

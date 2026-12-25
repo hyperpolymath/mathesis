@@ -42,7 +42,7 @@ The proxy is this folder's choice, not an estate metric.
 | `absolute-zero-ond-epistemic-blind`
 | `OND` (absolute-zero, epistemic-types)
 | 4 | 0 | 4
-| *Open, nothing proved.* Blocker: `proofs/agda/OND.agda` (absolute-zero at 00ae6fb) and `src/EpistemicTypes/Kripke/NullDisclosure.agda` (epistemic-types draft pull request 58 at fdc58cd) are not in this checkout, and no text in this repository states `is-OND`, the observation models, `Blind` or `ClassBlind`. No file was written: any definition here would be invented.
+| *Open, nothing proved.* Blocker: the two endpoint files are in other repositories and are not in this checkout: `proofs/agda/OND.agda` in absolute-zero (at 00ae6fb), and `Kripke/NullDisclosure.agda` in the `EpistemicTypes` source directory of epistemic-types (draft pull request 58 at fdc58cd), and no text in this repository states `is-OND`, the observation models, `Blind` or `ClassBlind`. No file was written: any definition here would be invented.
 
 | `squeakwell-r3-r9-merge-laws`
 | `EchoPartialSection\|Recovery\|squeakwell` (echo-types, verisimdb, squeakwell)

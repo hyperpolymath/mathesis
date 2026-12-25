@@ -786,6 +786,36 @@ theorem gap_least : ∀ (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N
       rw [← hg]
       exact max_least d m g' head tail
 
+/-- The worst shortfall of any list of rows is non-negative: the fold starts
+    at zero and only takes maxima. -/
+theorem worst_nonneg : ∀ (rs : List (Row N)) {u : Status} {g : N.R},
+    worst rs = given u g → N.le N.zero g = true
+  | [],      _, _, e => by
+      injection e with _ hg
+      rw [← hg]; exact L.le_refl N.zero
+  | r :: rs, _, g, e =>
+    match zipWith_given e with
+    | ⟨⟨_, d, eqd, _⟩, ⟨_, m, eqm, _⟩⟩ => by
+      have e' : zipWith (nmax N) r.shortfall (worst rs) = given _ g := e
+      rw [eqd, eqm] at e'
+      injection e' with _ hg
+      exact L.le_trans N.zero m g (worst_nonneg rs eqm) (by rw [← hg]; exact max_right L d m)
+
+/-- APP-3, non-negative: the gap is itself a non-negative amount. -/
+theorem gap_nonneg (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) : N.le N.zero g = true :=
+  worst_nonneg L _ e
+
+/-- APP-3 as one statement: the gap is non-negative, adding it meets every
+    floor, and it is below every non-negative amount that does. -/
+theorem gap_is_least (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    N.le N.zero g = true ∧
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g) p)) ∧
+      ∀ g' : N.R, N.le N.zero g' = true →
+        Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) → N.le g g' = true :=
+  ⟨gap_nonneg L i t n p e, gap_sound L i t n p e, fun g' z ok => gap_least L i t n p g' e z ok⟩
+
 end Cash
 
 

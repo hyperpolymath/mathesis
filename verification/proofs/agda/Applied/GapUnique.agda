@@ -54,3 +54,12 @@ module UniqueProofs (N : Number) (L : Laws N) where
       anti g g′
         (gap-least i t n p g′ eq z′ ok′)
         (least′ g (gap-nonneg i t n p eq) (gap-sound i t n p eq))
+
+    -- APP-3, unique up to the order: with no antisymmetry at all, every
+    -- least element is equivalent to the gap, each at or below the other.
+    -- This is all that `Laws` alone gives (Applied.GapNotUnique).
+    gap-unique-up-to-order : ∀ t n p {u g} g′ → worst (rowsFrom t n p) ≡ given u g →
+      Least t n p g′ → T (g ≤ᵇ g′) × T (g′ ≤ᵇ g)
+    gap-unique-up-to-order t n p {u} {g} g′ eq (z′ , (ok′ , least′)) =
+      gap-least i t n p g′ eq z′ ok′ ,
+      least′ g (gap-nonneg i t n p eq) (gap-sound i t n p eq)

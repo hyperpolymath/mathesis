@@ -7,3 +7,4 @@ verification/proofs/coq|TokenLattice.v|gated| S-1 token lattice Rocq leg, re-pro
 verification/proofs/coq|TokenMonotone.v|gated| S-2 positive evaluation is monotone, Rocq leg, re-proved; imports TokenLattice (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption
 verification/proofs/coq|TokenSeven.v|gated| X-PF1 seven-value candidate Rocq leg, re-proved; imports TokenLattice (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption
 verification/proofs/coq|TokenFree.v|gated| X-PF1 the middle four are the free lattice on two generators, Rocq leg, re-proved; imports TokenLattice and TokenSeven (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption
+verification/proofs/coq|TokenAlgebra.v|gated| S-1 packaged as a resource algebra, dioid and strict morphism, Rocq leg, re-proved; imports TokenLattice (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption

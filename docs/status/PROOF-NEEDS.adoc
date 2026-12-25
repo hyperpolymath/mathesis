@@ -60,8 +60,19 @@ missing, both sides are missing
 keeps every closing balance at or above its floor, and no smaller
 non-negative amount does
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2)
-|`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`); Rocq and Lean: `gap_sound`, `gap_least`
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2) for
+`gap-sound` and `gap-least` at the file digests it records. Added
+2026-12-25, no receipt yet (checked outside the pinned Guix shell): the gap
+is itself non-negative (`gap-nonneg`, `gap-is-least`), in Agda, Rocq and
+Lean. Refuted: `Laws` has no antisymmetry, so the least gap is not unique
+(`laws-without-antisymmetry`, `gap-not-unique`). Proved: it is unique when
+the order is antisymmetric (`gap-unique`), and the integer order is
+(`gap-unique-int`, Agda only). Open: the Rocq and Lean legs still owed are
+listed in PROOF-STATUS when earned; `Cohort.v` and `Cohort.lean` changed, so
+the receipt must be re-earned in the pinned shell before any grade is read
+|`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`),
+`Gap.agda`, `GapNotUnique.agda`, `GapUnique.agda`, `IntUnique.agda`; Rocq and
+Lean: `gap_sound`, `gap_least`, `gap_nonneg`, `gap_is_least`
 
 |APP-4
 |Status never upgrades: the evidence status of an output is never stronger

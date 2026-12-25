@@ -70,6 +70,12 @@ world state to a percept (`see : W → P`).
   `to-class`, `from-class`
 | `agda --safe --without-K --cubical-compatible --double-check`
 
+| `SameWorldCommon.agda`
+| Rung A9 (2026-12-25): the common world without quotient types, one
+  reading of rung B6. The chain relation `≈`: `≈-trans`, `≈-sym`,
+  `≈-step`, `least`, `common`. A refutation: `NoView.no-view`
+| `agda --safe --without-K --cubical-compatible --double-check`
+
 | `SameWorldUnivalence.agda`
 | Rung B5, one reading of it (2026-12-25): `ua` from `primGlue`,
   `funext≃`, `≡≃~`, `≡≡~ : (beh w ≡ beh w′) ≡ (w ~ w′)`
@@ -121,6 +127,12 @@ world state to a percept (`see : W → P`).
   Also `back₁`: equal classes in `W / ~` give `w ~ w′`
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldEffective.agda`
+| Rung B11, a new number (2026-12-25): `back`, `effective≃`,
+  `effective : ([ a ] ≡ [ b ]) ≡ (a ~ b)`. The known world is an
+  effective quotient
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldPushout.agda`
 | Rung B6, one reading of it (2026-12-25): the common world
   `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
@@ -131,7 +143,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All seventeen
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All nineteen
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.

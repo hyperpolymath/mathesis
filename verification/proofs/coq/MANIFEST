@@ -5,3 +5,4 @@ verification/proofs/coq|FeatureReachability.v|gated| THY-1 Rocq leg, re-proved; 
 verification/proofs/coq|Cohort.v|gated| APP-1 to APP-4 Rocq leg, re-proved, with the integer laws; stdlib Lia only; Print Assumptions: closed; coqchk -o: no assumption
 verification/proofs/coq|TokenLattice.v|gated| S-1 token lattice Rocq leg, re-proved; prelude only; Print Assumptions: closed; coqchk -o: no assumption
 verification/proofs/coq|TokenMonotone.v|gated| S-2 positive evaluation is monotone, Rocq leg, re-proved; imports TokenLattice (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption
+verification/proofs/coq|TokenSeven.v|gated| X-PF1 seven-value candidate Rocq leg, re-proved; imports TokenLattice (listed above, compiled first); Print Assumptions: closed; coqchk -o: no assumption

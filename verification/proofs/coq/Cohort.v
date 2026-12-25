@@ -762,6 +762,22 @@ Proof.
   intros g' z ok. exact (gap_least n t p u g g' e z ok).
 Qed.
 
+(** APP-3, unique: [Laws] has no antisymmetry of [le], and without it the gap
+    is not unique (gap_not_unique, below). With antisymmetry as a hypothesis,
+    every amount that satisfies the statement of gap_is_least is the gap. *)
+Lemma gap_unique : (forall a b, le N a b = true -> le N b a = true -> a = b) ->
+  forall n t p u g g', worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  (forall g'', le N (zero N) g'' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g'') p)) -> le N g' g'' = true) ->
+  g = g'.
+Proof.
+  intros anti n t p u g g' e z ok least. apply anti.
+  - exact (gap_least n t p u g g' e z ok).
+  - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
+Qed.
+
 End Cash.
 
 End Model.
@@ -957,3 +973,72 @@ Lemma gap_least_int : forall (i : Inputs intNumber) n t p u g g',
   worst intNumber (rowsFrom intNumber i t n p) = given u g -> zle (pos 0) g' = true ->
   Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g') p)) -> zle g g' = true.
 Proof. intros i n t p u g g' e z m. exact (gap_least intNumber intLaws i n t p u g g' e z m). Qed.
+
+(** * APP-3, a refutation: [Laws] does not make the funding gap unique
+
+    Source of truth: Applied/GapNotUnique.agda. The countermodel is the
+    two-element group with the order that relates every pair. It satisfies
+    [Laws], antisymmetry fails in it, and both of its elements are least among
+    the non-negative amounts that meet every floor. *)
+
+Definition bxor (a b : bool) : bool :=
+  match a, b with
+  | false, b' => b'
+  | true, false => true
+  | true, true => false
+  end.
+
+Definition band (a b : bool) : bool := match a with true => b | false => false end.
+
+Definition flatNumber : Number :=
+  mkNumber bool false bxor bxor band (fun _ _ => true) (fun _ => false).
+
+Lemma bxor_assoc : forall a b c, bxor (bxor a b) c = bxor a (bxor b c).
+Proof. intros [] [] []; reflexivity. Qed.
+
+Lemma bxor_comm : forall a b, bxor a b = bxor b a.
+Proof. intros [] []; reflexivity. Qed.
+
+Lemma bxor_zero : forall a, bxor a false = a.
+Proof. intros []; reflexivity. Qed.
+
+Lemma bxor_self : forall a, bxor a a = false.
+Proof. intros []; reflexivity. Qed.
+
+Definition flatLaws : Laws flatNumber :=
+  mkLaws flatNumber (fun a => a) bxor_assoc bxor_comm bxor_zero bxor_self (fun _ _ => eq_refl)
+    (fun _ => eq_refl) (fun _ _ _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ => eq_refl).
+
+(** Antisymmetry fails in the countermodel, so it does not follow from [Laws]. *)
+Lemma laws_without_antisymmetry :
+  ~ (forall a b : bool, le flatNumber a b = true -> le flatNumber b a = true -> a = b).
+Proof. intro h. discriminate (h true false eq_refl eq_refl). Qed.
+
+(** The statement of gap_is_least in the countermodel, named. *)
+Definition FlatLeast (i : Inputs flatNumber) (n t : nat) (p : Val bool) (g : bool) : Prop :=
+  le flatNumber (zero flatNumber) g = true /\
+  Forall' (Met flatNumber) (rowsFrom flatNumber i t n (vmap (fun x => add flatNumber x g) p)) /\
+  (forall g', le flatNumber (zero flatNumber) g' = true ->
+    Forall' (Met flatNumber) (rowsFrom flatNumber i t n (vmap (fun x => add flatNumber x g') p)) ->
+    le flatNumber g g' = true).
+
+(** Whenever the gap is given, every amount is least. *)
+Lemma every_amount_least : forall (i : Inputs flatNumber) n t p u g,
+  worst flatNumber (rowsFrom flatNumber i t n p) = given u g ->
+  forall g', FlatLeast i n t p g'.
+Proof.
+  intros i n t p u g e g'. split; [reflexivity|]. split; [|intros; reflexivity].
+  apply (meets_floor flatNumber flatLaws i n t p g').
+  apply (forall_map (fun r => Bounded flatNumber g (shortfall flatNumber r))).
+  - intros r [s [d [eqd _]]]. exists s, d. split; [exact eqd | reflexivity].
+  - exact (worst_bounds flatNumber flatLaws _ u g e).
+Qed.
+
+(** Two distinct amounts are both least. *)
+Lemma gap_not_unique : forall (i : Inputs flatNumber) n t p u g,
+  worst flatNumber (rowsFrom flatNumber i t n p) = given u g ->
+  FlatLeast i n t p true /\ FlatLeast i n t p false /\ true <> false.
+Proof.
+  intros i n t p u g e. split; [exact (every_amount_least i n t p u g e true)|].
+  split; [exact (every_amount_least i n t p u g e false) | discriminate].
+Qed.

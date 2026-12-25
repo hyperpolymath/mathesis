@@ -48,6 +48,18 @@ world state to a percept (`see : W → P`).
   theorems
 | `lean SameWorld.lean`, Lean 4.37.1
 
+| `SameWorldCo.v`, `SameWorldBlind.v`, `SameWorldJoint.v`
+| Rocq transcriptions by hand (2026-12-25) of rungs A4, A7 and A8. Each
+  file copies the definitions it needs from `SameWorld.v`. `SameWorldCo.v`
+  uses positive `CoInductive` types. `Print Assumptions` reports closed
+  for the theorems of each file
+| `coqc <file>`, Coq 8.18.0
+
+| `SameWorldBlind.lean`, `SameWorldJoint.lean`
+| Lean 4 transcriptions by hand (2026-12-25) of rungs A7 and A8, no
+  import. `#print axioms` reports no axioms for the theorems of each file
+| `lean <file>`, Lean 4.37.1
+
 | `SameWorldBlind.agda`
 | Rung A7, a refutation (2026-12-25): `Blind.no-collapse`. In the world
   itself, `w ~ w′` does not give `w ≡ w′`
@@ -82,6 +94,11 @@ world state to a percept (`see : W → P`).
   `residue : SameWorld (beh₁ w) (beh₂ w) ≡ Hidden w`
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldMinimal.agda`
+| Rung B7, a new number (2026-12-25): `read-unfold`, `unfold-injective`.
+  The known world `W / ~` embeds in the final coalgebra of experiences
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldPushout.agda`
 | Rung B6, one reading of it (2026-12-25): the common world
   `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
@@ -92,18 +109,21 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All twelve
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All thirteen
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
-* The only rechecks are `SameWorld.v` and `SameWorld.lean`, both of
-  `SameWorld.agda`. They used Coq 8.18.0 from an Ubuntu package and Lean
+* The only rechecks are the `.v` and `.lean` files in the table. They cover
+  Ladder A only: rungs A0 to A8 in Rocq, and the same without A4 in Lean.
+  Lean 4 core has no coinductive types, so rung A4 has no Lean form.
+  They used Coq 8.18.0 from an Ubuntu package and Lean
   4.37.1 from the elan stable channel, not a pinned toolchain. A model
   (Claude) wrote them by reading the Agda; no tool checks that the
   statements correspond. Equality is in `Prop` in both and in `Set` in
-  the Agda. In the Lean file `sim` is a `Prop`, and `R` and `approx`
-  range over `Sort u`. Rungs A4, A7, A8 and all of Ladder B have no
-  Rocq form and no Lean form.
+  the Agda. In the Lean files `sim` is a `Prop`, and in `SameWorld.lean`
+  `R` and `approx` range over `Sort u`. Ladder B has no Rocq form and no
+  Lean form: Rocq and Lean 4 are not cubical, so its statements about
+  paths and higher inductive types do not carry over as they stand.
 * `SameWorldCo.agda`, `Bridge.agda` and `SameWorldCubical.agda` need an
   explicit, separately reviewed proof profile (PROOF-POLICY section 2.1).
   No such profile exists.

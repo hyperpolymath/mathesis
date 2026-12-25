@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= Positive evaluation is monotone (research programme, statement S-2)
+:toc: preamble
+
+*Status: sketch. Not admitted. Ungraded.* Nothing here is a receipt, a
+census row or a claim pin. The file is a scratch Agda sketch of statement
+S-2 of `docs/proposals/mathesis-research-programme.adoc` (Line 1, the
+algebra of status). No status document, manifest or registry is changed.
+
+== Why this statement
+
+S-2 says: take an expression built from atoms with `⊕` and `⊗` only; its
+value in an ordered resource algebra is monotone in the grades of the atoms.
+The programme rests three things on it: a new attempt does not lower a
+status, a broken leg does not raise one, and trust withdrawn from a checker
+version does not raise one (PROOF-POLICY §8.4 rule 4 and the status half of
+ladder row 7). S-3 (the grade as a monotone function of the receipt) needs
+the same fact.
+
+== What the file proves
+
+`PositiveMonotone.agda`, one module, three parts.
+
+. *Definition and theorem.* `Expr` is the positive language (atoms, `⊕`,
+  `⊗`). `OrderedOps` is the hypothesis: a relation `≤` and two operations
+  that are monotone in it. `S-2.monotone` is the theorem: if `ρ x ≤ ρ′ x` for
+  each atom `x`, then `eval e ρ ≤ eval e ρ′`. The proof uses no law of the
+  order, not even reflexivity.
+. *Instance: the five status tokens.* The order is weakest first: `open`,
+  `argued`, `tested-only`, `proven-with-postulates`, `proven`. The join is
+  alternatives and the meet is sequence, as S-1 pre-registers. Proved:
+  `⊔-mono` and `⊓-mono` (through `rank` into `Nat` with `max` and `min`),
+  `status-monotone` (S-2 for the tokens), `attempt-does-not-lower`
+  (`a ≤ a ⊔ b`), `step-does-not-raise` (`a ⊓ b ≤ a`), and a worked row whose
+  status rises from `argued` to `proven-with-postulates` when two legs rise.
+  The S-1 row 2 falsifier does not fire: `row-2` shows
+  `meet(proven, argued) = argued`, and `row-2-not-proven` refutes
+  `meet(proven, argued) = proven`.
+. *Two refutations.* Each shows that a hypothesis of S-2 is needed.
+  `signed-not-monotone`: add one antitone operation (`neg`) to the language
+  and monotonicity fails on `Bool`, where `or` and `and` are both monotone.
+  So "positive" is needed, and a status calculus with a retraction or
+  negation operator is outside S-2. `xor-not-monotone`: keep the language
+  positive and `⊕` monotone (`or-mono`), but take `xor` for `⊗`, and
+  monotonicity fails. So "both operations are monotone" is needed.
+
+== What is open
+
+* *S-1 is not proved here.* The file does not show that the tokens are a
+  `ResourceAlgebra`, a dioid, or that the map into `MinMax` is an injective
+  strict `Hom`. That needs the kernel (`resource-algebra`), which is not in
+  this import cone. Only the row 2 falsifier is checked.
+* *Row 12 is not proved here.* The fold over attempts being independent of
+  order and repetition needs the join laws (associative, commutative,
+  idempotent). They are not stated in this file.
+* *The link to the kernel's own `ResourceAlgebra` record is not made.*
+  `OrderedOps` is a local record with only the fields the proof uses. That it
+  is implied by the kernel's ordered algebra is argued, not checked.
+* *The token order is provisional.* The owner's ruling of 2026-11-10 makes
+  the order depend on experiment X-PF1. The instance uses the pre-registered
+  chain. If X-PF1 changes the order, parts 1 and 3 stand and part 2 is redone.
+* *S-3 is not touched.*
+
+== The invocation that passed
+
+Run from this folder:
+
+[source,sh]
+----
+LC_ALL=C.UTF-8 agda --double-check PositiveMonotone.agda
+----
+
+Result: exit 0, one `Checking` line, no warning and no error. Agda 2.6.3
+(`/usr/bin/agda`, Ubuntu package). Options in the file:
+`--safe --without-K --cubical-compatible`. The import cone is `Agda.Builtin`
+only. The file has no postulate, no hole and no `TERMINATING` pragma.
+`LC_ALL=C.UTF-8` is needed only so that Agda can print Unicode.
+
+== What was not run
+
+* The repository's pinned Guix shell (Agda 2.7.0.1) was not available. The
+  check above is on 2.6.3, a different version from the pin.
+* `just check` was not run. The file is not wired into any gate.
+* No Rocq recheck and no Lean recheck. So no Proof Witness Grade can be
+  derived: the theorem is `ungraded`.
+* No comparison with the canon reader, and no check against the kernel in
+  `resource-algebra`.

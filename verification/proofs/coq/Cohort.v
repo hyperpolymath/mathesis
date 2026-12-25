@@ -839,6 +839,54 @@ Proof.
   - exists u, g. reflexivity.
 Qed.
 
+(** * APP-2, the missing clause made exact
+
+    Source of truth: Applied/CashMissing.agda. The closing cash of the last
+    period is missing if and only if the previous balance is missing, or a
+    receipt or a payment of some period is missing. Agda's [zip-split] is
+    [zip_missing], above. *)
+
+Lemma zip_missing_right : forall {A B C : Type} (f : A -> B -> C) (x : Val A),
+  zipWith f x missing = missing.
+Proof. intros A B C f [|s a]; reflexivity. Qed.
+
+(** A row that lacks a receipt or a payment. *)
+Definition Lacks (r : Row) : Prop := receipts r = missing \/ payments r = missing.
+
+Lemma net_missing : forall rs, netSum rs = missing -> Exists' Lacks rs.
+Proof.
+  induction rs as [|r rs IH]; cbn [netSum Exists']; intro e; [discriminate e|].
+  destruct (zip_missing _ _ _ e) as [m | m].
+  - left. exact (zip_missing _ _ _ m).
+  - right. exact (IH m).
+Qed.
+
+Lemma missing_net : forall rs, Exists' Lacks rs -> netSum rs = missing.
+Proof.
+  induction rs as [|r rs IH]; cbn [netSum Exists']; intro h; [destruct h|].
+  destruct h as [[e | e] | a].
+  - rewrite e. reflexivity.
+  - rewrite e, zip_missing_right. reflexivity.
+  - rewrite (IH a). apply zip_missing_right.
+Qed.
+
+(** APP-2, missing, only if: a missing last closing names its cause. *)
+Lemma closing_missing : forall n t p, lastClosing p (rowsFrom i t n p) = missing ->
+  p = missing \/ Exists' Lacks (rowsFrom i t n p).
+Proof.
+  intros n t p e. rewrite cash_identity in e.
+  destruct (zip_missing _ _ _ e) as [m | m]; [left; exact m | right; exact (net_missing _ m)].
+Qed.
+
+(** APP-2, missing, if: each cause makes the last closing missing. *)
+Lemma missing_closing : forall n t p, p = missing \/ Exists' Lacks (rowsFrom i t n p) ->
+  lastClosing p (rowsFrom i t n p) = missing.
+Proof.
+  intros n t p h. rewrite cash_identity. destruct h as [e | a].
+  - rewrite e. reflexivity.
+  - rewrite (missing_net _ a). apply zip_missing_right.
+Qed.
+
 End Cash.
 
 End Model.

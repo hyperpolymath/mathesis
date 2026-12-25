@@ -99,6 +99,11 @@ world state to a percept (`see : W → P`).
   The known world `W / ~` embeds in the final coalgebra of experiences
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldPushoutHIT.agda`
+| Rung B6, second part, the same reading (2026-12-25): the set-truncated
+  pushout `PO` as a higher inductive type, `PO≃C`, `PO≡C`
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldImage.agda`
 | Rung B8, a new number (2026-12-25): `Known≃Im`, `Known≡Im`. The known
   world `W / ~` is the image of the experience map
@@ -120,7 +125,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All fifteen
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All sixteen
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
@@ -148,8 +153,10 @@ world state to a percept (`see : W → P`).
 * Rung B6 (pushout) was design only, and the design is not in this
   repository. `SameWorldPushout.agda` states one reading, chosen by the
   author of that file, and proves it. The pushout is stated by its
-  universal property for maps into sets. It is not compared with a
-  pushout higher inductive type, and no other reading has a file.
+  universal property for maps into sets. `SameWorldPushoutHIT.agda`
+  compares it with the set-truncated pushout as a higher inductive type.
+  No file treats the pushout without truncation, and no other reading
+  has a file.
 * `ua` is the map from equivalences to paths, with its computation rule
   `uaβ`. No file proves that `ua` is itself an equivalence.
 * `collapse` in rung B3 held for classes of states only. `collapse-all`

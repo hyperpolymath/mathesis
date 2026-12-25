@@ -974,6 +974,40 @@ Lemma gap_least_int : forall (i : Inputs intNumber) n t p u g g',
   Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g') p)) -> zle g g' = true.
 Proof. intros i n t p u g g' e z m. exact (gap_least intNumber intLaws i n t p u g g' e z m). Qed.
 
+(** APP-3, uniqueness for the integer instance. Source of truth:
+    Applied/IntUnique.agda. The integer order is antisymmetric, so
+    [gap_unique] applies to integer runs. *)
+
+Lemma leq_antisym : forall a b, leq a b = true -> leq b a = true -> a = b.
+Proof.
+  intro a; induction a as [|a IH]; intros [|b] p q.
+  - reflexivity.
+  - destruct b; discriminate q.
+  - destruct a; discriminate p.
+  - exact (f_equal S (IH b p q)).
+Qed.
+
+Lemma zle_antisym : forall i j, zle i j = true -> zle j i = true -> i = j.
+Proof.
+  intros [m|m] [n|n] p q.
+  - exact (f_equal pos (leq_antisym m n p q)).
+  - discriminate p.
+  - discriminate q.
+  - exact (f_equal negsuc (leq_antisym m n q p)).
+Qed.
+
+Lemma gap_unique_int : forall (i : Inputs intNumber) n t p u g g',
+  worst intNumber (rowsFrom intNumber i t n p) = given u g -> zle (pos 0) g' = true ->
+  Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g') p)) ->
+  (forall g'', zle (pos 0) g'' = true ->
+    Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g'') p)) ->
+    zle g' g'' = true) ->
+  g = g'.
+Proof.
+  intros i n t p u g g' e z m least.
+  exact (gap_unique intNumber intLaws i zle_antisym n t p u g g' e z m least).
+Qed.
+
 (** * APP-3, a refutation: [Laws] does not make the funding gap unique
 
     Source of truth: Applied/GapNotUnique.agda. The countermodel is the

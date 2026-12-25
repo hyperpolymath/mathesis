@@ -74,8 +74,9 @@ Agda, Rocq and Lean. Proved: the gap is itself non-negative (`gap-nonneg`,
 `gap-is-least`); the non-negative amounts that meet every floor are exactly
 those at or above the gap (`gap-upward`, `gap-exact`); when the gap is
 missing no amount meets every floor (`gap-missing`, `met-gives-gap`); the
-gap is unique when the order is antisymmetric (`gap-unique`), and the
-integer order is (`gap-unique-int`). Refuted: `Laws` has no antisymmetry,
+gap is unique up to the order, each least element at or below the other,
+with no antisymmetry (`gap-unique-up-to-order`), and equal when the order is
+antisymmetric (`gap-unique`), as the integer order is (`gap-unique-int`). Refuted: `Laws` has no antisymmetry,
 so the least gap is not unique under `Laws` alone
 (`laws-without-antisymmetry`, `gap-not-unique`). Proved, with APP-1: the cash
 verdict is "yes" if and only if the gap is given and at most zero

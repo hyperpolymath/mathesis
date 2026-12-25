@@ -15,6 +15,8 @@
 --   as ⊕ and the weakest-step meet as ⊗.  The two monotonicity laws are
 --   proved for the tokens by exhaustion.
 --   `attempt-never-lowers`: a new attempt does not lower a folded status.
+--   `retraction-never-raises`: withdrawing one attempt, at any position
+--   in the list, never raises the folded status (row 7).
 --   `falsifier-S-2`: there is no positive expression and pair of token
 --   gradings, one below the other, with values strictly in the opposite
 --   order.
@@ -1399,3 +1401,17 @@ module _ {V : Set} where
                   ∀ e → eval σ e ≤ eval ρ e → eval ρ e ≡ eval σ e
   falsifier-S-2 ρ σ le e ge =
     ≤-antisym (eval ρ e) (eval σ e) (token-eval-mono ρ σ le e) ge
+
+------------------------------------------------------------------------
+-- Row 7: retraction never raises a level
+
+≤-resp : ∀ {a a′ b b′} → a ≡ a′ → b ≡ b′ → a′ ≤ b′ → a ≤ b
+≤-resp refl refl r = r
+
+-- Withdrawing one attempt, at any position, never raises the folded
+-- status.
+retraction-never-raises : ∀ xs x ys → fold (xs ++ ys) ≤ fold (xs ++ x ∷ ys)
+retraction-never-raises xs x ys =
+  ≤-resp (fold-++ xs ys) (fold-++ xs (x ∷ ys))
+    (⊔-mono₂ (fold xs) (fold xs) (fold ys) (x ⊔ fold ys)
+      (⊓-idem (fold xs)) (join-upper (fold ys) x))

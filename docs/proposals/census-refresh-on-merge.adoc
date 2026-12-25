@@ -1,0 +1,385 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Census refresh on merge — proposal
+:toc: preamble
+
+Status: *proposed, not adopted* (2026-12-25). This proposal asks for a decision
+before anything is built. It changes no gate, script, schema or catalogue row.
+
+*One decision is made.* On 2026-12-25 the owner chose how Mathesis notices: by
+polling first (arm B), then by the home repository publishing its own row
+(arm D). The other four decisions are open. E1 and E2 were run the same day;
+the section "Results of E1 and E2" reports them. Nothing is built.
+
+The owner asked for it on 2026-12-25: a merge to the main branch of a home
+repository should lead to a refresh of that repository's census row, so that
+the atlas does not lag. The request came from work in `hyperpolymath/jtv-lang`,
+whose row still describes commit `499038a` of 2026-11-10.
+
+== The gap, measured
+
+Read from `docs/atlas/census/rows.jsonl` at `8c071d0`, on 2026-12-25.
+
+* The census has 251 rows. 219 of them were last censused on 2026-11-10, 45
+  days before this was written. The other 32 were refreshed one repository at
+  a time between 2026-11-13 and 2026-12-15.
+* A row changes only when a session runs `just census` or
+  `just update-rows`. Nothing tells Mathesis that a home repository has
+  moved.
+
+A sample of the 14 repositories this session may read:
+
+[cols="3,1",options="header"]
+|===
+| | Repositories
+
+| In the sample
+| 14
+
+| With a row
+| 13
+
+| Row pinned at the head of the home main branch
+| 1
+
+| Row pinned behind the head
+| 12
+
+| Of those 12, rows whose facts differ after `update-rows`
+| 4
+
+| Of those 12, rows where only the commit and the date differ
+| 8
+|===
+
+The four rows that differ:
+
+[cols="2,3,3",options="header"]
+|===
+| Repository | Row at `8c071d0` | After a refresh
+
+| `hyperpolymath/jtv-lang`
+| agda 5, lean 10, idris2 1; 301 declarations
+| agda 7, lean 11, idris2 1; 361 declarations
+
+| `hyperpolymath/januskey`
+| agda 11, lean 2, rocq 2, idris2 8; 223 declarations
+| agda 11, lean 10, rocq 8, idris2 8; 366 declarations
+
+| `hyperpolymath/echo-types`
+| agda 163, lean 1, rocq 1; 1,762 declarations
+| agda 170, lean 2, rocq 2; 1,986 declarations
+
+| `hyperpolymath/choreographic-types`
+| agda 36; 218 declarations
+| agda 39; 272 declarations
+|===
+
+The refresh of the 12 was run with `scripts/census/update-rows.sh` on a
+scratch copy and nothing from it is committed. It took 6 minutes 20 seconds,
+about 32 seconds a repository, most of it cloning.
+
+What the sample does not show: it is 14 repositories chosen by what one
+session could read, not a random draw from the 251. The rate for the whole
+census is experiment E1.
+
+One more lag is of a different kind. The frame, `census/repos.jsonl`, was last
+changed on 2026-12-16. A repository that is not in the frame cannot get a row
+at all, as `hyperpolymath/zigzag-testing` showed on 2026-12-15. This proposal
+does not refresh the frame.
+
+== Proposal
+
+Five steps. Each uses what Mathesis already has where it can.
+
+[cols="1,3",options="header"]
+|===
+| Step | What it is
+
+| 1. Notice
+| Mathesis learns that the main branch of a censused repository has moved past
+  the commit its row pins.
+
+| 2. Refresh
+| `just update-rows OWNER/REPO` for each such repository. This is the one
+  writer the re-anchoring plan names (WO 0.2). No second writer is added. Its
+  refusals stay: a name outside the frame, a private repository, a fork that
+  is not listed.
+
+| 3. Collect
+| The refreshed rows go to one rolling pull request. WO 0.2 allows one open
+  pull request that changes rows, so the refresh never opens a second, and it
+  stands down while a census pull request from a session is open.
+
+| 4. Land
+| The pull request merges when `just check` passes. Who merges it is a
+  decision below.
+
+| 5. Show
+| Until a refresh lands, the atlas says which rows are behind. A lag that is
+  visible is a known gap. A lag nobody can see reads as a current row.
+|===
+
+== Choices, with alternatives
+
+=== How Mathesis notices
+
+A. Push from the home repository::
+Each home repository gets a workflow that runs on a push to main and sends an
+event to Mathesis. This is "on merge" in the plain sense, and a refresh starts
+within minutes. It needs a credential in every censused repository that can
+start a workflow in Mathesis, and a workflow file in each of 251 repositories.
+
+B. Mathesis polls::
+A scheduled job in Mathesis reads the head commit of each censused repository
+and compares it with the row's pin. It needs no credential and no change in
+any home repository. A refresh starts within one period of the merge, not at
+the merge.
+
+C. One estate-wide event source::
+A GitHub App or an organisation webhook delivers push events from every
+repository to one receiver. No home repository holds a credential. It needs an
+App and a service to receive its events, which Mathesis does not have.
+
+D. The home repository publishes its own row::
+The home repository's gate writes its census facts at each merge, with the
+scanner pinned from Mathesis, and Mathesis reads them at the head commit
+through the canon reader. The facts are then made at their source and a
+refresh is a read, not a scan. It needs the scanner packaged for 251
+repositories and a rule for a repository that publishes nothing.
+
+D is the most correct arm in the long term: it puts the fact where it is made.
+A is what the request says. *This proposal recommends B first*, and says why it
+departs from both:
+
+* The owner ruled on 2026-11-24, for the feed reader, that the reader pins by
+  commit, asks for the head commit of main, and that "Mathesis needs no new
+  permission and holds no inbound secret". B is that ruling applied to the
+  census. A reverses it for 251 repositories.
+* B changes one repository. A and D change every censused repository before
+  the first row improves.
+* B does not block D. If the facts later move to their source, the poll
+  becomes the reader of D.
+
+The cost of B is the period. At one hour the atlas is at most an hour behind a
+merge, plus the time to land.
+
+=== What counts as moved
+
+In the sample, 8 of 12 rows that were behind had the same facts after a
+refresh. Two rules are possible.
+
+Every move:: Refresh the row whenever the head moves. The row always names the
+head it was read at. Most refreshes change only the commit and the date.
+
+Facts only:: Refresh the committed row only when its facts differ, and keep
+the head that was last compared outside the committed rows. Fewer changes to
+`rows.jsonl`. The pin in a row can then be older than the head it still
+agrees with, and the page must say which of the two it shows.
+
+*This proposal recommends every move*, because a row that names the commit it
+was read at needs no second record to be understood. E3 measures the volume.
+
+=== Who merges the rolling pull request
+
+By hand:: The owner merges it. The lag then becomes a queue of the owner's
+time.
+
+By the gate:: It merges when `just check` passes. The rows are a generated
+view, written by the one writer, and the gate is the review. A person still
+reads any row whose facts changed by more than a set bound.
+
+*This is the owner's decision.* Nothing in this proposal turns on auto-merge.
+
+=== Where the schedule lives
+
+Mathesis describes; it does not schedule the estate. The owner named MPSCI on
+2026-11-25 as the estate's production and scheduling interface. A poll that
+runs every hour over 251 repositories may belong there, with Mathesis keeping
+only the writer and the gate. This proposal does not decide that.
+
+== Experiments before adoption
+
+E1 — The whole census::
+Read the head of all 251 censused repositories and count the rows behind.
+Expect a rate near the sample's 12 of 13, and report the real one.
+
+E2 — The cost of a full catch-up::
+Run `update-rows` on a scratch copy for every row that is behind. Record the
+time and how many rows change in fact. The sample took 32 seconds a
+repository, so a full catch-up may take about two hours in sequence.
+
+E3 — Volume::
+From the push history of the censused repositories over 30 days, count the
+refreshes a day under each rule of "moved". This fixes the period and shows
+whether one rolling pull request a day is enough.
+
+E4 — Limits::
+Run the poll from GitHub Actions for a week without writing anything. Record
+failed reads and rate limits.
+
+E5 — Refusals under automation::
+Give the job a private repository, a name outside the frame, and a fork that
+is not listed. Each must be refused, as it is by hand. Put a wrong count in a
+scratch row and confirm that the refresh corrects it.
+
+E6 — Standing down::
+Open a census pull request by hand while the job runs. The job must not open
+or update its own.
+
+== Results of E1 and E2
+
+Run on 2026-12-25 against `rows.jsonl` at `8c071d0`, from one cloud machine.
+Nothing was committed: the refreshes ran on scratch copies.
+
+=== E1 — The whole census
+
+The head of each of the 251 censused repositories was read with
+`git ls-remote`, eight at a time. It took 14 seconds.
+
+[cols="3,1",options="header"]
+|===
+| Result | Rows
+
+| Head equals the row's commit
+| 3
+
+| Head differs from the row's commit
+| 224
+
+| Could not be read without a credential
+| 24
+
+| *Total*
+| *251*
+|===
+
+The 24 are all listed as public in `repos.jsonl`. So each is now private,
+renamed or deleted, and the frame is stale for them. Under ruling D-2 a
+private repository gets no row. A poll must report such a row and leave the
+decision to a frame refresh.
+
+=== E2 — The cost of a full catch-up
+
+`update-rows` was run once for each of the 224 rows that were behind, on four
+scratch worktrees at a time.
+
+[cols="3,1",options="header"]
+|===
+| Measure | Value
+
+| Refreshed
+| 223
+
+| Refused by `build-rows`
+| 1
+
+| Time, added over all repositories
+| 69.7 min
+
+| Time on the clock, four at a time
+| 20 min 40 s
+
+| Per repository: median, 90th percentile, longest
+| 8 s, 30 s, 500 s
+|===
+
+The one refusal is `hyperpolymath/echidna`. Its deed declares a proof scope,
+and the run named no deed reader (`MATHESIS_STANDARDS` was not set). It was
+not retried with one.
+
+Of the 223 refreshed rows:
+
+[cols="3,1",options="header"]
+|===
+| Change | Rows
+
+| A count, a prover list or another fact changed
+| 53
+
+| Only the commit and the date changed
+| 170
+|===
+
+The fields that changed, by number of rows: `declarations` 47, `own_files` 40,
+`provers` 40, `policy` 15, `fixture_files` 13, `axioms` 6, `holes` 6,
+`status_doc` 4, `class` 3, `unsafe` 2. A row can change in more than one.
+
+The largest changes in declarations:
+
+[cols="2,2,4",options="header"]
+|===
+| Repository | Declarations | Provers, before and after
+
+| `iseriser`
+| 254 to 1,542
+| idris2 18; idris2 248
+
+| `mathesis`
+| 51 to 571
+| agda 2, lean 3, rocq 1; agda 14, lean 3, rocq 2
+
+| `atoma`
+| 128 to 572
+| agda 4, idris2 4, smt-atp 16; agda 15, lean 5, rocq 13, idris2 6, tla 2,
+  smt-atp 16
+
+| `proven`
+| 11,166 to 11,589
+| agda, rocq newly present; idris2 906 to 948
+
+| `affinescript`
+| 568 to 927
+| agda 23 to 30
+
+| `metadatastician/standards`
+| 66 to 305
+| idris2 3; agda 21, idris2 5, spark 2, other 1
+|===
+
+=== What the results say
+
+* The lag is general: 224 of the 227 rows that could be read are behind, and
+  at least 53 of them are wrong in fact. The sample of 13 gave 12 and 4.
+* A full catch-up is about 70 minutes of work, not the two hours estimated,
+  and two repositories (`proven` and `proven-servers`) take about 17 of those
+  minutes.
+* Under the rule "every move", the first refresh changes 223 rows. Under
+  "facts only" it changes 53. That is the size of the first rolling pull
+  request under each rule.
+* A poll costs 14 seconds. The period can be short without cost.
+* Mathesis's own row is among the most out of date.
+* Not measured: the rate of change from day to day (E3), limits on GitHub
+  Actions (E4), refusals (E5) and standing down (E6).
+
+== What this does not do
+
+* It does not check a proof, read a receipt or derive a grade. The claims
+  registry does that from receipts (ADR 0004).
+* It does not refresh the frame. A new repository still needs a frame refresh
+  before it can have a row.
+* It does not cover a private repository. The catalogue is public (ruling
+  D-2).
+* It does not replace the full census. `just census` remains the way to
+  change the scanner and re-read everything.
+* It does not make a row evidence that a proof is true. A row is a count of
+  files and declarations at a commit.
+
+== Beyond this repository
+
+* Arm A puts a workflow and a credential in every censused repository. Arm D
+  puts a pinned scanner there.
+* `standards`, ADVANCED-TESTING-POLICY §4.7, has the box "Mathesis/atlas rows
+  updated from receipts, grades derived". With a refresh in Mathesis, the home
+  repository no longer has to ask for it. The box's wording is the canon's to
+  change.
+* MPSCI, if the schedule lives there.
+
+== Decisions needed
+
+. How Mathesis notices: A, B, C or D. *Decided, 2026-12-25: B first, then D.*
+. What counts as moved: every move, or facts only.
+. Who merges the rolling pull request: the owner, or the gate.
+. Where the schedule lives: Mathesis, or MPSCI.
+. Whether to run E3 to E6 before building. E1 and E2 are done.
+. What to do with the 24 rows whose repository can no longer be read. A frame
+  refresh would settle each; it is not part of this proposal.

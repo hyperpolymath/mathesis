@@ -944,6 +944,55 @@ theorem missing_closing (t n : Nat) (p : Val N.R)
     | Or.inl h => congrArg (fun v => zipWith N.add v (netSum (rowsFrom i t n p))) h
     | Or.inr a => (congrArg (zipWith N.add p) (missing_net _ a)).trans (zip_missing_right p))
 
+/-! ### APP-1 meets APP-3: the cash verdict and the gap agree
+(Applied.GapVerdict) -/
+
+/-- Adding zero changes nothing. -/
+theorem map_zero : ∀ p : Val N.R, Val.map (fun x => N.add x N.zero) p = p
+  | missing   => rfl
+  | given s a => congrArg (given s) (L.add_zero a)
+
+omit L in
+/-- The cash verdict over a list of rows is a known "yes". -/
+def CashYes (rs : List (Row N)) : Prop := ∃ s, verdict Row.cashOk rs = given s true
+
+omit L in
+theorem met_verdict : ∀ rs : List (Row N), Forall Met rs → CashYes rs
+  | [],      _              => ⟨definitional, rfl⟩
+  | r :: rs, ⟨⟨s, e⟩, rest⟩ =>
+    match met_verdict rs rest with
+    | ⟨s', e'⟩ => ⟨meet s s', by
+        show kand r.cashOk (verdict Row.cashOk rs) = given (meet s s') true
+        rw [e, e']; rfl⟩
+
+omit L in
+theorem verdict_met (rs : List (Row N)) : CashYes rs → Forall Met rs
+  | ⟨_, e⟩ => forall_map (fun _ ⟨s, eq, _⟩ => ⟨s, eq⟩) rs (verdict_yes Row.cashOk rs e)
+
+/-- A "yes" cash verdict, read as: adding zero meets every floor. -/
+theorem yes_met_zero (t n : Nat) (p : Val N.R) (y : CashYes (rowsFrom i t n p)) :
+    Forall Met (rowsFrom i t n (Val.map (fun x => N.add x N.zero) p)) := by
+  rw [map_zero L p]
+  exact verdict_met _ y
+
+/-- When the gap is given, the cash verdict is "yes" if and only if the gap
+    is at most zero. -/
+theorem cash_yes_gap (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    (CashYes (rowsFrom i t n p) → N.le g N.zero = true) ∧
+      (N.le g N.zero = true → CashYes (rowsFrom i t n p)) :=
+  ⟨fun y => gap_least L i t n p N.zero e (L.le_refl N.zero) (yes_met_zero L i t n p y),
+   fun le => met_verdict _ (by
+     have m := gap_upward L i t n p N.zero e le
+     rw [map_zero L p] at m
+     exact m)⟩
+
+/-- A "yes" cash verdict shows that the gap is given and at most zero. -/
+theorem cash_yes_given (t n : Nat) (p : Val N.R) (y : CashYes (rowsFrom i t n p)) :
+    ∃ u g, worst (rowsFrom i t n p) = given u g ∧ N.le g N.zero = true :=
+  match met_gives_gap L i t n p N.zero (yes_met_zero L i t n p y) with
+  | ⟨u, g, e⟩ => ⟨u, g, e, (cash_yes_gap L i t n p e).1 y⟩
+
 end Cash
 
 

@@ -778,6 +778,21 @@ Proof.
   - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
 Qed.
 
+(** APP-3, unique up to the order: with no antisymmetry, every amount that
+    satisfies the statement of gap_is_least is equivalent to the gap, each at
+    or below the other. *)
+Lemma gap_unique_up_to_order : forall n t p u g g', worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  (forall g'', le N (zero N) g'' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g'') p)) -> le N g' g'' = true) ->
+  le N g g' = true /\ le N g' g = true.
+Proof.
+  intros n t p u g g' e z ok least. split.
+  - exact (gap_least n t p u g g' e z ok).
+  - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
+Qed.
+
 (** A combined value is missing only when one of its two parts is. *)
 Lemma zip_missing : forall {A B C : Type} (f : A -> B -> C) (x : Val A) (y : Val B),
   zipWith f x y = missing -> x = missing \/ y = missing.

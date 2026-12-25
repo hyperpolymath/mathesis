@@ -81,11 +81,18 @@ world state to a percept (`see : W → P`).
 | Rung B4 completed (2026-12-25): `residue≃`,
   `residue : SameWorld (beh₁ w) (beh₂ w) ≡ Hidden w`
 | `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldPushout.agda`
+| Rung B6, one reading of it (2026-12-25): the common world
+  `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
+  (`Universal.h`, `h-i₁`, `h-i₂`, `unique`). A refutation:
+  `NoView.no-view`, the view of a subject need not descend to `C`
+| `agda --cubical --safe --guardedness --double-check`
 |===
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All eleven
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All twelve
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
@@ -106,8 +113,11 @@ world state to a percept (`see : W → P`).
   `SameWorldUnivalence.agda` proves one reading of it: the two types of
   rung B1 are equal. Other readings (for example, equivalent worlds are
   equal worlds) have no statement and no file.
-* Rung B6 (pushout) is design only. No statement and no file exists, so
-  nothing was attempted.
+* Rung B6 (pushout) was design only, and the design is not in this
+  repository. `SameWorldPushout.agda` states one reading, chosen by the
+  author of that file, and proves it. The pushout is stated by its
+  universal property for maps into sets. It is not compared with a
+  pushout higher inductive type, and no other reading has a file.
 * `ua` is the map from equivalences to paths, with its computation rule
   `uaβ`. No file proves that `ua` is itself an equivalence.
 * `collapse` in rung B3 held for classes of states only. `collapse-all`

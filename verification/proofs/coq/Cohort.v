@@ -734,6 +734,224 @@ Proof.
     rewrite <- hg. exact (max_least d m g' head tail).
 Qed.
 
+(** The worst shortfall of any list of rows is non-negative: the fold starts
+    at zero and only takes maxima. *)
+Lemma worst_nonneg : forall rs u g, worst rs = given u g -> le N (zero N) g = true.
+Proof.
+  induction rs as [|r rs IH]; cbn [worst]; intros u g e.
+  - injection e as _ hg. rewrite <- hg. exact (le_refl L (zero N)).
+  - destruct (zipWith_given _ _ _ _ _ e) as [[s [d [eqd _]]] [w [m [eqm _]]]].
+    rewrite eqd, eqm in e. simpl in e. injection e as _ hg.
+    apply (le_trans L (zero N) m g (IH w m eqm)). rewrite <- hg. apply max_right.
+Qed.
+
+(** APP-3, non-negative: the gap is itself a non-negative amount. *)
+Lemma gap_nonneg : forall n t p u g, worst (rowsFrom i t n p) = given u g -> le N (zero N) g = true.
+Proof. intros n t p u g e. exact (worst_nonneg (rowsFrom i t n p) u g e). Qed.
+
+(** APP-3 as one statement: the gap is non-negative, adding it meets every
+    floor, and it is below every non-negative amount that does. *)
+Lemma gap_is_least : forall n t p u g, worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g = true /\
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g) p)) /\
+  (forall g', le N (zero N) g' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) -> le N g g' = true).
+Proof.
+  intros n t p u g e. split; [exact (gap_nonneg n t p u g e)|].
+  split; [exact (gap_sound n t p u g e)|].
+  intros g' z ok. exact (gap_least n t p u g g' e z ok).
+Qed.
+
+(** APP-3, unique: [Laws] has no antisymmetry of [le], and without it the gap
+    is not unique (gap_not_unique, below). With antisymmetry as a hypothesis,
+    every amount that satisfies the statement of gap_is_least is the gap. *)
+Lemma gap_unique : (forall a b, le N a b = true -> le N b a = true -> a = b) ->
+  forall n t p u g g', worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  (forall g'', le N (zero N) g'' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g'') p)) -> le N g' g'' = true) ->
+  g = g'.
+Proof.
+  intros anti n t p u g g' e z ok least. apply anti.
+  - exact (gap_least n t p u g g' e z ok).
+  - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
+Qed.
+
+(** APP-3, unique up to the order: with no antisymmetry, every amount that
+    satisfies the statement of gap_is_least is equivalent to the gap, each at
+    or below the other. *)
+Lemma gap_unique_up_to_order : forall n t p u g g', worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  (forall g'', le N (zero N) g'' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g'') p)) -> le N g' g'' = true) ->
+  le N g g' = true /\ le N g' g = true.
+Proof.
+  intros n t p u g g' e z ok least. split.
+  - exact (gap_least n t p u g g' e z ok).
+  - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
+Qed.
+
+(** A combined value is missing only when one of its two parts is. *)
+Lemma zip_missing : forall {A B C : Type} (f : A -> B -> C) (x : Val A) (y : Val B),
+  zipWith f x y = missing -> x = missing \/ y = missing.
+Proof.
+  intros A B C f [|s a] [|t b] e; simpl in e; try discriminate;
+    first [left; reflexivity | right; reflexivity].
+Qed.
+
+(** A missing shortfall leaves the floor test missing, whatever is added. *)
+Lemma short_missing : forall (F C : Val (R N)) g s',
+  zipWith (sub N) F C = missing ->
+  zipWith (le N) F (vmap (fun x => add N x g) C) <> given s' true.
+Proof. intros [|sf f] [|sc c] g s' e ok; simpl in e, ok; discriminate. Qed.
+
+(** APP-3, upward: every amount at or above the gap meets every floor. *)
+Lemma gap_upward : forall n t p u g g', worst (rowsFrom i t n p) = given u g -> le N g g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)).
+Proof.
+  intros n t p u g g' e h. apply meets_floor.
+  apply (forall_map (fun r => Bounded g (shortfall r))).
+  - intros r [s [d [eqd b]]]. exists s, d. split; [exact eqd|]. exact (le_trans L d g g' b h).
+  - exact (worst_bounds _ u g e).
+Qed.
+
+(** APP-3, exact: a non-negative amount meets every floor if and only if it
+    is at or above the gap. *)
+Lemma gap_exact : forall n t p u g g', worst (rowsFrom i t n p) = given u g -> le N (zero N) g' = true ->
+  (Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) -> le N g g' = true) /\
+  (le N g g' = true -> Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p))).
+Proof.
+  intros n t p u g g' e z. split.
+  - exact (gap_least n t p u g g' e z).
+  - exact (gap_upward n t p u g g' e).
+Qed.
+
+(** APP-3, missing: when the gap is missing, no amount meets every floor. *)
+Lemma gap_missing : forall n t p, worst (rowsFrom i t n p) = missing ->
+  forall g', ~ Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)).
+Proof.
+  induction n as [|n IH]; intros t p e g' h; cbn [rowsFrom worst Forall'] in e, h.
+  - discriminate e.
+  - destruct h as [[s' ok] rest].
+    change (cashOk (rowAt i t (vmap (fun x => add N x g') p))) with
+      (zipWith (le N) (scaled i (at' (monus t 1) (floor i))) (closing (rowAt i t (vmap (fun x => add N x g') p)))) in ok.
+    rewrite shifted_closing in ok, rest.
+    destruct (zip_missing _ _ _ e) as [m | m].
+    + exact (short_missing _ _ g' s' m ok).
+    + exact (IH (S t) (closing (rowAt i t p)) m g' rest).
+Qed.
+
+(** So an amount that meets every floor shows that the gap is given; gap_sound
+    is the converse. *)
+Lemma met_gives_gap : forall n t p g',
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  exists u g, worst (rowsFrom i t n p) = given u g.
+Proof.
+  intros n t p g' ok. destruct (worst (rowsFrom i t n p)) as [|u g] eqn:e.
+  - destruct (gap_missing n t p e g' ok).
+  - exists u, g. reflexivity.
+Qed.
+
+(** * APP-2, the missing clause made exact
+
+    Source of truth: Applied/CashMissing.agda. The closing cash of the last
+    period is missing if and only if the previous balance is missing, or a
+    receipt or a payment of some period is missing. Agda's [zip-split] is
+    [zip_missing], above. *)
+
+Lemma zip_missing_right : forall {A B C : Type} (f : A -> B -> C) (x : Val A),
+  zipWith f x missing = missing.
+Proof. intros A B C f [|s a]; reflexivity. Qed.
+
+(** A row that lacks a receipt or a payment. *)
+Definition Lacks (r : Row) : Prop := receipts r = missing \/ payments r = missing.
+
+Lemma net_missing : forall rs, netSum rs = missing -> Exists' Lacks rs.
+Proof.
+  induction rs as [|r rs IH]; cbn [netSum Exists']; intro e; [discriminate e|].
+  destruct (zip_missing _ _ _ e) as [m | m].
+  - left. exact (zip_missing _ _ _ m).
+  - right. exact (IH m).
+Qed.
+
+Lemma missing_net : forall rs, Exists' Lacks rs -> netSum rs = missing.
+Proof.
+  induction rs as [|r rs IH]; cbn [netSum Exists']; intro h; [destruct h|].
+  destruct h as [[e | e] | a].
+  - rewrite e. reflexivity.
+  - rewrite e, zip_missing_right. reflexivity.
+  - rewrite (IH a). apply zip_missing_right.
+Qed.
+
+(** APP-2, missing, only if: a missing last closing names its cause. *)
+Lemma closing_missing : forall n t p, lastClosing p (rowsFrom i t n p) = missing ->
+  p = missing \/ Exists' Lacks (rowsFrom i t n p).
+Proof.
+  intros n t p e. rewrite cash_identity in e.
+  destruct (zip_missing _ _ _ e) as [m | m]; [left; exact m | right; exact (net_missing _ m)].
+Qed.
+
+(** APP-2, missing, if: each cause makes the last closing missing. *)
+Lemma missing_closing : forall n t p, p = missing \/ Exists' Lacks (rowsFrom i t n p) ->
+  lastClosing p (rowsFrom i t n p) = missing.
+Proof.
+  intros n t p h. rewrite cash_identity. destruct h as [e | a].
+  - rewrite e. reflexivity.
+  - rewrite (missing_net _ a). apply zip_missing_right.
+Qed.
+
+(** * APP-1 meets APP-3: the cash verdict and the funding gap agree
+
+    Source of truth: Applied/GapVerdict.agda. When the gap is given, the cash
+    verdict is a known "yes" if and only if the gap is at most zero; and a
+    "yes" shows that the gap is given. *)
+
+(** Adding zero changes nothing. *)
+Lemma map_zero : forall p : Val (R N), vmap (fun x => add N x (zero N)) p = p.
+Proof. intros [|s a]; simpl; [reflexivity|]. rewrite (add_zero L). reflexivity. Qed.
+
+(** The cash verdict over a list of rows is a known "yes". *)
+Definition CashYes (rs : list Row) : Prop := exists s, verdict cashOk rs = given s true.
+
+Lemma met_verdict : forall rs, Forall' Met rs -> CashYes rs.
+Proof.
+  induction rs as [|r rs IH]; intro h.
+  - exists definitional. reflexivity.
+  - destruct h as [[s e] rest]. destruct (IH rest) as [s' e'].
+    exists (meet s s'). cbn [verdict]. rewrite e, e'. reflexivity.
+Qed.
+
+Lemma verdict_met : forall rs, CashYes rs -> Forall' Met rs.
+Proof.
+  intros rs [u e]. apply (forall_map (fun r => Yes u (cashOk r))).
+  - intros r [s [eq _]]. exists s. exact eq.
+  - exact (verdict_yes cashOk rs u e).
+Qed.
+
+(** When the gap is given, the cash verdict is "yes" if and only if the gap
+    is at most zero. *)
+Lemma cash_yes_gap : forall n t p u g, worst (rowsFrom i t n p) = given u g ->
+  (CashYes (rowsFrom i t n p) -> le N g (zero N) = true) /\
+  (le N g (zero N) = true -> CashYes (rowsFrom i t n p)).
+Proof.
+  intros n t p u g e. split.
+  - intro y. apply (gap_least n t p u g (zero N) e (le_refl L (zero N))).
+    rewrite map_zero. exact (verdict_met _ y).
+  - intro h. apply met_verdict. pose proof (gap_upward n t p u g (zero N) e h) as m.
+    rewrite map_zero in m. exact m.
+Qed.
+
+(** A "yes" cash verdict shows that the gap is given and at most zero. *)
+Lemma cash_yes_given : forall n t p, CashYes (rowsFrom i t n p) ->
+  exists u g, worst (rowsFrom i t n p) = given u g /\ le N g (zero N) = true.
+Proof.
+  intros n t p y. destruct (met_gives_gap n t p (zero N)) as [u [g e]].
+  - rewrite map_zero. exact (verdict_met _ y).
+  - exists u, g. split; [exact e|]. exact (proj1 (cash_yes_gap n t p u g e) y).
+Qed.
+
 End Cash.
 
 End Model.
@@ -929,3 +1147,106 @@ Lemma gap_least_int : forall (i : Inputs intNumber) n t p u g g',
   worst intNumber (rowsFrom intNumber i t n p) = given u g -> zle (pos 0) g' = true ->
   Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g') p)) -> zle g g' = true.
 Proof. intros i n t p u g g' e z m. exact (gap_least intNumber intLaws i n t p u g g' e z m). Qed.
+
+(** APP-3, uniqueness for the integer instance. Source of truth:
+    Applied/IntUnique.agda. The integer order is antisymmetric, so
+    [gap_unique] applies to integer runs. *)
+
+Lemma leq_antisym : forall a b, leq a b = true -> leq b a = true -> a = b.
+Proof.
+  intro a; induction a as [|a IH]; intros [|b] p q.
+  - reflexivity.
+  - destruct b; discriminate q.
+  - destruct a; discriminate p.
+  - exact (f_equal S (IH b p q)).
+Qed.
+
+Lemma zle_antisym : forall i j, zle i j = true -> zle j i = true -> i = j.
+Proof.
+  intros [m|m] [n|n] p q.
+  - exact (f_equal pos (leq_antisym m n p q)).
+  - discriminate p.
+  - discriminate q.
+  - exact (f_equal negsuc (leq_antisym m n q p)).
+Qed.
+
+Lemma gap_unique_int : forall (i : Inputs intNumber) n t p u g g',
+  worst intNumber (rowsFrom intNumber i t n p) = given u g -> zle (pos 0) g' = true ->
+  Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g') p)) ->
+  (forall g'', zle (pos 0) g'' = true ->
+    Forall' (Met intNumber) (rowsFrom intNumber i t n (vmap (fun x => zadd x g'') p)) ->
+    zle g' g'' = true) ->
+  g = g'.
+Proof.
+  intros i n t p u g g' e z m least.
+  exact (gap_unique intNumber intLaws i zle_antisym n t p u g g' e z m least).
+Qed.
+
+(** * APP-3, a refutation: [Laws] does not make the funding gap unique
+
+    Source of truth: Applied/GapNotUnique.agda. The countermodel is the
+    two-element group with the order that relates every pair. It satisfies
+    [Laws], antisymmetry fails in it, and both of its elements are least among
+    the non-negative amounts that meet every floor. *)
+
+Definition bxor (a b : bool) : bool :=
+  match a, b with
+  | false, b' => b'
+  | true, false => true
+  | true, true => false
+  end.
+
+Definition band (a b : bool) : bool := match a with true => b | false => false end.
+
+Definition flatNumber : Number :=
+  mkNumber bool false bxor bxor band (fun _ _ => true) (fun _ => false).
+
+Lemma bxor_assoc : forall a b c, bxor (bxor a b) c = bxor a (bxor b c).
+Proof. intros [] [] []; reflexivity. Qed.
+
+Lemma bxor_comm : forall a b, bxor a b = bxor b a.
+Proof. intros [] []; reflexivity. Qed.
+
+Lemma bxor_zero : forall a, bxor a false = a.
+Proof. intros []; reflexivity. Qed.
+
+Lemma bxor_self : forall a, bxor a a = false.
+Proof. intros []; reflexivity. Qed.
+
+Definition flatLaws : Laws flatNumber :=
+  mkLaws flatNumber (fun a => a) bxor_assoc bxor_comm bxor_zero bxor_self (fun _ _ => eq_refl)
+    (fun _ => eq_refl) (fun _ _ _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ => eq_refl).
+
+(** Antisymmetry fails in the countermodel, so it does not follow from [Laws]. *)
+Lemma laws_without_antisymmetry :
+  ~ (forall a b : bool, le flatNumber a b = true -> le flatNumber b a = true -> a = b).
+Proof. intro h. discriminate (h true false eq_refl eq_refl). Qed.
+
+(** The statement of gap_is_least in the countermodel, named. *)
+Definition FlatLeast (i : Inputs flatNumber) (n t : nat) (p : Val bool) (g : bool) : Prop :=
+  le flatNumber (zero flatNumber) g = true /\
+  Forall' (Met flatNumber) (rowsFrom flatNumber i t n (vmap (fun x => add flatNumber x g) p)) /\
+  (forall g', le flatNumber (zero flatNumber) g' = true ->
+    Forall' (Met flatNumber) (rowsFrom flatNumber i t n (vmap (fun x => add flatNumber x g') p)) ->
+    le flatNumber g g' = true).
+
+(** Whenever the gap is given, every amount is least. *)
+Lemma every_amount_least : forall (i : Inputs flatNumber) n t p u g,
+  worst flatNumber (rowsFrom flatNumber i t n p) = given u g ->
+  forall g', FlatLeast i n t p g'.
+Proof.
+  intros i n t p u g e g'. split; [reflexivity|]. split; [|intros; reflexivity].
+  apply (meets_floor flatNumber flatLaws i n t p g').
+  apply (forall_map (fun r => Bounded flatNumber g (shortfall flatNumber r))).
+  - intros r [s [d [eqd _]]]. exists s, d. split; [exact eqd | reflexivity].
+  - exact (worst_bounds flatNumber flatLaws _ u g e).
+Qed.
+
+(** Two distinct amounts are both least. *)
+Lemma gap_not_unique : forall (i : Inputs flatNumber) n t p u g,
+  worst flatNumber (rowsFrom flatNumber i t n p) = given u g ->
+  FlatLeast i n t p true /\ FlatLeast i n t p false /\ true <> false.
+Proof.
+  intros i n t p u g e. split; [exact (every_amount_least i n t p u g e true)|].
+  split; [exact (every_amount_least i n t p u g e false) | discriminate].
+Qed.

@@ -11,3 +11,10 @@ verification/proofs/agda|Applied/Status.agda|gated| applied shelf: the order of 
 verification/proofs/agda|Applied/Missing.agda|gated| applied shelf: APP-1 missing propagates, APP-4 status never upgrades (any number structure)
 verification/proofs/agda|Applied/Cash.agda|gated| applied shelf: APP-2 cash identity, APP-3 the funding gap is sound and least (ordered abelian groups)
 verification/proofs/agda|Applied/IntLaws.agda|gated| applied shelf: the integer instance is an ordered abelian group, so APP-2 and APP-3 apply to the examples
+verification/proofs/agda|Applied/Gap.agda|gated| applied shelf: APP-3 the funding gap is non-negative, so it is a least element (ordered abelian groups)
+verification/proofs/agda|Applied/GapNotUnique.agda|gated| applied shelf: APP-3 refutation, Laws has no antisymmetry so the least gap is not unique (countermodel)
+verification/proofs/agda|Applied/GapUnique.agda|gated| applied shelf: APP-3 under antisymmetry the funding gap is the only least element
+verification/proofs/agda|Applied/IntUnique.agda|gated| applied shelf: APP-3 the integer order is antisymmetric, so the gap of an integer run is unique
+verification/proofs/agda|Applied/GapExact.agda|gated| applied shelf: APP-3 exact form, the amounts that meet every floor are those at or above the gap; a missing gap means none does
+verification/proofs/agda|Applied/CashMissing.agda|gated| applied shelf: APP-2 the last closing is missing exactly when the opening, a receipt or a payment is
+verification/proofs/agda|Applied/GapVerdict.agda|gated| applied shelf: APP-1 meets APP-3, the cash verdict is yes exactly when the gap is given and at most zero

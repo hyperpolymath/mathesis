@@ -35,20 +35,157 @@ world state to a percept (`see : W → P`).
 | Ladder B, rungs B1 to B4: function extensionality, bisimilar is equal,
   the set quotient `W / ~`, `SameWorld` as a fibre
 | `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorld.v`
+| Rocq transcription of `SameWorld.agda` by hand (2026-12-25), rungs A0 to
+  A3, A5, A6. `Print Assumptions` reports closed for `sound`, `stable`,
+  `greatest`, `weaker`, `no_leak`, `Gaslight.not_same`
+| `coqc SameWorld.v`, Coq 8.18.0
+
+| `SameWorld.lean`
+| Lean 4 transcription of `SameWorld.agda` by hand (2026-12-25), the same
+  rungs, no import. `#print axioms` reports no axioms for the same six
+  theorems
+| `lean SameWorld.lean`, Lean 4.37.1
+
+| `SameWorldCo.v`, `SameWorldBlind.v`, `SameWorldJoint.v`, `SameWorldCommon.v`
+| Rocq transcriptions by hand (2026-12-25) of rungs A4, A7, A8 and A9. Each
+  file copies the definitions it needs from `SameWorld.v`. `SameWorldCo.v`
+  uses positive `CoInductive` types. `Print Assumptions` reports closed
+  for the theorems of each file
+| `coqc <file>`, Coq 8.18.0
+
+| `SameWorldBlind.lean`, `SameWorldJoint.lean`, `SameWorldCommon.lean`
+| Lean 4 transcriptions by hand (2026-12-25) of rungs A7, A8 and A9, no
+  import. `#print axioms` reports no axioms for the theorems of each file
+| `lean <file>`, Lean 4.37.1
+
+| `SameWorldBlind.agda`
+| Rung A7, a refutation (2026-12-25): `Blind.no-collapse`. In the world
+  itself, `w ~ w′` does not give `w ≡ w′`
+| `agda --safe --without-K --cubical-compatible --double-check`
+
+| `SameWorldJoint.agda`
+| Rung A8 (2026-12-25): the paired view `see₁₂`; `split`, `join`,
+  `to-class`, `from-class`
+| `agda --safe --without-K --cubical-compatible --double-check`
+
+| `SameWorldCommon.agda`
+| Rung A9 (2026-12-25): the common world without quotient types, one
+  reading of rung B6. The chain relation `≈`: `≈-trans`, `≈-sym`,
+  `≈-step`, `least`, `common`. A refutation: `NoView.no-view`
+| `agda --safe --without-K --cubical-compatible --double-check`
+
+| `SameWorldUnivalence.agda`
+| Rung B5, one reading of it (2026-12-25): `ua` from `primGlue`,
+  `funext≃`, `≡≃~`, `≡≡~ : (beh w ≡ beh w′) ≡ (w ~ w′)`
+| `agda --cubical --safe --double-check`
+
+| `SameWorldTransport.agda`
+| Rung B5, the computation rule (2026-12-25): `uaβ`, `≡≡~-computes`
+| `agda --cubical --safe --double-check`
+
+| `SameWorldCollapse.agda`
+| Rung B3 completed (2026-12-25): `elimProp` for the set quotient,
+  `collapse-all` for every point of `W / ~`, `beh-injective`
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldCoPath.agda`
+| Rung B2 at the level of types (2026-12-25): `IsoToEquiv.isoToIsEquiv`,
+  `≋≃≡`, `≋≡≡ : (b ≋ b′) ≡ (b ≡ b′)`
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldFibre.agda`
+| Rung B4 completed (2026-12-25): `residue≃`,
+  `residue : SameWorld (beh₁ w) (beh₂ w) ≡ Hidden w`
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldMinimal.agda`
+| Rung B7, a new number (2026-12-25): `read-unfold`, `unfold-injective`.
+  The known world `W / ~` embeds in the final coalgebra of experiences
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldPushoutHIT.agda`
+| Rung B6, second part, the same reading (2026-12-25): the set-truncated
+  pushout `PO` as a higher inductive type, `PO≃C`, `PO≡C`
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldImage.agda`
+| Rung B8, a new number (2026-12-25): `Known≃Im`, `Known≡Im`. The known
+  world `W / ~` is the image of the experience map
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldWords.agda`
+| Rung B9, a new number (2026-12-25): `Beh≃Words`,
+  `Beh≡Words : Beh In P ≡ (List In → P)`. The coinductive experience of
+  rung A4 and the word experience of rung A2 are one type
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldJointKnown.agda`
+| Rung B10, a new number (2026-12-25): `jointly-injective`. The world
+  that two subjects know together, `W / ~₁₂`, sits inside `K₁ × K₂`.
+  Also `back₁`: equal classes in `W / ~` give `w ~ w′`
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldEffective.agda`
+| Rung B11, a new number (2026-12-25): `back`, `effective≃`,
+  `effective : ([ a ] ≡ [ b ]) ≡ (a ~ b)`. The known world is an
+  effective quotient
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldJointImage.agda`
+| Rung B12, a new number (2026-12-25): `×-set`, `K₁₂≡Im`. The jointly
+  known world is the image of the joint experience (rung B8 for the
+  paired view)
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldPushout.agda`
+| Rung B6, one reading of it (2026-12-25): the common world
+  `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
+  (`Universal.h`, `h-i₁`, `h-i₂`, `unique`). A refutation:
+  `NoView.no-view`, the view of a subject need not descend to `C`
+| `agda --cubical --safe --guardedness --double-check`
 |===
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. The pinned
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All twenty
+  Agda files were run again on 2026-12-25 with the same version
+  (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
-* No Rocq recheck and no Lean recheck exists.
-* `SameWorldCo.agda`, `Bridge.agda` and `SameWorldCubical.agda` need an
+* The only rechecks are the `.v` and `.lean` files in the table. They cover
+  Ladder A only: rungs A0 to A9 in Rocq, and the same without A4 in Lean.
+  Lean 4 core has no coinductive types, so rung A4 has no Lean form.
+  They used Coq 8.18.0 from an Ubuntu package and Lean
+  4.37.1 from the elan stable channel, not a pinned toolchain. A model
+  (Claude) wrote them by reading the Agda; no tool checks that the
+  statements correspond. Equality is in `Prop` in both and in `Set` in
+  the Agda. In the Lean files `sim` is a `Prop`, and in `SameWorld.lean`
+  `R` and `approx` range over `Sort u`. Ladder B has no Rocq form and no
+  Lean form: Rocq and Lean 4 are not cubical, so its statements about
+  paths and higher inductive types do not carry over as they stand.
+* `SameWorldCo.agda`, `Bridge.agda`, `SameWorldCubical.agda` and every
+  file added on 2026-12-25 that uses `--cubical` or `--guardedness` need an
   explicit, separately reviewed proof profile (PROOF-POLICY section 2.1).
   No such profile exists.
 * Full Cubical Agda supplies postulates in `Agda.Primitive.Cubical`. A
   receipt must list them (PROOF-POLICY section 8.4).
-* Rungs B5 (univalence) and B6 (pushout) are design only. No file exists.
-* `collapse` in rung B3 holds for classes of states only.
+* Rung B5 was design only, and the design is not in this repository.
+  `SameWorldUnivalence.agda` proves one reading of it: the two types of
+  rung B1 are equal. Other readings (for example, equivalent worlds are
+  equal worlds) have no statement and no file.
+* Rung B6 (pushout) was design only, and the design is not in this
+  repository. `SameWorldPushout.agda` states one reading, chosen by the
+  author of that file, and proves it. The pushout is stated by its
+  universal property for maps into sets. `SameWorldPushoutHIT.agda`
+  compares it with the set-truncated pushout as a higher inductive type.
+  No file treats the pushout without truncation, and no other reading
+  has a file.
+* `ua` is the map from equivalences to paths, with its computation rule
+  `uaβ`. No file proves that `ua` is itself an equivalence.
+* `collapse` in rung B3 held for classes of states only. `collapse-all`
+  in `SameWorldCollapse.agda` removes that limit. `Blind.no-collapse`
+  shows that the statement is false for `W` without the quotient.
 * No rung proves that a host program obeys this model. `sound` is true by
   construction only if a view is a pure function of the one world state.
 

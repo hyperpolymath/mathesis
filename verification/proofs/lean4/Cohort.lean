@@ -829,6 +829,18 @@ theorem gap_unique (antisym : ∀ a b : N.R, N.le a b = true → N.le b a = true
   antisym g g' (gap_least L i t n p g' e z ok)
     (least g (gap_nonneg L i t n p e) (gap_sound L i t n p e))
 
+/-- APP-3, unique up to the order: without antisymmetry, any amount that
+    satisfies the statement of `gap_is_least` is below the gap and above it. -/
+theorem gap_unique_up_to_order
+    (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)))
+    (least : ∀ g'' : N.R, N.le N.zero g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g'') p)) → N.le g' g'' = true) :
+    N.le g g' = true ∧ N.le g' g = true :=
+  ⟨gap_least L i t n p g' e z ok,
+    least g (gap_nonneg L i t n p e) (gap_sound L i t n p e)⟩
+
 omit L in
 /-- A combined value is missing only when one of its two parts is. -/
 theorem zip_missing {α β γ : Type} {f : α → β → γ} : ∀ (x : Val α) (y : Val β),

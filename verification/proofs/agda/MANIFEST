@@ -16,3 +16,4 @@ verification/proofs/agda|Applied/GapNotUnique.agda|gated| applied shelf: APP-3 r
 verification/proofs/agda|Applied/GapUnique.agda|gated| applied shelf: APP-3 under antisymmetry the funding gap is the only least element
 verification/proofs/agda|Applied/IntUnique.agda|gated| applied shelf: APP-3 the integer order is antisymmetric, so the gap of an integer run is unique
 verification/proofs/agda|Applied/GapExact.agda|gated| applied shelf: APP-3 exact form, the amounts that meet every floor are those at or above the gap; a missing gap means none does
+verification/proofs/agda|Applied/CashMissing.agda|gated| applied shelf: APP-2 the last closing is missing exactly when the opening, a receipt or a payment is

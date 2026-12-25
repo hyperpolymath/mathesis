@@ -133,6 +133,12 @@ world state to a percept (`see : W → P`).
   effective quotient
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldJointImage.agda`
+| Rung B12, a new number (2026-12-25): `×-set`, `K₁₂≡Im`. The jointly
+  known world is the image of the joint experience (rung B8 for the
+  paired view)
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldPushout.agda`
 | Rung B6, one reading of it (2026-12-25): the common world
   `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
@@ -143,7 +149,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All nineteen
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All twenty
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.

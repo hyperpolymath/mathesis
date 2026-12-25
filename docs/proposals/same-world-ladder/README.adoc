@@ -57,6 +57,11 @@ world state to a percept (`see : W → P`).
   `collapse-all` for every point of `W / ~`, `beh-injective`
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldCoPath.agda`
+| Rung B2 at the level of types (2026-12-25): `IsoToEquiv.isoToIsEquiv`,
+  `≋≃≡`, `≋≡≡ : (b ≋ b′) ≡ (b ≡ b′)`
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldFibre.agda`
 | Rung B4 completed (2026-12-25): `residue≃`,
   `residue : SameWorld (beh₁ w) (beh₂ w) ≡ Hidden w`
@@ -65,13 +70,13 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All eight
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All nine
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
 * No Lean recheck exists. The only Rocq recheck is `SameWorld.v`. It used
-  Coq 8.18.0 from an Ubuntu package, not a pinned toolchain. A person or a
-  model wrote it by reading the Agda; no tool checks that the statements
+  Coq 8.18.0 from an Ubuntu package, not a pinned toolchain. A
+  model (Claude) wrote it by reading the Agda; no tool checks that the statements
   correspond. Equality is in `Prop` there and in `Set` in the Agda.
   Rungs A4, A7 and all of Ladder B have no Rocq form.
 * `SameWorldCo.agda`, `Bridge.agda` and `SameWorldCubical.agda` need an
@@ -85,10 +90,6 @@ world state to a percept (`see : W → P`).
   equal worlds) have no statement and no file.
 * Rung B6 (pushout) is design only. No statement and no file exists, so
   nothing was attempted.
-* Rung B2 has no type-level form: `(b ≋ b′) ≡ (b ≡ b′)` is not proved.
-  The two maps of B2 are inverse up to a path, not by computation, so
-  the short contraction used in B4 and B5 does not apply. It needs the
-  general lemma that an isomorphism is an equivalence.
 * `ua` is the map from equivalences to paths only. No file proves that
   transport along `ua e` computes to `e`, or that `ua` is an equivalence.
 * `collapse` in rung B3 held for classes of states only. `collapse-all`

@@ -10,7 +10,7 @@ assigned (§8.5). A grade is not a discharge (§8.4): `PWG-3` theorems still
 owe their Rocq and Lean legs. Status of this slice: accepted in
 link:../../decisions/0004-claims-registry.adoc[ADR 0004], ratified by the owner.
 
-Census: 0 at `PWG-1`, 18 at `PWG-2ii`, 31 at `PWG-2i`, 136 at `PWG-3`, 40 `ungraded`, of 225 theorems. 0 engineering proofs, 6 demonstrations and 1 assumption are listed and not graded (§8.1).
+Census: 0 at `PWG-1`, 72 at `PWG-2ii`, 0 at `PWG-2i`, 136 at `PWG-3`, 17 `ungraded`, of 225 theorems. 0 engineering proofs, 6 demonstrations and 1 assumption are listed and not graded (§8.1).
 
 [cols="2,1,1,4,3",options="header"]
 |===

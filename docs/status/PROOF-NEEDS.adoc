@@ -52,16 +52,43 @@ its receipt is still to be earned
 plus, summed over the periods, receipts minus payments; when a value is
 missing, both sides are missing
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2)
-|`verification/proofs/agda/Applied/Cash.agda` (`cash-identity`); Rocq and Lean: `cash_identity`
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2) for
+`cash-identity` at the file digests it records. Added 2026-12-25, in Agda,
+Rocq and Lean, no receipt yet (checked outside the pinned Guix shell): the
+missing clause is exact, the last closing is missing if and only if the
+previous balance, or a receipt or payment of some period, is missing
+(`closing-missing`, `missing-closing`). Open: the receipt, as for APP-3
+|`verification/proofs/agda/Applied/Cash.agda` (`cash-identity`),
+`CashMissing.agda`; Rocq and Lean: `cash_identity`, `closing_missing`,
+`missing_closing`
 
 |APP-3
 |The funding gap is sound and least: adding the gap to the opening cash
 keeps every closing balance at or above its floor, and no smaller
 non-negative amount does
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2)
-|`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`); Rocq and Lean: `gap_sound`, `gap_least`
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2) for
+`gap-sound` and `gap-least` at the file digests it records. Added
+2026-12-25, no receipt yet (checked outside the pinned Guix shell), each in
+Agda, Rocq and Lean. Proved: the gap is itself non-negative (`gap-nonneg`,
+`gap-is-least`); the non-negative amounts that meet every floor are exactly
+those at or above the gap (`gap-upward`, `gap-exact`); when the gap is
+missing no amount meets every floor (`gap-missing`, `met-gives-gap`); the
+gap is unique up to the order, each least element at or below the other,
+with no antisymmetry (`gap-unique-up-to-order`), and equal when the order is
+antisymmetric (`gap-unique`), as the integer order is (`gap-unique-int`). Refuted: `Laws` has no antisymmetry,
+so the least gap is not unique under `Laws` alone
+(`laws-without-antisymmetry`, `gap-not-unique`). Proved, with APP-1: the cash
+verdict is "yes" if and only if the gap is given and at most zero
+(`cash-yes-gap`, `cash-yes-given`). Open:
+`Cohort.v` and `Cohort.lean` changed, so the receipt of APP-1 to APP-4 no
+longer names their digests and must be re-earned in the pinned shell before
+any grade is read; `just receipt-check` was not run (no standards checkout).
+Whether antisymmetry joins `Laws` is for the owner
+|`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`),
+`Gap.agda`, `GapExact.agda`, `GapNotUnique.agda`, `GapUnique.agda`,
+`IntUnique.agda`, `GapVerdict.agda`; Rocq and Lean: `Cohort.v`,
+`Cohort.lean`, under the same names with `_` for `-`
 
 |APP-4
 |Status never upgrades: the evidence status of an output is never stronger

@@ -14,3 +14,4 @@ verification/proofs/agda|Applied/IntLaws.agda|gated| applied shelf: the integer 
 verification/proofs/agda|Applied/Gap.agda|gated| applied shelf: APP-3 the funding gap is non-negative, so it is a least element (ordered abelian groups)
 verification/proofs/agda|Applied/GapNotUnique.agda|gated| applied shelf: APP-3 refutation, Laws has no antisymmetry so the least gap is not unique (countermodel)
 verification/proofs/agda|Applied/GapUnique.agda|gated| applied shelf: APP-3 under antisymmetry the funding gap is the only least element
+verification/proofs/agda|Applied/IntUnique.agda|gated| applied shelf: APP-3 the integer order is antisymmetric, so the gap of an integer run is unique

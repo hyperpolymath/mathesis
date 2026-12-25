@@ -778,6 +778,67 @@ Proof.
   - exact (least g (gap_nonneg n t p u g e) (gap_sound n t p u g e)).
 Qed.
 
+(** A combined value is missing only when one of its two parts is. *)
+Lemma zip_missing : forall {A B C : Type} (f : A -> B -> C) (x : Val A) (y : Val B),
+  zipWith f x y = missing -> x = missing \/ y = missing.
+Proof.
+  intros A B C f [|s a] [|t b] e; simpl in e; try discriminate;
+    first [left; reflexivity | right; reflexivity].
+Qed.
+
+(** A missing shortfall leaves the floor test missing, whatever is added. *)
+Lemma short_missing : forall (F C : Val (R N)) g s',
+  zipWith (sub N) F C = missing ->
+  zipWith (le N) F (vmap (fun x => add N x g) C) <> given s' true.
+Proof. intros [|sf f] [|sc c] g s' e ok; simpl in e, ok; discriminate. Qed.
+
+(** APP-3, upward: every amount at or above the gap meets every floor. *)
+Lemma gap_upward : forall n t p u g g', worst (rowsFrom i t n p) = given u g -> le N g g' = true ->
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)).
+Proof.
+  intros n t p u g g' e h. apply meets_floor.
+  apply (forall_map (fun r => Bounded g (shortfall r))).
+  - intros r [s [d [eqd b]]]. exists s, d. split; [exact eqd|]. exact (le_trans L d g g' b h).
+  - exact (worst_bounds _ u g e).
+Qed.
+
+(** APP-3, exact: a non-negative amount meets every floor if and only if it
+    is at or above the gap. *)
+Lemma gap_exact : forall n t p u g g', worst (rowsFrom i t n p) = given u g -> le N (zero N) g' = true ->
+  (Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) -> le N g g' = true) /\
+  (le N g g' = true -> Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p))).
+Proof.
+  intros n t p u g g' e z. split.
+  - exact (gap_least n t p u g g' e z).
+  - exact (gap_upward n t p u g g' e).
+Qed.
+
+(** APP-3, missing: when the gap is missing, no amount meets every floor. *)
+Lemma gap_missing : forall n t p, worst (rowsFrom i t n p) = missing ->
+  forall g', ~ Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)).
+Proof.
+  induction n as [|n IH]; intros t p e g' h; cbn [rowsFrom worst Forall'] in e, h.
+  - discriminate e.
+  - destruct h as [[s' ok] rest].
+    change (cashOk (rowAt i t (vmap (fun x => add N x g') p))) with
+      (zipWith (le N) (scaled i (at' (monus t 1) (floor i))) (closing (rowAt i t (vmap (fun x => add N x g') p)))) in ok.
+    rewrite shifted_closing in ok, rest.
+    destruct (zip_missing _ _ _ e) as [m | m].
+    + exact (short_missing _ _ g' s' m ok).
+    + exact (IH (S t) (closing (rowAt i t p)) m g' rest).
+Qed.
+
+(** So an amount that meets every floor shows that the gap is given; gap_sound
+    is the converse. *)
+Lemma met_gives_gap : forall n t p g',
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) ->
+  exists u g, worst (rowsFrom i t n p) = given u g.
+Proof.
+  intros n t p g' ok. destruct (worst (rowsFrom i t n p)) as [|u g] eqn:e.
+  - destruct (gap_missing n t p e g' ok).
+  - exists u, g. reflexivity.
+Qed.
+
 End Cash.
 
 End Model.

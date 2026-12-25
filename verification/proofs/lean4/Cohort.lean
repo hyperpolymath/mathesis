@@ -829,6 +829,67 @@ theorem gap_unique (antisym : ∀ a b : N.R, N.le a b = true → N.le b a = true
   antisym g g' (gap_least L i t n p g' e z ok)
     (least g (gap_nonneg L i t n p e) (gap_sound L i t n p e))
 
+omit L in
+/-- A combined value is missing only when one of its two parts is. -/
+theorem zip_missing {α β γ : Type} {f : α → β → γ} : ∀ (x : Val α) (y : Val β),
+    zipWith f x y = missing → x = missing ∨ y = missing
+  | missing,   _,         _ => Or.inl rfl
+  | given _ _, missing,   _ => Or.inr rfl
+  | given _ _, given _ _, e => nomatch e
+
+omit L in
+/-- A value that is not missing is given. -/
+theorem given_or_missing {α : Type} : ∀ v : Val α, ¬ v = missing → ∃ u a, v = given u a
+  | missing,   no => absurd rfl no
+  | given u a, _  => ⟨u, a, rfl⟩
+
+omit L in
+/-- A missing shortfall leaves the floor test missing, whatever is added. -/
+theorem short_missing : ∀ (F C : Val N.R) (g : N.R) {s' : Status},
+    zipWith N.sub F C = missing →
+      ¬ zipWith N.le F (Val.map (fun x => N.add x g) C) = given s' true
+  | missing,   _,         _, _, _, ok => nomatch ok
+  | given _ _, missing,   _, _, _, ok => nomatch ok
+  | given _ _, given _ _, _, _, e, _  => nomatch e
+
+/-- APP-3, upward: every amount at or above the gap meets every floor. -/
+theorem gap_upward (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (le : N.le g g' = true) :
+    Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) :=
+  meets_floor L i t n p g'
+    (forall_map (fun _ ⟨s, d, eq, b⟩ => ⟨s, d, eq, L.le_trans d g g' b le⟩) _
+      (worst_bounds L _ e))
+
+/-- APP-3, exact: a non-negative amount meets every floor if and only if it
+    is at or above the gap. -/
+theorem gap_exact (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true) :
+    (Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) → N.le g g' = true) ∧
+      (N.le g g' = true → Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))) :=
+  ⟨fun ok => gap_least L i t n p g' e z ok, fun le => gap_upward L i t n p g' e le⟩
+
+/-- APP-3, missing: when the gap is missing, no amount meets every floor. -/
+theorem gap_missing : ∀ (t n : Nat) (p : Val N.R),
+    worst (rowsFrom i t n p) = missing →
+      ∀ g' : N.R, ¬ Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))
+  | _, 0,     _, e, _,  _ => nomatch e
+  | t, n + 1, p, e, g', ⟨⟨s', ok⟩, rest⟩ => by
+    have ok' : zipWith N.le (scaled i (at' (monus t 1) i.floor))
+        (Val.map (fun x => N.add x g') (rowAt i t p).closing) = given s' true := by
+      rw [← shifted_closing L i t p g']; exact ok
+    have rest' : Forall Met (rowsFrom i (t + 1) n (Val.map (fun x => N.add x g') (rowAt i t p).closing)) := by
+      rw [← shifted_closing L i t p g']; exact rest
+    exact match zip_missing (rowAt i t p).shortfall
+        (worst (rowsFrom i (t + 1) n (rowAt i t p).closing)) e with
+      | Or.inl h => short_missing (scaled i (at' (monus t 1) i.floor)) (rowAt i t p).closing g' h ok'
+      | Or.inr h => gap_missing (t + 1) n (rowAt i t p).closing h g' rest'
+
+/-- So an amount that meets every floor shows that the gap is given. -/
+theorem met_gives_gap (t n : Nat) (p : Val N.R) (g' : N.R)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))) :
+    ∃ u g, worst (rowsFrom i t n p) = given u g :=
+  given_or_missing _ (fun e => gap_missing L i t n p e g' ok)
+
 end Cash
 
 

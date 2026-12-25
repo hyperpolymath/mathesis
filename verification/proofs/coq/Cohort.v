@@ -887,6 +887,56 @@ Proof.
   - rewrite (missing_net _ a). apply zip_missing_right.
 Qed.
 
+(** * APP-1 meets APP-3: the cash verdict and the funding gap agree
+
+    Source of truth: Applied/GapVerdict.agda. When the gap is given, the cash
+    verdict is a known "yes" if and only if the gap is at most zero; and a
+    "yes" shows that the gap is given. *)
+
+(** Adding zero changes nothing. *)
+Lemma map_zero : forall p : Val (R N), vmap (fun x => add N x (zero N)) p = p.
+Proof. intros [|s a]; simpl; [reflexivity|]. rewrite (add_zero L). reflexivity. Qed.
+
+(** The cash verdict over a list of rows is a known "yes". *)
+Definition CashYes (rs : list Row) : Prop := exists s, verdict cashOk rs = given s true.
+
+Lemma met_verdict : forall rs, Forall' Met rs -> CashYes rs.
+Proof.
+  induction rs as [|r rs IH]; intro h.
+  - exists definitional. reflexivity.
+  - destruct h as [[s e] rest]. destruct (IH rest) as [s' e'].
+    exists (meet s s'). cbn [verdict]. rewrite e, e'. reflexivity.
+Qed.
+
+Lemma verdict_met : forall rs, CashYes rs -> Forall' Met rs.
+Proof.
+  intros rs [u e]. apply (forall_map (fun r => Yes u (cashOk r))).
+  - intros r [s [eq _]]. exists s. exact eq.
+  - exact (verdict_yes cashOk rs u e).
+Qed.
+
+(** When the gap is given, the cash verdict is "yes" if and only if the gap
+    is at most zero. *)
+Lemma cash_yes_gap : forall n t p u g, worst (rowsFrom i t n p) = given u g ->
+  (CashYes (rowsFrom i t n p) -> le N g (zero N) = true) /\
+  (le N g (zero N) = true -> CashYes (rowsFrom i t n p)).
+Proof.
+  intros n t p u g e. split.
+  - intro y. apply (gap_least n t p u g (zero N) e (le_refl L (zero N))).
+    rewrite map_zero. exact (verdict_met _ y).
+  - intro h. apply met_verdict. pose proof (gap_upward n t p u g (zero N) e h) as m.
+    rewrite map_zero in m. exact m.
+Qed.
+
+(** A "yes" cash verdict shows that the gap is given and at most zero. *)
+Lemma cash_yes_given : forall n t p, CashYes (rowsFrom i t n p) ->
+  exists u g, worst (rowsFrom i t n p) = given u g /\ le N g (zero N) = true.
+Proof.
+  intros n t p y. destruct (met_gives_gap n t p (zero N)) as [u [g e]].
+  - rewrite map_zero. exact (verdict_met _ y).
+  - exists u, g. split; [exact e|]. exact (proj1 (cash_yes_gap n t p u g e) y).
+Qed.
+
 End Cash.
 
 End Model.

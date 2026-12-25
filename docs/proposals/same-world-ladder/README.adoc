@@ -48,15 +48,15 @@ world state to a percept (`see : W → P`).
   theorems
 | `lean SameWorld.lean`, Lean 4.37.1
 
-| `SameWorldCo.v`, `SameWorldBlind.v`, `SameWorldJoint.v`
-| Rocq transcriptions by hand (2026-12-25) of rungs A4, A7 and A8. Each
+| `SameWorldCo.v`, `SameWorldBlind.v`, `SameWorldJoint.v`, `SameWorldCommon.v`
+| Rocq transcriptions by hand (2026-12-25) of rungs A4, A7, A8 and A9. Each
   file copies the definitions it needs from `SameWorld.v`. `SameWorldCo.v`
   uses positive `CoInductive` types. `Print Assumptions` reports closed
   for the theorems of each file
 | `coqc <file>`, Coq 8.18.0
 
-| `SameWorldBlind.lean`, `SameWorldJoint.lean`
-| Lean 4 transcriptions by hand (2026-12-25) of rungs A7 and A8, no
+| `SameWorldBlind.lean`, `SameWorldJoint.lean`, `SameWorldCommon.lean`
+| Lean 4 transcriptions by hand (2026-12-25) of rungs A7, A8 and A9, no
   import. `#print axioms` reports no axioms for the theorems of each file
 | `lean <file>`, Lean 4.37.1
 
@@ -154,7 +154,7 @@ world state to a percept (`see : W → P`).
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
 * The only rechecks are the `.v` and `.lean` files in the table. They cover
-  Ladder A only: rungs A0 to A8 in Rocq, and the same without A4 in Lean.
+  Ladder A only: rungs A0 to A9 in Rocq, and the same without A4 in Lean.
   Lean 4 core has no coinductive types, so rung A4 has no Lean form.
   They used Coq 8.18.0 from an Ubuntu package and Lean
   4.37.1 from the elan stable channel, not a pinned toolchain. A model

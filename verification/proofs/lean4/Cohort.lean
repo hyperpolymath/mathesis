@@ -1046,6 +1046,29 @@ theorem gap_least_int (i : Inputs intNumber) (t n : Nat) (p : Val Z) {u : Status
     (m : Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g') p))) : zle g g' = true :=
   gap_least intLaws i t n p g' e z m
 
+/-! ### Uniqueness for the integer instance (Agda: Applied.IntUnique) -/
+
+theorem leq_antisym : ∀ a b, leq a b = true → leq b a = true → a = b
+  | 0,     0,     _, _ => rfl
+  | 0,     _ + 1, _, q => nomatch q
+  | _ + 1, 0,     p, _ => nomatch p
+  | a + 1, b + 1, p, q => congrArg Nat.succ (leq_antisym a b p q)
+
+theorem zle_antisym : ∀ i j, zle i j = true → zle j i = true → i = j
+  | pos m,    pos n,    p, q => congrArg pos (leq_antisym m n p q)
+  | pos _,    negsuc _, p, _ => nomatch p
+  | negsuc _, pos _,    _, q => nomatch q
+  | negsuc m, negsuc n, p, q => congrArg negsuc (leq_antisym m n q p)
+
+/-- APP-3, unique, for integer runs: every least amount is the gap. -/
+theorem gap_unique_int (i : Inputs intNumber) (t n : Nat) (p : Val Z) {u : Status} {g : Z} (g' : Z)
+    (e : worst (rowsFrom i t n p) = given u g) (z : zle (pos 0) g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g') p)))
+    (least : ∀ g'' : Z, zle (pos 0) g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g'') p)) → zle g' g'' = true) :
+    g = g' :=
+  gap_unique intLaws i zle_antisym t n p g' e z ok least
+
 /-! ## APP-3, a refutation: `Laws` does not make the gap unique
 
 Agda source: Applied/GapNotUnique.agda. `Laws` has no antisymmetry of ≤.

@@ -115,6 +115,12 @@ world state to a percept (`see : W → P`).
   rung A4 and the word experience of rung A2 are one type
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldJointKnown.agda`
+| Rung B10, a new number (2026-12-25): `jointly-injective`. The world
+  that two subjects know together, `W / ~₁₂`, sits inside `K₁ × K₂`.
+  Also `back₁`: equal classes in `W / ~` give `w ~ w′`
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldPushout.agda`
 | Rung B6, one reading of it (2026-12-25): the common world
   `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
@@ -125,7 +131,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All sixteen
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All seventeen
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.

@@ -52,6 +52,10 @@ world state to a percept (`see : W → P`).
   `funext≃`, `≡≃~`, `≡≡~ : (beh w ≡ beh w′) ≡ (w ~ w′)`
 | `agda --cubical --safe --double-check`
 
+| `SameWorldTransport.agda`
+| Rung B5, the computation rule (2026-12-25): `uaβ`, `≡≡~-computes`
+| `agda --cubical --safe --double-check`
+
 | `SameWorldCollapse.agda`
 | Rung B3 completed (2026-12-25): `elimProp` for the set quotient,
   `collapse-all` for every point of `W / ~`, `beh-injective`
@@ -70,7 +74,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All nine
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All ten
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
@@ -90,8 +94,8 @@ world state to a percept (`see : W → P`).
   equal worlds) have no statement and no file.
 * Rung B6 (pushout) is design only. No statement and no file exists, so
   nothing was attempted.
-* `ua` is the map from equivalences to paths only. No file proves that
-  transport along `ua e` computes to `e`, or that `ua` is an equivalence.
+* `ua` is the map from equivalences to paths, with its computation rule
+  `uaβ`. No file proves that `ua` is itself an equivalence.
 * `collapse` in rung B3 held for classes of states only. `collapse-all`
   in `SameWorldCollapse.agda` removes that limit. `Blind.no-collapse`
   shows that the statement is false for `W` without the quotient.

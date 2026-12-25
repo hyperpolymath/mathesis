@@ -42,9 +42,20 @@ world state to a percept (`see : W → P`).
   `greatest`, `weaker`, `no_leak`, `Gaslight.not_same`
 | `coqc SameWorld.v`, Coq 8.18.0
 
+| `SameWorld.lean`
+| Lean 4 transcription of `SameWorld.agda` by hand (2026-12-25), the same
+  rungs, no import. `#print axioms` reports no axioms for the same six
+  theorems
+| `lean SameWorld.lean`, Lean 4.37.1
+
 | `SameWorldBlind.agda`
 | Rung A7, a refutation (2026-12-25): `Blind.no-collapse`. In the world
   itself, `w ~ w′` does not give `w ≡ w′`
+| `agda --safe --without-K --cubical-compatible --double-check`
+
+| `SameWorldJoint.agda`
+| Rung A8 (2026-12-25): the paired view `see₁₂`; `split`, `join`,
+  `to-class`, `from-class`
 | `agda --safe --without-K --cubical-compatible --double-check`
 
 | `SameWorldUnivalence.agda`
@@ -74,15 +85,18 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All ten
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All eleven
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
-* No Lean recheck exists. The only Rocq recheck is `SameWorld.v`. It used
-  Coq 8.18.0 from an Ubuntu package, not a pinned toolchain. A
-  model (Claude) wrote it by reading the Agda; no tool checks that the statements
-  correspond. Equality is in `Prop` there and in `Set` in the Agda.
-  Rungs A4, A7 and all of Ladder B have no Rocq form.
+* The only rechecks are `SameWorld.v` and `SameWorld.lean`, both of
+  `SameWorld.agda`. They used Coq 8.18.0 from an Ubuntu package and Lean
+  4.37.1 from the elan stable channel, not a pinned toolchain. A model
+  (Claude) wrote them by reading the Agda; no tool checks that the
+  statements correspond. Equality is in `Prop` in both and in `Set` in
+  the Agda. In the Lean file `sim` is a `Prop`, and `R` and `approx`
+  range over `Sort u`. Rungs A4, A7, A8 and all of Ladder B have no
+  Rocq form and no Lean form.
 * `SameWorldCo.agda`, `Bridge.agda` and `SameWorldCubical.agda` need an
   explicit, separately reviewed proof profile (PROOF-POLICY section 2.1).
   No such profile exists.

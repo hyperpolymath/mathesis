@@ -7,3 +7,4 @@ verification/proofs/lean4|TokenLattice.lean|gated| S-1 token lattice Lean leg, r
 verification/proofs/lean4|TokenMonotone.lean|gated| S-2 positive evaluation is monotone, Lean leg, re-proved; core only; restates what it uses of TokenLattice (the gate builds no .olean to import); no axiom
 verification/proofs/lean4|TokenSeven.lean|gated| X-PF1 seven-value candidate Lean leg, re-proved; core only; restates what it uses of TokenLattice (the gate builds no .olean to import); no axiom
 verification/proofs/lean4|TokenFree.lean|gated| X-PF1 the middle four are the free lattice on two generators, Lean leg, re-proved; core only; restates what it uses of TokenSeven (the gate builds no .olean to import); no axiom
+verification/proofs/lean4|TokenAlgebra.lean|gated| S-1 packaged as a resource algebra, dioid and strict morphism, Lean leg, re-proved; core only; restates what it uses of TokenLattice (the gate builds no .olean to import); no axiom

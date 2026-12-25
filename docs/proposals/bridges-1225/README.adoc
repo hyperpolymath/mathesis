@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= Bridge candidates without a machine-checked proof: sketches of 2026-12-25
+:toc: preamble
+
+Status: *sketch, not admitted, ungraded*.
+Nothing here is a receipt, and nothing here changes a claim status, a bridge state or a grade.
+Mathesis derives status from the receipts of the home repositories and does not assert it.
+`docs/atlas/claims/bridges.jsonl` and every generated view are untouched.
+
+== Result in one paragraph
+
+`bridges.jsonl` has 5 records.
+1 of 5 (`resource-algebra-maxplus-tropical`) is `LEAN-CHECKED` in its home repository and is not treated here.
+4 of 5 are `BRIDGE-PENDING` with basis `read`: claimed, with no checked translation.
+*0 of those 4 is proved or refuted here.*
+Every one of the 4 relates two files in other repositories, and none of those files is in this checkout, so the bridge statement itself cannot be written here without inventing it.
+For 3 of the 4, a standard fact that the bridge record's own note relies on is proved in Agda as a supporting lemma.
+A supporting lemma is not the bridge.
+
+== Ranking
+
+No record in this repository cites a bridge id as a dependency: the direct dependants count is 0 for all 5.
+The ranking therefore uses a proxy, stated exactly so it can be recomputed:
+the number of records in `docs/atlas/claims/claims.jsonl` whose `repo` is an endpoint repository of the bridge and whose text matches the bridge's object pattern, plus the number of nodes in `docs/ultraplan/tree.jsonl` that name the bridge.
+The proxy is this folder's choice, not an estate metric.
+
+[cols="3,2,1,1,1,4",options="header"]
+|===
+| Bridge id | Pattern (endpoint repos) | Claims | Tree | Total | Outcome here
+
+| `echidna-echidnabot-receipt-warrant`
+| `Receipt\|RCP\|[Ww]arrant` (echidna, echidnabot)
+| 10 | 0 | 10
+| *Open.* Blocker: `meta-checker/src/Echidna/Receipt.agda` (echidna at 8cc3ac7) and `proofs/agda/ReceiptBoundary.agda` (echidnabot at 7a5b8c4) are not in this checkout, and the record says the two are not the same statement on their face, so there is no stated relation to prove. Supporting lemma proved: `WarrantNotFactive.agda`.
+
+| `choreographic-maxplus-tropical`
+| `MaxPlus\|[Tt]ropical` (choreographic-types, tropical-types)
+| 7 | 1 | 8
+| *Open.* Blocker: the MaxPlus rows of choreographic-types and `instance : CommSemiring Tropical` of tropical-types (Lean, `NOT-INVENTORIED`) are not in this checkout; a cross-prover Agda-to-Lean agreement cannot be checked from Agda alone. Supporting lemma proved: `MaxPlusSemiring.agda`.
+
+| `absolute-zero-ond-epistemic-blind`
+| `OND` (absolute-zero, epistemic-types)
+| 4 | 0 | 4
+| *Open, nothing proved.* Blocker: `proofs/agda/OND.agda` (absolute-zero at 00ae6fb) and `src/EpistemicTypes/Kripke/NullDisclosure.agda` (epistemic-types draft pull request 58 at fdc58cd) are not in this checkout, and no text in this repository states `is-OND`, the observation models, `Blind` or `ClassBlind`. No file was written: any definition here would be invented.
+
+| `squeakwell-r3-r9-merge-laws`
+| `EchoPartialSection\|Recovery\|squeakwell` (echo-types, verisimdb, squeakwell)
+| 0 | 2 | 2
+| *Open.* Blocker: `EchoPartialSection.agda` (echo-types) and `formal/Recovery.v` (verisimdb) are not in this checkout, so the two definitions of guarded fill and of the resolve-parametric merge are not compared; the "inflationary and not monotone" half is not touched at all. Supporting lemma proved: `MergeLawForms.agda`.
+|===
+
+For context, the one bridge that already has a checked proof, `resource-algebra-maxplus-tropical`, scores 14 + 1 = 15 on the same proxy.
+
+== What each file proves, and what it does not
+
+`MergeLawForms.agda`::
+For any binary operation `m` on any type: the function-equality forms of commutativity, associativity and idempotence give the pointwise forms with no axiom (`comm-fn→pt`, `assoc-fn→pt`, `idem-fn→pt`); the pointwise forms give the function-equality forms from function extensionality taken as an explicit hypothesis (`FromFunext`), never postulated.
+This is the encoding step the record's note names (pointwise in Agda, function equalities under funext in Rocq).
+The function-equality shapes are this sketch's reading, not the Rocq text.
+
+`MaxPlusSemiring.agda`::
+The max-plus algebra on `Nat` with a bottom element, in the shape the registry gives for MaxPlus (resource-algebra M-1: ⊕ = max, ⊗ = +, 𝟘 = bot, 𝟙 = val 0), satisfies the commutative semiring laws (`MaxPlus-commSemiring`), with both identities, both annihilation laws and both distributivity laws also stated separately, is idempotent (`⊕-idem`) and has 𝟘 ≢ 𝟙.
+The carrier and operations are restated from the registry's one-line statement, not from either endpoint; the law list is the usual commutative semiring signature and is not copied from the Lean class.
+
+`WarrantNotFactive.agda`::
+On a two-world frame that is not reflexive, the box modality is not factive (`not-factive`); an evidence former with a token for the empty claim has no unconditional reflection (`no-reflection`); the frame's warrant at a world with no successor is such an evidence former (`warrant-no-reflection`).
+The definitions are this sketch's reading of the two sentences in the record's note, not the endpoint statements.
+
+== Invocation that passed
+
+Agda 2.6.3 (Ubuntu package, `/usr/bin/agda`), run from this folder, each with exit status 0:
+
+----
+agda --double-check MergeLawForms.agda
+agda --double-check MaxPlusSemiring.agda
+agda --double-check WarrantNotFactive.agda
+----
+
+Each file starts with `{-# OPTIONS --safe --without-K --cubical-compatible #-}`.
+The import cone is `Agda.Builtin` and `Agda.Primitive` only.
+No postulate, no hole, no `TERMINATING` pragma.
+
+== What was NOT run
+
+* The pinned Guix shell (Agda 2.7.0.1) was not available. The files were checked with Agda 2.6.3 only, which is not the pinned checker.
+* `just check` was not run, and neither was any other repository gate.
+* No Rocq or Lean recheck. These sketches have no second or third prover, so they do not reach `PWG-3`: ungraded.
+* No endpoint file of any bridge was read or run: none is in this checkout.
+* No comparison tool was run between any two endpoint statements.
+* The files are not wired into `verification/proofs`, a MANIFEST or any gate.

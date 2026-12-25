@@ -13,3 +13,4 @@ verification/proofs/agda|Applied/Cash.agda|gated| applied shelf: APP-2 cash iden
 verification/proofs/agda|Applied/IntLaws.agda|gated| applied shelf: the integer instance is an ordered abelian group, so APP-2 and APP-3 apply to the examples
 verification/proofs/agda|TokenLattice.agda|gated| theory shelf: the token lattice, S-1 and ladder rows 2 and 12 (Agda.Builtin.Nat only; MinMax restated locally)
 verification/proofs/agda|TokenMonotone.agda|gated| theory shelf: S-2 positive evaluation is monotone, and the status half of row 7 (imports TokenLattice only)
+verification/proofs/agda|TokenSeven.agda|gated| theory shelf: the seven-value candidate of X-PF1 is a distributive lattice and maps strictly onto the chain, forgetting exactly two differences (imports TokenLattice only)

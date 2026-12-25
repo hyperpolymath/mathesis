@@ -67,12 +67,14 @@ is itself non-negative (`gap-nonneg`, `gap-is-least`), in Agda, Rocq and
 Lean. Refuted: `Laws` has no antisymmetry, so the least gap is not unique
 (`laws-without-antisymmetry`, `gap-not-unique`). Proved: it is unique when
 the order is antisymmetric (`gap-unique`), and the integer order is
-(`gap-unique-int`, Agda only). Open: the Rocq and Lean legs still owed are
-listed in PROOF-STATUS when earned; `Cohort.v` and `Cohort.lean` changed, so
-the receipt must be re-earned in the pinned shell before any grade is read
+(`gap-unique-int`). Each has its Agda, Rocq and Lean leg. Open:
+`Cohort.v` and `Cohort.lean` changed, so the receipt of APP-1 to APP-4 no
+longer names their digests and must be re-earned in the pinned shell before
+any grade is read; `just receipt-check` was not run (no standards checkout)
 |`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`),
 `Gap.agda`, `GapNotUnique.agda`, `GapUnique.agda`, `IntUnique.agda`; Rocq and
-Lean: `gap_sound`, `gap_least`, `gap_nonneg`, `gap_is_least`
+Lean: `gap_sound`, `gap_least`, `gap_nonneg`, `gap_is_least`, `gap_unique`,
+`laws_without_antisymmetry`, `gap_not_unique`, `gap_unique_int`
 
 |APP-4
 |Status never upgrades: the evidence status of an output is never stronger

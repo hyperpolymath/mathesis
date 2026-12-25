@@ -890,6 +890,60 @@ theorem met_gives_gap (t n : Nat) (p : Val N.R) (g' : N.R)
     ∃ u g, worst (rowsFrom i t n p) = given u g :=
   given_or_missing _ (fun e => gap_missing L i t n p e g' ok)
 
+/-! ### APP-2, the missing clause made exact (Applied.CashMissing)
+
+The closing cash of the last period is missing if and only if the previous
+balance is missing, or a receipt or a payment of some period is missing.
+Agda's `zip-split` is `zip_missing` above. -/
+
+omit L in
+theorem zip_missing_right {α β γ : Type} {f : α → β → γ} : ∀ x : Val α,
+    zipWith f x missing = missing
+  | missing   => rfl
+  | given _ _ => rfl
+
+omit L in
+/-- A row that lacks a receipt or a payment. -/
+def Lacks (r : Row N) : Prop := r.receipts = missing ∨ r.payments = missing
+
+omit L in
+theorem net_missing : ∀ rs : List (Row N), netSum rs = missing → Exists' Lacks rs
+  | [],      e => nomatch e
+  | r :: rs, e =>
+    match zip_missing (zipWith N.sub r.receipts r.payments) (netSum rs) e with
+    | Or.inl h => Or.inl (zip_missing r.receipts r.payments h)
+    | Or.inr h => Or.inr (net_missing rs h)
+
+omit L in
+theorem missing_net : ∀ rs : List (Row N), Exists' Lacks rs → netSum rs = missing
+  | [],      a => nomatch a
+  | r :: rs, Or.inl (Or.inl e) => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [e]; rfl
+  | r :: rs, Or.inl (Or.inr e) => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [e, zip_missing_right]; rfl
+  | r :: rs, Or.inr a => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [missing_net rs a, zip_missing_right]
+
+/-- APP-2, missing, only if: a missing last closing names its cause. -/
+theorem closing_missing (t n : Nat) (p : Val N.R)
+    (e : lastClosing p (rowsFrom i t n p) = missing) :
+    p = missing ∨ Exists' Lacks (rowsFrom i t n p) :=
+  match zip_missing p (netSum (rowsFrom i t n p)) ((cash_identity L i t n p).symm.trans e) with
+  | Or.inl h => Or.inl h
+  | Or.inr h => Or.inr (net_missing _ h)
+
+/-- APP-2, missing, if: each cause makes the last closing missing. -/
+theorem missing_closing (t n : Nat) (p : Val N.R)
+    (c : p = missing ∨ Exists' Lacks (rowsFrom i t n p)) :
+    lastClosing p (rowsFrom i t n p) = missing :=
+  (cash_identity L i t n p).trans
+    (match c with
+    | Or.inl h => congrArg (fun v => zipWith N.add v (netSum (rowsFrom i t n p))) h
+    | Or.inr a => (congrArg (zipWith N.add p) (missing_net _ a)).trans (zip_missing_right p))
+
 end Cash
 
 

@@ -734,6 +734,34 @@ Proof.
     rewrite <- hg. exact (max_least d m g' head tail).
 Qed.
 
+(** The worst shortfall of any list of rows is non-negative: the fold starts
+    at zero and only takes maxima. *)
+Lemma worst_nonneg : forall rs u g, worst rs = given u g -> le N (zero N) g = true.
+Proof.
+  induction rs as [|r rs IH]; cbn [worst]; intros u g e.
+  - injection e as _ hg. rewrite <- hg. exact (le_refl L (zero N)).
+  - destruct (zipWith_given _ _ _ _ _ e) as [[s [d [eqd _]]] [w [m [eqm _]]]].
+    rewrite eqd, eqm in e. simpl in e. injection e as _ hg.
+    apply (le_trans L (zero N) m g (IH w m eqm)). rewrite <- hg. apply max_right.
+Qed.
+
+(** APP-3, non-negative: the gap is itself a non-negative amount. *)
+Lemma gap_nonneg : forall n t p u g, worst (rowsFrom i t n p) = given u g -> le N (zero N) g = true.
+Proof. intros n t p u g e. exact (worst_nonneg (rowsFrom i t n p) u g e). Qed.
+
+(** APP-3 as one statement: the gap is non-negative, adding it meets every
+    floor, and it is below every non-negative amount that does. *)
+Lemma gap_is_least : forall n t p u g, worst (rowsFrom i t n p) = given u g ->
+  le N (zero N) g = true /\
+  Forall' Met (rowsFrom i t n (vmap (fun x => add N x g) p)) /\
+  (forall g', le N (zero N) g' = true ->
+    Forall' Met (rowsFrom i t n (vmap (fun x => add N x g') p)) -> le N g g' = true).
+Proof.
+  intros n t p u g e. split; [exact (gap_nonneg n t p u g e)|].
+  split; [exact (gap_sound n t p u g e)|].
+  intros g' z ok. exact (gap_least n t p u g g' e z ok).
+Qed.
+
 End Cash.
 
 End Model.

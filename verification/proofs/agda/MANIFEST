@@ -15,3 +15,4 @@ verification/proofs/agda|TokenLattice.agda|gated| theory shelf: the token lattic
 verification/proofs/agda|TokenMonotone.agda|gated| theory shelf: S-2 positive evaluation is monotone, and the status half of row 7 (imports TokenLattice only)
 verification/proofs/agda|TokenSeven.agda|gated| theory shelf: the seven-value candidate of X-PF1 is a distributive lattice and maps strictly onto the chain, forgetting exactly two differences (imports TokenLattice only)
 verification/proofs/agda|TokenFree.agda|gated| theory shelf: the middle four of X-PF1 are the free lattice on two generators (universal property); the seven are not the free bounded distributive lattice (imports TokenSeven, TokenLattice)
+verification/proofs/agda|TokenAlgebra.agda|gated| theory shelf: S-1 packaged, the tokens are an annihilating dioid resource algebra and grade is a strict morphism (local records; the kernel is not imported)

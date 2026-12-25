@@ -5,6 +5,11 @@
 Status: *proposed, not adopted* (2026-12-25). This proposal asks for a decision
 before anything is built. It changes no gate, script, schema or catalogue row.
 
+*One decision is made.* On 2026-12-25 the owner chose how Mathesis notices: by
+polling first (arm B), then by the home repository publishing its own row
+(arm D). The other four decisions are open. E1 and E2 were run the same day;
+the section "Results of E1 and E2" reports them. Nothing is built.
+
 The owner asked for it on 2026-12-25: a merge to the main branch of a home
 repository should lead to a refresh of that repository's census row, so that
 the atlas does not lag. The request came from work in `hyperpolymath/jtv-lang`,
@@ -221,6 +226,131 @@ E6 — Standing down::
 Open a census pull request by hand while the job runs. The job must not open
 or update its own.
 
+== Results of E1 and E2
+
+Run on 2026-12-25 against `rows.jsonl` at `8c071d0`, from one cloud machine.
+Nothing was committed: the refreshes ran on scratch copies.
+
+=== E1 — The whole census
+
+The head of each of the 251 censused repositories was read with
+`git ls-remote`, eight at a time. It took 14 seconds.
+
+[cols="3,1",options="header"]
+|===
+| Result | Rows
+
+| Head equals the row's commit
+| 3
+
+| Head differs from the row's commit
+| 224
+
+| Could not be read without a credential
+| 24
+
+| *Total*
+| *251*
+|===
+
+The 24 are all listed as public in `repos.jsonl`. So each is now private,
+renamed or deleted, and the frame is stale for them. Under ruling D-2 a
+private repository gets no row. A poll must report such a row and leave the
+decision to a frame refresh.
+
+=== E2 — The cost of a full catch-up
+
+`update-rows` was run once for each of the 224 rows that were behind, on four
+scratch worktrees at a time.
+
+[cols="3,1",options="header"]
+|===
+| Measure | Value
+
+| Refreshed
+| 223
+
+| Refused by `build-rows`
+| 1
+
+| Time, added over all repositories
+| 69.7 min
+
+| Time on the clock, four at a time
+| 20 min 40 s
+
+| Per repository: median, 90th percentile, longest
+| 8 s, 30 s, 500 s
+|===
+
+The one refusal is `hyperpolymath/echidna`. Its deed declares a proof scope,
+and the run named no deed reader (`MATHESIS_STANDARDS` was not set). It was
+not retried with one.
+
+Of the 223 refreshed rows:
+
+[cols="3,1",options="header"]
+|===
+| Change | Rows
+
+| A count, a prover list or another fact changed
+| 53
+
+| Only the commit and the date changed
+| 170
+|===
+
+The fields that changed, by number of rows: `declarations` 47, `own_files` 40,
+`provers` 40, `policy` 15, `fixture_files` 13, `axioms` 6, `holes` 6,
+`status_doc` 4, `class` 3, `unsafe` 2. A row can change in more than one.
+
+The largest changes in declarations:
+
+[cols="2,2,4",options="header"]
+|===
+| Repository | Declarations | Provers, before and after
+
+| `iseriser`
+| 254 to 1,542
+| idris2 18; idris2 248
+
+| `mathesis`
+| 51 to 571
+| agda 2, lean 3, rocq 1; agda 14, lean 3, rocq 2
+
+| `atoma`
+| 128 to 572
+| agda 4, idris2 4, smt-atp 16; agda 15, lean 5, rocq 13, idris2 6, tla 2,
+  smt-atp 16
+
+| `proven`
+| 11,166 to 11,589
+| agda, rocq newly present; idris2 906 to 948
+
+| `affinescript`
+| 568 to 927
+| agda 23 to 30
+
+| `metadatastician/standards`
+| 66 to 305
+| idris2 3; agda 21, idris2 5, spark 2, other 1
+|===
+
+=== What the results say
+
+* The lag is general: 224 of the 227 rows that could be read are behind, and
+  at least 53 of them are wrong in fact. The sample of 13 gave 12 and 4.
+* A full catch-up is about 70 minutes of work, not the two hours estimated,
+  and two repositories (`proven` and `proven-servers`) take about 17 of those
+  minutes.
+* Under the rule "every move", the first refresh changes 223 rows. Under
+  "facts only" it changes 53. That is the size of the first rolling pull
+  request under each rule.
+* A poll costs 14 seconds. The period can be short without cost.
+* Mathesis's own row is among the most out of date.
+* Not measured: the rate of change from day to day (E3), limits on GitHub
+  Actions (E4), refusals (E5) and standing down (E6).
+
 == What this does not do
 
 * It does not check a proof, read a receipt or derive a grade. The claims
@@ -246,8 +376,10 @@ or update its own.
 
 == Decisions needed
 
-. How Mathesis notices: A, B, C or D. This proposal recommends B first, then D.
+. How Mathesis notices: A, B, C or D. *Decided, 2026-12-25: B first, then D.*
 . What counts as moved: every move, or facts only.
 . Who merges the rolling pull request: the owner, or the gate.
 . Where the schedule lives: Mathesis, or MPSCI.
-. Whether to run E1 to E6 first. E1 and E2 need no decision above.
+. Whether to run E3 to E6 before building. E1 and E2 are done.
+. What to do with the 24 rows whose repository can no longer be read. A frame
+  refresh would settle each; it is not part of this proposal.

@@ -27,18 +27,14 @@ open import Agda.Builtin.Nat using (Nat; zero; suc) renaming (_-_ to _∸_)
 open import Agda.Builtin.Sigma using (Σ; _,_)
 open import Applied.Cohort
 open import Applied.Status using (T; tt; ⊥; _×_; subst)
-open import Applied.Missing using (All; All-map)
+open import Applied.Missing using (All; All-map; _⊎_; inj₁; inj₂)
 open import Applied.Cash using (Laws; module Proofs)
-
-data _⊎_ (A B : Set) : Set where
-  inl : A → A ⊎ B
-  inr : B → A ⊎ B
 
 -- A combined value is missing only when one of its two parts is.
 zip-missing : ∀ {A B C : Set} {f : A → B → C} (x : Val A) (y : Val B) →
   zipWith f x y ≡ missing → (x ≡ missing) ⊎ (y ≡ missing)
-zip-missing missing     y           _  = inl refl
-zip-missing (given s a) missing     _  = inr refl
+zip-missing missing     y           _  = inj₁ refl
+zip-missing (given s a) missing     _  = inj₂ refl
 zip-missing (given s a) (given t b) ()
 
 -- A value is missing or given.
@@ -90,9 +86,9 @@ module ExactProofs (N : Number) (L : Laws N) where
     gap-missing t zero    p g′ () _
     gap-missing t (suc n) p g′ eq ((s′ , ok) , rest)
       with zip-missing (Row.shortfall (rowAt t p)) (worst (rowsFrom (suc t) n (Row.closing (rowAt t p)))) eq
-    ... | inl e = short-missing (scaled (at (t ∸ 1) floor)) (Row.closing (rowAt t p)) g′ e
+    ... | inj₁ e = short-missing (scaled (at (t ∸ 1) floor)) (Row.closing (rowAt t p)) g′ e
                     (subst (λ c → zipWith _≤ᵇ_ (scaled (at (t ∸ 1) floor)) c ≡ given s′ true) (shifted-closing i t p g′) ok)
-    ... | inr e = gap-missing (suc t) n (Row.closing (rowAt t p)) g′ e
+    ... | inj₂ e = gap-missing (suc t) n (Row.closing (rowAt t p)) g′ e
                     (subst (λ q → All (Met i) (rowsFrom (suc t) n q)) (shifted-closing i t p g′) rest)
 
     -- So an amount that meets every floor shows that the gap is given.

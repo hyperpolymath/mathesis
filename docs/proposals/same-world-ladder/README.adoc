@@ -99,6 +99,17 @@ world state to a percept (`see : W → P`).
   The known world `W / ~` embeds in the final coalgebra of experiences
 | `agda --cubical --safe --guardedness --double-check`
 
+| `SameWorldImage.agda`
+| Rung B8, a new number (2026-12-25): `Known≃Im`, `Known≡Im`. The known
+  world `W / ~` is the image of the experience map
+| `agda --cubical --safe --guardedness --double-check`
+
+| `SameWorldWords.agda`
+| Rung B9, a new number (2026-12-25): `Beh≃Words`,
+  `Beh≡Words : Beh In P ≡ (List In → P)`. The coinductive experience of
+  rung A4 and the word experience of rung A2 are one type
+| `agda --cubical --safe --guardedness --double-check`
+
 | `SameWorldPushout.agda`
 | Rung B6, one reading of it (2026-12-25): the common world
   `C = W / (~₁ or ~₂)` is the pushout in sets of `K₁ ← W → K₂`
@@ -109,7 +120,7 @@ world state to a percept (`see : W → P`).
 
 == What is not established
 
-* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All thirteen
+* The runs used Agda 2.6.3 from an Ubuntu package, on 2026-11-21. All fifteen
   Agda files were run again on 2026-12-25 with the same version
   (`agda --double-check`, exit 0). The pinned
   Guix shell has Agda 2.7.0.1. No run used the pinned shell.
@@ -124,7 +135,8 @@ world state to a percept (`see : W → P`).
   `R` and `approx` range over `Sort u`. Ladder B has no Rocq form and no
   Lean form: Rocq and Lean 4 are not cubical, so its statements about
   paths and higher inductive types do not carry over as they stand.
-* `SameWorldCo.agda`, `Bridge.agda` and `SameWorldCubical.agda` need an
+* `SameWorldCo.agda`, `Bridge.agda`, `SameWorldCubical.agda` and every
+  file added on 2026-12-25 that uses `--cubical` or `--guardedness` need an
   explicit, separately reviewed proof profile (PROOF-POLICY section 2.1).
   No such profile exists.
 * Full Cubical Agda supplies postulates in `Agda.Primitive.Cubical`. A

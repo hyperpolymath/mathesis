@@ -816,6 +816,19 @@ theorem gap_is_least (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
         Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) → N.le g g' = true :=
   ⟨gap_nonneg L i t n p e, gap_sound L i t n p e, fun g' z ok => gap_least L i t n p g' e z ok⟩
 
+/-- APP-3, unique: when ≤ is antisymmetric, the gap is the only amount that
+    satisfies the statement of `gap_is_least`. `Laws` alone does not give
+    this: see `gap_not_unique` below. -/
+theorem gap_unique (antisym : ∀ a b : N.R, N.le a b = true → N.le b a = true → a = b)
+    (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)))
+    (least : ∀ g'' : N.R, N.le N.zero g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g'') p)) → N.le g' g'' = true) :
+    g = g' :=
+  antisym g g' (gap_least L i t n p g' e z ok)
+    (least g (gap_nonneg L i t n p e) (gap_sound L i t n p e))
+
 end Cash
 
 
@@ -1032,5 +1045,91 @@ theorem gap_least_int (i : Inputs intNumber) (t n : Nat) (p : Val Z) {u : Status
     (e : worst (rowsFrom i t n p) = given u g) (z : zle (pos 0) g' = true)
     (m : Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g') p))) : zle g g' = true :=
   gap_least intLaws i t n p g' e z m
+
+/-! ## APP-3, a refutation: `Laws` does not make the gap unique
+
+Agda source: Applied/GapNotUnique.agda. `Laws` has no antisymmetry of ≤.
+The countermodel is the two-element group with every pair related. -/
+
+def bxor : Bool → Bool → Bool
+  | false, b     => b
+  | true,  false => true
+  | true,  true  => false
+
+def band : Bool → Bool → Bool
+  | true,  b => b
+  | false, _ => false
+
+def flatNumber : Number :=
+  { R := Bool, zero := false, add := bxor, sub := bxor, mul := band,
+    le := fun _ _ => true, fromNat := fun _ => false }
+
+theorem bxor_assoc : ∀ a b c, bxor (bxor a b) c = bxor a (bxor b c)
+  | false, _,     _     => rfl
+  | true,  false, _     => rfl
+  | true,  true,  false => rfl
+  | true,  true,  true  => rfl
+
+theorem bxor_comm : ∀ a b, bxor a b = bxor b a
+  | false, false => rfl
+  | false, true  => rfl
+  | true,  false => rfl
+  | true,  true  => rfl
+
+theorem bxor_false : ∀ a, bxor a false = a
+  | false => rfl
+  | true  => rfl
+
+theorem bxor_self : ∀ a, bxor a a = false
+  | false => rfl
+  | true  => rfl
+
+def flatLaws : Laws flatNumber :=
+  { neg       := fun a => a
+    add_assoc := bxor_assoc
+    add_comm  := bxor_comm
+    add_zero  := bxor_false
+    add_neg   := bxor_self
+    sub_def   := fun _ _ => rfl
+    le_refl   := fun _ => rfl
+    le_trans  := fun _ _ _ _ _ => rfl
+    le_total  := fun _ _ _ => rfl
+    le_add    := fun _ _ _ _ => rfl }
+
+theorem true_ne_false : true ≠ false := fun h => nomatch h
+
+/-- Antisymmetry does not follow from `Laws`. -/
+theorem laws_without_antisymmetry :
+    ¬ (∀ a b : Bool, flatNumber.le a b = true → flatNumber.le b a = true → a = b) :=
+  fun h => true_ne_false (h true false rfl rfl)
+
+/-- g is a least element of the non-negative amounts that meet every floor:
+    the statement of `gap_is_least`, named, in the countermodel. -/
+def FlatLeast (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) (g : Bool) : Prop :=
+  flatNumber.le flatNumber.zero g = true ∧
+    Forall Met (rowsFrom i t n (Val.map (fun x => flatNumber.add x g) p)) ∧
+    ∀ g' : Bool, flatNumber.le flatNumber.zero g' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => flatNumber.add x g') p)) →
+        flatNumber.le g g' = true
+
+/-- The gap of the model is one such element. -/
+theorem gap_least_here (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) : FlatLeast i t n p g :=
+  gap_is_least flatLaws i t n p e
+
+/-- So is every other amount. -/
+theorem every_amount_least (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) (g' : Bool) : FlatLeast i t n p g' :=
+  ⟨rfl,
+   meets_floor flatLaws i t n p g'
+     (forall_map (fun _ ⟨s, d, eq, _⟩ => ⟨s, d, eq, rfl⟩) (rowsFrom i t n p)
+       (worst_bounds flatLaws (rowsFrom i t n p) e)),
+   fun _ _ _ => rfl⟩
+
+/-- Two distinct amounts are both least. -/
+theorem gap_not_unique (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    FlatLeast i t n p true ∧ FlatLeast i t n p false ∧ true ≠ false :=
+  ⟨every_amount_least i t n p e true, every_amount_least i t n p e false, true_ne_false⟩
 
 end Applied

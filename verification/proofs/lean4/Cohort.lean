@@ -786,6 +786,225 @@ theorem gap_least : ∀ (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N
       rw [← hg]
       exact max_least d m g' head tail
 
+/-- The worst shortfall of any list of rows is non-negative: the fold starts
+    at zero and only takes maxima. -/
+theorem worst_nonneg : ∀ (rs : List (Row N)) {u : Status} {g : N.R},
+    worst rs = given u g → N.le N.zero g = true
+  | [],      _, _, e => by
+      injection e with _ hg
+      rw [← hg]; exact L.le_refl N.zero
+  | r :: rs, _, g, e =>
+    match zipWith_given e with
+    | ⟨⟨_, d, eqd, _⟩, ⟨_, m, eqm, _⟩⟩ => by
+      have e' : zipWith (nmax N) r.shortfall (worst rs) = given _ g := e
+      rw [eqd, eqm] at e'
+      injection e' with _ hg
+      exact L.le_trans N.zero m g (worst_nonneg rs eqm) (by rw [← hg]; exact max_right L d m)
+
+/-- APP-3, non-negative: the gap is itself a non-negative amount. -/
+theorem gap_nonneg (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) : N.le N.zero g = true :=
+  worst_nonneg L _ e
+
+/-- APP-3 as one statement: the gap is non-negative, adding it meets every
+    floor, and it is below every non-negative amount that does. -/
+theorem gap_is_least (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    N.le N.zero g = true ∧
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g) p)) ∧
+      ∀ g' : N.R, N.le N.zero g' = true →
+        Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) → N.le g g' = true :=
+  ⟨gap_nonneg L i t n p e, gap_sound L i t n p e, fun g' z ok => gap_least L i t n p g' e z ok⟩
+
+/-- APP-3, unique: when ≤ is antisymmetric, the gap is the only amount that
+    satisfies the statement of `gap_is_least`. `Laws` alone does not give
+    this: see `gap_not_unique` below. -/
+theorem gap_unique (antisym : ∀ a b : N.R, N.le a b = true → N.le b a = true → a = b)
+    (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)))
+    (least : ∀ g'' : N.R, N.le N.zero g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g'') p)) → N.le g' g'' = true) :
+    g = g' :=
+  antisym g g' (gap_least L i t n p g' e z ok)
+    (least g (gap_nonneg L i t n p e) (gap_sound L i t n p e))
+
+/-- APP-3, unique up to the order: without antisymmetry, any amount that
+    satisfies the statement of `gap_is_least` is below the gap and above it. -/
+theorem gap_unique_up_to_order
+    (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)))
+    (least : ∀ g'' : N.R, N.le N.zero g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g'') p)) → N.le g' g'' = true) :
+    N.le g g' = true ∧ N.le g' g = true :=
+  ⟨gap_least L i t n p g' e z ok,
+    least g (gap_nonneg L i t n p e) (gap_sound L i t n p e)⟩
+
+omit L in
+/-- A combined value is missing only when one of its two parts is. -/
+theorem zip_missing {α β γ : Type} {f : α → β → γ} : ∀ (x : Val α) (y : Val β),
+    zipWith f x y = missing → x = missing ∨ y = missing
+  | missing,   _,         _ => Or.inl rfl
+  | given _ _, missing,   _ => Or.inr rfl
+  | given _ _, given _ _, e => nomatch e
+
+omit L in
+/-- A value that is not missing is given. -/
+theorem given_or_missing {α : Type} : ∀ v : Val α, ¬ v = missing → ∃ u a, v = given u a
+  | missing,   no => absurd rfl no
+  | given u a, _  => ⟨u, a, rfl⟩
+
+omit L in
+/-- A missing shortfall leaves the floor test missing, whatever is added. -/
+theorem short_missing : ∀ (F C : Val N.R) (g : N.R) {s' : Status},
+    zipWith N.sub F C = missing →
+      ¬ zipWith N.le F (Val.map (fun x => N.add x g) C) = given s' true
+  | missing,   _,         _, _, _, ok => nomatch ok
+  | given _ _, missing,   _, _, _, ok => nomatch ok
+  | given _ _, given _ _, _, _, e, _  => nomatch e
+
+/-- APP-3, upward: every amount at or above the gap meets every floor. -/
+theorem gap_upward (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (le : N.le g g' = true) :
+    Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) :=
+  meets_floor L i t n p g'
+    (forall_map (fun _ ⟨s, d, eq, b⟩ => ⟨s, d, eq, L.le_trans d g g' b le⟩) _
+      (worst_bounds L _ e))
+
+/-- APP-3, exact: a non-negative amount meets every floor if and only if it
+    is at or above the gap. -/
+theorem gap_exact (t n : Nat) (p : Val N.R) {u : Status} {g : N.R} (g' : N.R)
+    (e : worst (rowsFrom i t n p) = given u g) (z : N.le N.zero g' = true) :
+    (Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p)) → N.le g g' = true) ∧
+      (N.le g g' = true → Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))) :=
+  ⟨fun ok => gap_least L i t n p g' e z ok, fun le => gap_upward L i t n p g' e le⟩
+
+/-- APP-3, missing: when the gap is missing, no amount meets every floor. -/
+theorem gap_missing : ∀ (t n : Nat) (p : Val N.R),
+    worst (rowsFrom i t n p) = missing →
+      ∀ g' : N.R, ¬ Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))
+  | _, 0,     _, e, _,  _ => nomatch e
+  | t, n + 1, p, e, g', ⟨⟨s', ok⟩, rest⟩ => by
+    have ok' : zipWith N.le (scaled i (at' (monus t 1) i.floor))
+        (Val.map (fun x => N.add x g') (rowAt i t p).closing) = given s' true := by
+      rw [← shifted_closing L i t p g']; exact ok
+    have rest' : Forall Met (rowsFrom i (t + 1) n (Val.map (fun x => N.add x g') (rowAt i t p).closing)) := by
+      rw [← shifted_closing L i t p g']; exact rest
+    exact match zip_missing (rowAt i t p).shortfall
+        (worst (rowsFrom i (t + 1) n (rowAt i t p).closing)) e with
+      | Or.inl h => short_missing (scaled i (at' (monus t 1) i.floor)) (rowAt i t p).closing g' h ok'
+      | Or.inr h => gap_missing (t + 1) n (rowAt i t p).closing h g' rest'
+
+/-- So an amount that meets every floor shows that the gap is given. -/
+theorem met_gives_gap (t n : Nat) (p : Val N.R) (g' : N.R)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => N.add x g') p))) :
+    ∃ u g, worst (rowsFrom i t n p) = given u g :=
+  given_or_missing _ (fun e => gap_missing L i t n p e g' ok)
+
+/-! ### APP-2, the missing clause made exact (Applied.CashMissing)
+
+The closing cash of the last period is missing if and only if the previous
+balance is missing, or a receipt or a payment of some period is missing.
+Agda's `zip-split` is `zip_missing` above. -/
+
+omit L in
+theorem zip_missing_right {α β γ : Type} {f : α → β → γ} : ∀ x : Val α,
+    zipWith f x missing = missing
+  | missing   => rfl
+  | given _ _ => rfl
+
+omit L in
+/-- A row that lacks a receipt or a payment. -/
+def Lacks (r : Row N) : Prop := r.receipts = missing ∨ r.payments = missing
+
+omit L in
+theorem net_missing : ∀ rs : List (Row N), netSum rs = missing → Exists' Lacks rs
+  | [],      e => nomatch e
+  | r :: rs, e =>
+    match zip_missing (zipWith N.sub r.receipts r.payments) (netSum rs) e with
+    | Or.inl h => Or.inl (zip_missing r.receipts r.payments h)
+    | Or.inr h => Or.inr (net_missing rs h)
+
+omit L in
+theorem missing_net : ∀ rs : List (Row N), Exists' Lacks rs → netSum rs = missing
+  | [],      a => nomatch a
+  | r :: rs, Or.inl (Or.inl e) => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [e]; rfl
+  | r :: rs, Or.inl (Or.inr e) => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [e, zip_missing_right]; rfl
+  | r :: rs, Or.inr a => by
+      show zipWith N.add (zipWith N.sub r.receipts r.payments) (netSum rs) = missing
+      rw [missing_net rs a, zip_missing_right]
+
+/-- APP-2, missing, only if: a missing last closing names its cause. -/
+theorem closing_missing (t n : Nat) (p : Val N.R)
+    (e : lastClosing p (rowsFrom i t n p) = missing) :
+    p = missing ∨ Exists' Lacks (rowsFrom i t n p) :=
+  match zip_missing p (netSum (rowsFrom i t n p)) ((cash_identity L i t n p).symm.trans e) with
+  | Or.inl h => Or.inl h
+  | Or.inr h => Or.inr (net_missing _ h)
+
+/-- APP-2, missing, if: each cause makes the last closing missing. -/
+theorem missing_closing (t n : Nat) (p : Val N.R)
+    (c : p = missing ∨ Exists' Lacks (rowsFrom i t n p)) :
+    lastClosing p (rowsFrom i t n p) = missing :=
+  (cash_identity L i t n p).trans
+    (match c with
+    | Or.inl h => congrArg (fun v => zipWith N.add v (netSum (rowsFrom i t n p))) h
+    | Or.inr a => (congrArg (zipWith N.add p) (missing_net _ a)).trans (zip_missing_right p))
+
+/-! ### APP-1 meets APP-3: the cash verdict and the gap agree
+(Applied.GapVerdict) -/
+
+/-- Adding zero changes nothing. -/
+theorem map_zero : ∀ p : Val N.R, Val.map (fun x => N.add x N.zero) p = p
+  | missing   => rfl
+  | given s a => congrArg (given s) (L.add_zero a)
+
+omit L in
+/-- The cash verdict over a list of rows is a known "yes". -/
+def CashYes (rs : List (Row N)) : Prop := ∃ s, verdict Row.cashOk rs = given s true
+
+omit L in
+theorem met_verdict : ∀ rs : List (Row N), Forall Met rs → CashYes rs
+  | [],      _              => ⟨definitional, rfl⟩
+  | r :: rs, ⟨⟨s, e⟩, rest⟩ =>
+    match met_verdict rs rest with
+    | ⟨s', e'⟩ => ⟨meet s s', by
+        show kand r.cashOk (verdict Row.cashOk rs) = given (meet s s') true
+        rw [e, e']; rfl⟩
+
+omit L in
+theorem verdict_met (rs : List (Row N)) : CashYes rs → Forall Met rs
+  | ⟨_, e⟩ => forall_map (fun _ ⟨s, eq, _⟩ => ⟨s, eq⟩) rs (verdict_yes Row.cashOk rs e)
+
+/-- A "yes" cash verdict, read as: adding zero meets every floor. -/
+theorem yes_met_zero (t n : Nat) (p : Val N.R) (y : CashYes (rowsFrom i t n p)) :
+    Forall Met (rowsFrom i t n (Val.map (fun x => N.add x N.zero) p)) := by
+  rw [map_zero L p]
+  exact verdict_met _ y
+
+/-- When the gap is given, the cash verdict is "yes" if and only if the gap
+    is at most zero. -/
+theorem cash_yes_gap (t n : Nat) (p : Val N.R) {u : Status} {g : N.R}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    (CashYes (rowsFrom i t n p) → N.le g N.zero = true) ∧
+      (N.le g N.zero = true → CashYes (rowsFrom i t n p)) :=
+  ⟨fun y => gap_least L i t n p N.zero e (L.le_refl N.zero) (yes_met_zero L i t n p y),
+   fun le => met_verdict _ (by
+     have m := gap_upward L i t n p N.zero e le
+     rw [map_zero L p] at m
+     exact m)⟩
+
+/-- A "yes" cash verdict shows that the gap is given and at most zero. -/
+theorem cash_yes_given (t n : Nat) (p : Val N.R) (y : CashYes (rowsFrom i t n p)) :
+    ∃ u g, worst (rowsFrom i t n p) = given u g ∧ N.le g N.zero = true :=
+  match met_gives_gap L i t n p N.zero (yes_met_zero L i t n p y) with
+  | ⟨u, g, e⟩ => ⟨u, g, e, (cash_yes_gap L i t n p e).1 y⟩
+
 end Cash
 
 
@@ -1002,5 +1221,114 @@ theorem gap_least_int (i : Inputs intNumber) (t n : Nat) (p : Val Z) {u : Status
     (e : worst (rowsFrom i t n p) = given u g) (z : zle (pos 0) g' = true)
     (m : Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g') p))) : zle g g' = true :=
   gap_least intLaws i t n p g' e z m
+
+/-! ### Uniqueness for the integer instance (Agda: Applied.IntUnique) -/
+
+theorem leq_antisym : ∀ a b, leq a b = true → leq b a = true → a = b
+  | 0,     0,     _, _ => rfl
+  | 0,     _ + 1, _, q => nomatch q
+  | _ + 1, 0,     p, _ => nomatch p
+  | a + 1, b + 1, p, q => congrArg Nat.succ (leq_antisym a b p q)
+
+theorem zle_antisym : ∀ i j, zle i j = true → zle j i = true → i = j
+  | pos m,    pos n,    p, q => congrArg pos (leq_antisym m n p q)
+  | pos _,    negsuc _, p, _ => nomatch p
+  | negsuc _, pos _,    _, q => nomatch q
+  | negsuc m, negsuc n, p, q => congrArg negsuc (leq_antisym m n q p)
+
+/-- APP-3, unique, for integer runs: every least amount is the gap. -/
+theorem gap_unique_int (i : Inputs intNumber) (t n : Nat) (p : Val Z) {u : Status} {g : Z} (g' : Z)
+    (e : worst (rowsFrom i t n p) = given u g) (z : zle (pos 0) g' = true)
+    (ok : Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g') p)))
+    (least : ∀ g'' : Z, zle (pos 0) g'' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => zadd x g'') p)) → zle g' g'' = true) :
+    g = g' :=
+  gap_unique intLaws i zle_antisym t n p g' e z ok least
+
+/-! ## APP-3, a refutation: `Laws` does not make the gap unique
+
+Agda source: Applied/GapNotUnique.agda. `Laws` has no antisymmetry of ≤.
+The countermodel is the two-element group with every pair related. -/
+
+def bxor : Bool → Bool → Bool
+  | false, b     => b
+  | true,  false => true
+  | true,  true  => false
+
+def band : Bool → Bool → Bool
+  | true,  b => b
+  | false, _ => false
+
+def flatNumber : Number :=
+  { R := Bool, zero := false, add := bxor, sub := bxor, mul := band,
+    le := fun _ _ => true, fromNat := fun _ => false }
+
+theorem bxor_assoc : ∀ a b c, bxor (bxor a b) c = bxor a (bxor b c)
+  | false, _,     _     => rfl
+  | true,  false, _     => rfl
+  | true,  true,  false => rfl
+  | true,  true,  true  => rfl
+
+theorem bxor_comm : ∀ a b, bxor a b = bxor b a
+  | false, false => rfl
+  | false, true  => rfl
+  | true,  false => rfl
+  | true,  true  => rfl
+
+theorem bxor_false : ∀ a, bxor a false = a
+  | false => rfl
+  | true  => rfl
+
+theorem bxor_self : ∀ a, bxor a a = false
+  | false => rfl
+  | true  => rfl
+
+def flatLaws : Laws flatNumber :=
+  { neg       := fun a => a
+    add_assoc := bxor_assoc
+    add_comm  := bxor_comm
+    add_zero  := bxor_false
+    add_neg   := bxor_self
+    sub_def   := fun _ _ => rfl
+    le_refl   := fun _ => rfl
+    le_trans  := fun _ _ _ _ _ => rfl
+    le_total  := fun _ _ _ => rfl
+    le_add    := fun _ _ _ _ => rfl }
+
+theorem true_ne_false : true ≠ false := fun h => nomatch h
+
+/-- Antisymmetry does not follow from `Laws`. -/
+theorem laws_without_antisymmetry :
+    ¬ (∀ a b : Bool, flatNumber.le a b = true → flatNumber.le b a = true → a = b) :=
+  fun h => true_ne_false (h true false rfl rfl)
+
+/-- g is a least element of the non-negative amounts that meet every floor:
+    the statement of `gap_is_least`, named, in the countermodel. -/
+def FlatLeast (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) (g : Bool) : Prop :=
+  flatNumber.le flatNumber.zero g = true ∧
+    Forall Met (rowsFrom i t n (Val.map (fun x => flatNumber.add x g) p)) ∧
+    ∀ g' : Bool, flatNumber.le flatNumber.zero g' = true →
+      Forall Met (rowsFrom i t n (Val.map (fun x => flatNumber.add x g') p)) →
+        flatNumber.le g g' = true
+
+/-- The gap of the model is one such element. -/
+theorem gap_least_here (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) : FlatLeast i t n p g :=
+  gap_is_least flatLaws i t n p e
+
+/-- So is every other amount. -/
+theorem every_amount_least (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) (g' : Bool) : FlatLeast i t n p g' :=
+  ⟨rfl,
+   meets_floor flatLaws i t n p g'
+     (forall_map (fun _ ⟨s, d, eq, _⟩ => ⟨s, d, eq, rfl⟩) (rowsFrom i t n p)
+       (worst_bounds flatLaws (rowsFrom i t n p) e)),
+   fun _ _ _ => rfl⟩
+
+/-- Two distinct amounts are both least. -/
+theorem gap_not_unique (i : Inputs flatNumber) (t n : Nat) (p : Val Bool) {u : Status} {g : Bool}
+    (e : worst (rowsFrom i t n p) = given u g) :
+    FlatLeast i t n p true ∧ FlatLeast i t n p false ∧ true ≠ false :=
+  ⟨every_amount_least i t n p e true, every_amount_least i t n p e false, true_ne_false⟩
 
 end Applied

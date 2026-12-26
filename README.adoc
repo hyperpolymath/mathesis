@@ -3,6 +3,8 @@
 :toc: preamble
 :icons: font
 
+image:https://img.shields.io/endpoint?url=https://hyperpolymath.github.io/mathesis/badges/k9.json[K9 conformance,link="https://github.com/hyperpolymath/mathesis/actions/workflows/dogfood-gate.yml"]
+
 Mathesis is the maths section of the hyperpolymath estate. It keeps an atlas
 of the mathematics in other repositories, the theory that no single system
 owns, and methods that apply mathematics to decisions. Each statement carries
@@ -124,6 +126,16 @@ generated theorem index
   identity and the stages of work.
 * link:docs/contributing.adoc[Contributing] and
   link:.github/SECURITY.md[security policy].
+
+== Governance badges
+
+The K9 badge above is generated output. On every push to `main`, the
+`badges` job in `.github/workflows/dogfood-gate.yml` stages
+`badges/k9.json` from the K9 lane result and `.github/workflows/pages.yml`
+deploys it with the atlas site. Only a successful K9 lane renders green;
+skipped, cancelled or unusable evidence renders grey. The badge is not
+written to a git branch and the former `governance-badges` orphan branch
+must not be merged; it can be deleted once the Pages badge is live.
 
 == License
 

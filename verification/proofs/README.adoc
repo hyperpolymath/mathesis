@@ -35,3 +35,16 @@ guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- just c
 
 The template example proofs (Idris2, TLA+ and one example each for Agda,
 Rocq and Lean) were removed in WO 4.1 of the re-anchoring plan.
+
+== Agda lanes
+
+The default Agda lane is `--safe --without-K --cubical-compatible`
+(standards PROOF-POLICY section 2.1). `--two-level` is a named,
+priced lane only, never the default and never everywhere: it is for
+strict versus fibrant levels, strict propositions and `SSet`, where
+the proof itself must be talked about as an object. It is infective
+on import, so every downstream module inherits the obligation and
+may need `SSet`; name the lane in the module header and receipt, and
+keep modules that do not need it out of the lane. Two-level is not a
+substitute for cubical (paths, Glue, univalence), and cubical mode
+in the Agda binary is not the cubical library installed or imported.

@@ -10,6 +10,13 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 ==== Fixed
 
+* **Governance badge leaves the stray branch.** The K9 badge was generated
+  onto the orphan `governance-badges` branch, which had no pull request and
+  could not be merged, while the README carried no badge at all. The badge
+  is now staged by Dogfood Gate and deployed by Pages at
+  `badges/k9.json`, the README reads that endpoint, and only a successful
+  K9 lane can render green. The orphan branch is generated output to delete
+  after the Pages badge is live, not to merge.
 * **A repository named `../..` is no longer accepted.** The census, the claims
   registry, engineering receipts and the ultraplan each checked `OWNER/REPO`
   with a pattern like `[-\w.]+/[-\w.]+`, which accepts dot segments. A

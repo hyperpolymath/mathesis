@@ -32,16 +32,22 @@ assert.equal(badges.needs, "k9-validate");
 assert.match(badges.if, /github.event_name == 'push'/);
 assert.match(badges.if, /github.ref == 'refs\/heads\/main'/);
 const download = badges.steps.find((s) => s.uses?.startsWith("actions/download-artifact@"));
-assert.notEqual(download["continue-on-error"], true);
+assert.equal(download["continue-on-error"], true);
 assert.equal(download.with.name, upload.with.name);
 assert.equal(download.with.path, "${{ runner.temp }}/k9-grid");
-const publish = badges.steps.find((s) => s.env?.BADGE);
-assert.equal(publish.env.BADGE, "${{ runner.temp }}/k9-grid/badge.json");
+const publish = badges.steps.find((s) => s.env?.ARTIFACT);
+assert.equal(publish.env.ARTIFACT, "${{ runner.temp }}/k9-grid/badge.json");
+assert.equal(publish.env.DEST, "badges/k9.json");
+assert.ok(!JSON.stringify(badges).includes("governance-badges branch"));
+assert.equal(badges.permissions.contents, "read");
+const stageUpload = badges.steps.find((s) => s.with?.name === "governance-badge-site");
+assert.ok(stageUpload);
 
 const scratch = mkdtempSync(join(tmpdir(), "dogfood-badge-"));
 try {
   for (const result of ["success", "failure", "skipped", "cancelled"]) {
     const run = Bun.spawnSync(["bash", "-c", generate.run], {
+      cwd: repo,
       env: { ...process.env, RUNNER_TEMP: scratch, K9_RESULT: result },
     });
     assert.equal(run.exitCode, 0, run.stderr.toString());
@@ -49,13 +55,16 @@ try {
     assert.equal(badge.schemaVersion, 1);
     assert.equal(badge.label, "K9");
     assert.equal(badge.message, result);
-    assert.equal(badge.color, result === "success" ? "brightgreen" : "red");
+    assert.equal(badge.color, result === "success" ? "brightgreen" : result === "failure" ? "red" : "lightgrey");
   }
   const run = Bun.spawnSync(["bash", "-c", publish.run], {
-    env: { ...process.env, BADGE: join(scratch, "missing.json") },
+    cwd: repo,
+    env: { ...process.env, LANE_RESULT: "success", ARTIFACT: join(scratch, "missing.json"), OUT_DIR: join(scratch, "site"), DEST: "badges/k9.json" },
   });
-  assert.equal(run.exitCode, 1);
-  assert.ok(run.stdout.toString().includes("::error::"));
+  assert.equal(run.exitCode, 3);
+  const grey = JSON.parse(readFileSync(join(scratch, "site/badges/k9.json"), "utf8"));
+  assert.equal(grey.message, "unavailable");
+  assert.equal(grey.color, "lightgrey");
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

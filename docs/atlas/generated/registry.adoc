@@ -10,7 +10,7 @@ assigned (§8.5). A grade is not a discharge (§8.4): `PWG-3` theorems still
 owe their Rocq and Lean legs. Status of this slice: accepted in
 link:../../decisions/0004-claims-registry.adoc[ADR 0004], ratified by the owner.
 
-Census: 0 at `PWG-1`, 72 at `PWG-2ii`, 0 at `PWG-2i`, 136 at `PWG-3`, 17 `ungraded`, of 225 theorems. 0 engineering proofs, 6 demonstrations and 1 assumption are listed and not graded (§8.1).
+Census: 0 at `PWG-1`, 72 at `PWG-2ii`, 0 at `PWG-2i`, 136 at `PWG-3`, 17 `ungraded`, of 225 theorems. 0 engineering proofs, 7 demonstrations and 1 assumption are listed and not graded (§8.1).
 
 [cols="2,1,1,4,3",options="header"]
 |===
@@ -329,6 +329,8 @@ Census: 0 at `PWG-1`, 72 at `PWG-2ii`, 0 at `PWG-2i`, 136 at `PWG-3`, 17 `ungrad
 |https://github.com/hyperpolymath/ordinal-notation/blob/24831c8eedf21c5eaa7e370a9e2f7791047a4483/docs/status/PROOF-STATUS.adoc[hyperpolymath/ordinal-notation#ON-16] at `24831c8eedf2`; the receipt describes `de054223813c` |theorem |`PWG-3` |Checked refutations of two tempting lemmas (`Ordinal.Brouwer.StrictLeftMonoRefuted`: `strict-left-mono-refuted`, `Ordinal.Brouwer.AdditivePrincipalGenericRefuted.additive-principal-generic-sum-refuted`) |the reader derives PWG-3 from the legs and receipts at `de054223813c`
 
 |https://github.com/hyperpolymath/proven/blob/4ac09e36c6b710099b4ceadb26066a83d949dd8f/docs/status/LIFECYCLE-PROOF-STATUS.adoc[hyperpolymath/proven#ABI-LC-D1] at `4ac09e36c6b7`; the receipt describes `8da3131d19ef` |demonstration |`ungraded` |The production Idris lifecycle policy reaches the Linux x86_64 static and shared libraries through the Zig/RefC bridge; actual C and Rust callers observe the specified initialization, shutdown and readiness behavior, and a corrupted generated lifecycle reply is rejected with readiness false. |demonstration, not a theorem (§8.1); engineering identity, declared source binding and evidence digests checked; execution and source correspondence not re-proved
+
+|https://github.com/hyperpolymath/proven/blob/2baf09e9ed4610fc35fc1b4be340710a48abe776/docs/status/PATH-PROOF-STATUS.adoc[hyperpolymath/proven#ABI-PATH-D1] at `2baf09e9ed46`; the receipt describes `72dfc18ef5ed` |demonstration |`ungraded` |The production Idris raw-byte path policy refines its typed state machine and detects complete parent components in arbitrary classified contexts; actual Linux x86_64 static/shared C and Rust callers observe slash, backslash and NUL boundary behavior, and unavailable or malformed backend replies are refused. |demonstration, not a theorem (§8.1); engineering identity, declared source binding and evidence digests checked; execution and source correspondence not re-proved
 
 |https://github.com/hyperpolymath/resource-algebra/blob/225fdb735650c66e1feafccf548f1ca1d20b7521/docs/status/PROOF-STATUS.adoc[hyperpolymath/resource-algebra#C-1] at `225fdb735650`; the receipt describes `48510a66cd07` |theorem |`PWG-2ii` |`ResourceAlgebra`: alternatives form an idempotent commutative monoid and sequencing a monoid. (`ResourceAlgebra.Core`: `ResourceAlgebra`, `IsAltMonoid.unitʳ`) |the reader derives PWG-2ii from the legs and receipts at `48510a66cd07`
 

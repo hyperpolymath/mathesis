@@ -66,15 +66,66 @@ jobs:
           sudo "$G/bin/guix" archive --authorize < "$G/share/guix/bordeaux.guix.gnu.org.pub"
           echo "$G/bin" >> "$GITHUB_PATH"
 
+      # Bounded attempts, not a longer job: a healthy cold toolchain took
+      # about twenty-eight minutes on 2026-12-26, while the failure modes
+      # seen on 2026-12-27 were a Codeberg SSL error after about a minute
+      # (run 52069256392) and the unbounded Software Heritage cooking wait
+      # (runs 52071267910 and 52069327012). Each attempt is therefore capped, an attempt that has been
+      # waiting on the vault for five minutes is abandoned early, and the
+      # step retries, so a transient fetch failure costs minutes rather
+      # than the whole two-hour job. Exhausting the attempts still fails
+      # the step, and with it the gate.
       - name: Pinned toolchain from build/channels.scm and build/manifest.scm
         id: toolchain
+        timeout-minutes: 100
         run: |
-          set -euo pipefail
-          guix time-machine -C build/channels.scm -- describe
-          guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
+          set -uo pipefail
+          attempt() { # <cap-seconds> <command...>
+            local cap=$1; shift
+            local log pid waited=0 cooking=0 rc
+            log=$(mktemp)
+            setsid "$@" >"$log" 2>&1 &
+            pid=$!
+            while kill -0 "$pid" 2>/dev/null; do
+              if tail -n 1 "$log" | grep -q 'SWH vault: requested bundle cooking'; then
+                cooking=$((cooking + 5))
+              else
+                cooking=0
+              fi
+              if [ "$cooking" -ge 300 ] || [ "$waited" -ge "$cap" ]; then
+                echo "attempt abandoned after ${waited}s (vault cooking ${cooking}s, cap ${cap}s)" >&2
+                kill -TERM -- "-$pid" 2>/dev/null || true
+                sleep 5
+                kill -KILL -- "-$pid" 2>/dev/null || true
+                break
+              fi
+              sleep 5
+              waited=$((waited + 5))
+            done
+            wait "$pid"; rc=$?
+            cat "$log"
+            rm -f "$log"
+            # A killed fetch can leave git lock files in the checkout
+            # cache; the client is dead here, so they are stale by
+            # construction and would otherwise fail every retry.
+            find "$HOME/.cache/guix/checkouts" -name '*.lock' -delete 2>/dev/null || true
+            return "$rc"
+          }
+          retry() { # <attempts> <cap-seconds> <command...>
+            local attempts=$1 cap=$2; shift 2
+            local i
+            for i in $(seq "$attempts"); do
+              if attempt "$cap" "$@"; then return 0; fi
+              echo "attempt $i of $attempts failed" >&2
+              [ "$i" -lt "$attempts" ] && sleep 30
+            done
+            return 1
+          }
+          retry 3 1800 guix time-machine -C build/channels.scm -- describe || exit 1
+          retry 2 1800 guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
             agda --version | tee /dev/stderr | grep -qF "Agda version ${AGDA_VERSION}"
             coqc --version | tee /dev/stderr | grep -qF "version ${ROCQ_VERSION}"
-            lean --version | tee /dev/stderr | grep -qF "version ${LEAN_VERSION}"'
+            lean --version | tee /dev/stderr | grep -qF "version ${LEAN_VERSION}"' || exit 1
 
       - name: Agda lane (gate, then planted controls)
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}

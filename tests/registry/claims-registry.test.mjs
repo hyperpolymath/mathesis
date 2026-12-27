@@ -16,6 +16,16 @@ import {readerWithList} from './reader-with-list.mjs';
 const rows = parseJsonl(readFileSync(new URL('../../docs/atlas/claims/claims.jsonl', import.meta.url), 'utf8'));
 const inventory = parseJsonl(readFileSync(new URL('../../docs/atlas/census/repos.jsonl', import.meta.url), 'utf8'));
 
+test('both Proven demonstrations survive regeneration from the claim inventory', () => {
+  for (const claim of ['ABI-LC-D1', 'ABI-PATH-D1']) {
+    const matches = rows.filter(row => row.id === 'hyperpolymath/proven#' + claim);
+    expect(matches).toHaveLength(1);
+    expect(matches[0].kind).toBe('demonstration');
+    expect(matches[0].agda).toBeNull();
+    expect(matches[0].receipt?.path).toMatch(/^verification\/receipts\/.+\/engineering\.json$/);
+  }
+});
+
 const commit = 'a'.repeat(40);
 const theorem = {id: 'o/r#T-1', repo: 'o/r', claim: 'T-1', kind: 'theorem', statement: 'a statement of some length',
   status_doc: 'PROOF-STATUS.adoc', source_commit: commit, agda: {module: 'M', names: ['t']}, receipt: null};

@@ -35,6 +35,12 @@ dependencies:
         commit: '1111111111111111111111111111111111111111'
 LOCK
 fresh() { rm -rf "$work/current"; cp -R "$work/base" "$work/current"; }
+# For valid tags, change the workflow ref, both lock keys and the declared
+# ref together. Editing only the metadata exercises the mismatch guard.
+set_tag() {
+  sed -i "s/@v1/@$1/g" "$work/current/ci.yml" "$work/current/actions.lock"
+  sed -i "s/ref: 'v1'/ref: '$1'/" "$work/current/actions.lock"
+}
 expect() { # <exit> <diagnostic> <label>
   local want=$1 pattern=$2 label=$3 got=0
   BASH_ENV=/dev/null PATH="$work/bin" bash "$repo/scripts/check-lock-sync.sh" "$work/current" > "$work/out" 2>&1 || got=$?
@@ -48,6 +54,9 @@ fresh
 expect 0 'OK' 'mawk reads job and step uses, subpaths, comments, and owner/repo case'
 fresh
 sed -i "s/ref: 'v1'/ref: '0123456789abcdef0123456789abcdef012345'/" "$work/current/actions.lock"
+expect 1 'MISMATCHED REFS' 'a tag cannot disagree with the dependency key'
+fresh
+set_tag 0123456789abcdef0123456789abcdef012345
 expect 0 'OK' 'a 38-character hexadecimal tag is not a full SHA'
 fresh
 sed -i "s/ref: 'v1'/ref: '0123456789abcdef0123456789abcdef01234567'/" "$work/current/actions.lock"
@@ -59,7 +68,7 @@ for ref in abcdef0123456789abcdef0123456789abcdef01 ABCDEF0123456789ABCDEF012345
   expect 1 'SELF-SHA REFS' "mawk rejects self-SHA refs regardless of hexadecimal case: $ref"
 done
 fresh
-sed -i "s/ref: 'v1'/ref: '0123456789abcdef0123456789abcdef0123456789'/" "$work/current/actions.lock"
+set_tag 0123456789abcdef0123456789abcdef0123456789
 expect 0 'OK' 'a 42-character tag is not misclassified as a full SHA'
 fresh
 sed -i 's/@v1/@V1/g' "$work/current/ci.yml"
@@ -98,11 +107,11 @@ expect 1 'no lockfile' 'missing lock is an explicit failure'
 for length in 39 41; do
   fresh
   printf -v ref '%*s' "$length" ''; ref=${ref// /a}
-  sed -i "s/ref: 'v1'/ref: '$ref'/" "$work/current/actions.lock"
+  set_tag "$ref"
   expect 0 'OK' "a $length-character hexadecimal tag remains legal"
 done
 fresh
-sed -i "s/ref: 'v1'/ref: 'g123456789abcdef0123456789abcdef0123456789'/" "$work/current/actions.lock"
+set_tag g123456789abcdef0123456789abcdef01234567
 expect 0 'OK' 'a 40-character tag containing nonhexadecimal text is legal'
 fresh
 sed -i '/^version:/d' "$work/current/actions.lock"

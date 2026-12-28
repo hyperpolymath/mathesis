@@ -7,6 +7,8 @@
 # F6 needs an explicit missing-credential or missing-setting diagnostic. A bare
 # word such as "secret", "token" or "permission" is not evidence: a secret
 # scanner that finds a secret is a finding, not an absent credential.
+# A check that judges the branch itself (it asks for a rebase) is change-specific
+# by construction and is named here, so the shared-cause split never moves it.
 # One step-only signature is listed by name because its log was read and says
 # "gh: Bad credentials (HTTP 401)": Query repos with open vulnerability alerts.
 def cls:
@@ -14,6 +16,7 @@ def cls:
   if $j=="<jobs not observed>" then "F? not observed"
   elif $j=="<no job ran>" then "F1 cannot-start"
   elif ($e|test("invalid lockfile pin|Unable to resolve action")) then "F1 cannot-start"
+  elif ($e|test("merge commit\\(s\\) in the branch|rebase so the branch")) then "F8 change-specific"
   elif ($e|test("tamper guard")) then "F3 approval-request"
   elif ($w|test("^CI gate$|^CI / gate$")) or ($e|test("^CI ?/ ?gate failed")) or ($j|test("^CI/gate$")) then "F2 aggregate-echo"
   elif ($e|test("expires_at|waiver-expired|expired acceptance|Forecast baseline expiry|past expir";"i")) then "F4 time-expiry"

@@ -56,12 +56,12 @@ notices a fortnight on the channels I could verify, about 1,100 a day [I].
 |===
 |If this is wired |Notices left |Removed
 |Nothing (today) |about 15,500 |0%
-|Report once per cause, and switch off the empty comment kinds |about 5,400 |65%
-|The above, plus repoint the old-owner callers, stop the aggregate failing as a second run, and group the Actions bumps |about 3,200 |79%
-|The same, if cancelled runs also reach the owner (not verified) |about 3,200 of 23,700 |86%
+|Report once per cause, and switch off the empty comment kinds |about 6,100 |61%
+|The above, plus repoint the old-owner callers, stop the aggregate failing as a second run, and group the Actions bumps |about 3,900 |75%
+|The same, if cancelled runs also reach the owner (not verified) |about 3,900 of 23,700 |84%
 |===
 
-So the evidence supports *about 80%, not 90%*, from cures that are small and
+So the evidence supports *about 75%, not 90%*, from cures that are small and
 mostly already half-built. The last ten points need one more thing that does
 not exist yet: a cause that arrives in 300 repositories from one template
 reported *once for the estate*, not once per repository per week.
@@ -69,7 +69,7 @@ reported *once for the estate*, not once per repository per week.
 *Where mathematics is the right tool, and where it is not.* Nearly nine in ten of the
 removable notices need no mathematics at all: an app setting, a renamed owner in
 a `uses:` line, an exit code. (The classes where a type or proof helps, F4 to
-F7, are about 1,500 of the 12,300 removed.) A type is the right instrument in two places: a
+F7, are about 1,500 of the 11,600 removed.) A type is the right instrument in two places: a
 third result, "could not run", that is neither pass nor fail; and attribution, a
 proof that a failure marked "inherited from the base" was never introduced by
 the change. "Absolute zero" and the trope calculus give good names for two of
@@ -198,7 +198,7 @@ having. The same table as data: `estate-notices/notice-classes.jsonl`.
 
 |F1 |A workflow cannot start. No job runs. Two thirds of these name the canon's old owner in a `uses:` line; the rest are an invalid lock pin or a rejected file |Actions, on every push, pull request and nightly schedule |1,014 (822) |6,100 |once per cause |Repoint the callers. Refuse a first-party reference that does not resolve, before merge |Partly. The owner check exists in the template only; the resolver is not built; `check-workflow-totality.sh` is built and wired to nothing |Never produced
 
-|F7 |The default branch is already red, and every later push and every open pull request inherits the failure |Self-tests, documentation checks, policy gates |862 (703) |2,200 |once per cause |Mark the failure "inherited from base" on the pull request; report the cause once on the default branch |Built, not switched on: `ci-gate-verdict.sh` has a differential mode with 38 offline checks; no profile sets the flag [R] |Produced once
+|F7 |The default branch is already red, and every later push and every open pull request inherits the failure |Self-tests, documentation checks, policy gates, a standing scanner finding |871 (712) |2,200 |once per cause |Mark the failure "inherited from base" on the pull request; report the cause once on the default branch |Built, not switched on: `ci-gate-verdict.sh` has a differential mode with 38 offline checks; no profile sets the flag [R] |Produced once
 
 |F2 |A second workflow fails only to say that another workflow failed |The interim "CI gate" |397 (382) |970 |no |Publish the verdict as a commit status; let the publishing run end in success |Not built. The publisher exits 1 on a failed verdict by design [R] |Never produced
 
@@ -206,11 +206,11 @@ having. The same table as data: `estate-notices/notice-classes.jsonl`.
 
 |F3 |A pull request touches gate files and has no approval label |Gate tamper guard |90 (90) |90 |once per pull request |Say it once per pull request, not on every evaluation |Not built |Produced once
 
-|F6 |A credential or setting the job needs is missing |Scheduled estate jobs |56 (55) |190 |once per cause |Check credentials once on a schedule; report "could not run"; one issue per cause |Partly: the lock judge has a `NotRun` result; nothing else does |Produced once
+|F6 |A credential or setting the job needs is missing |Scheduled estate jobs |46 (46) |190 |once per cause |Check credentials once on a schedule; report "could not run"; one issue per cause |Partly: the lock judge has a `NotRun` result; nothing else does |Produced once
 
 |F5 |The runner or the network failed: image pull, daemon start, a merge ref already gone |Actions |25 (18) |20 |no |Retry, then "could not run", which is neither pass nor fail |Designed ("unavailable is not failure"), not built |Never produced
 
-|F8 |*The change itself broke something* |Tests, lints, proofs |75 (67) |120 |*yes* |None. Keep it |n/a |Still needed
+|F8 |*The change itself broke something* |Tests, lints, proofs |76 (67) |120 |*yes* |None. Keep it |n/a |Still needed
 |===
 
 How the classes were assigned. F1 to F6 are matched by rule on the workflow, job
@@ -221,11 +221,11 @@ pull request branches only is F8.
 
 Attempts to refute this:
 
-* *Is F7 just a threshold?* 652 of the 703 F7 runs carry a signature that also
+* *Is F7 just a threshold?* 661 of the 712 F7 runs carry a signature that also
   failed on the default branch or on a schedule. Only 51 rest on the
   three-branch rule, and 39 of those are one message that says so itself
   ("grandfathered debt, not a pass") [M].
-* *Weak signatures.* 281 F7 runs are identified by job and step name only,
+* *Weak signatures.* 290 F7 runs are identified by job and step name only,
   because the log's first error line was generic. Two different defects in the
   same step would be merged. That makes F8 a lower bound.
 * *Is F1 really one cause?* For each of the 87 workflow files that failed
@@ -245,7 +245,7 @@ Attempts to refute this:
 |===
 |Id |Cause |Raised by |Sample |Estate |Kept |Cure |Effect
 
-|T4 |A status report is posted on every pull request and rewritten on every run, green or not |Estate workflows (K9 report, fork-governance verdict, verdict grid); Codex summary |471 |1,300 |no, when green. 180 of the 221 from estate workflows ended green; the 250 Codex summaries report the review's status only [M] |Write it to the job summary. Comment only when something is not green, and remove the comment when it is. The Codex summary is an app setting |Never produced when green: about 880 go, about 450 stay
+|T4 |A status report is posted on every pull request and rewritten on every run, green or not |Estate workflows (K9 report, fork-governance verdict, verdict grid); Codex summary |471 |1,300 |no, when green. 180 of the 221 from estate workflows ended green, all in the ten fully counted repositories; the 250 Codex summaries report the review's status only [M] |Write it to the job summary. Comment only when something is not green, and remove the comment when it is. The Codex summary is an app setting |Never produced when green: 180 go on the evidence, about 1,150 stay
 
 |T2 |A bot posts a link to itself on every pull request |GitNotebooks |337 |1,600 |no |Remove the app, or its comment. A setting |Never produced
 
@@ -352,12 +352,16 @@ Step 2: switch off the empty comment kinds::
 T1, T2 and T3 go whole. T4 goes only where the report is green. I read the
 final state of all 471 status reports on 2026-12-28: of the 221 written by
 estate workflows, 180 were green and 41 were not; the other 250 are the Codex
-summary, which the estate cannot change and which I leave in [M]. So about 880
-of the estimated 1,300 go and about 450 stay. T5 to T8 and every opened thread
-stay. Kept: 1,810 of 5,760.
+summary, which the estate cannot change and which I leave in [M]. All 180
+green reports are in stratum A, which is counted whole and not scaled. The 12
+estate reports in stratum B, the stratum that is scaled up, were all not green
+[M]. So the evidence supports removing 180, not a share of the scaled 1,300:
+about 1,150 stay. Twelve reports in three repositories is thin evidence for
+the rest of the estate, so 180 is a floor and the true figure is not known.
+T5 to T8 and every opened thread stay. Kept: 2,510 of 5,760.
 
 After steps 1 and 2::
-3,570 + 1,810 = 5,380 kept. *65% removed.*
+3,570 + 2,510 = 6,080 kept. *61% removed.*
 
 Step 3: cure three causes at the source::
 * Repoint the old-owner callers. That removes two thirds of F1, including its
@@ -366,13 +370,13 @@ Step 3: cure three causes at the source::
 * Hold Actions pins in one place, or group them monthly: 619 Dependabot pull
   requests become about 150, and their comments go with them.
 +
-Kept: about 1,870 failed runs and 1,340 thread notices, 3,210 in all.
-*79% removed.* If the Codex summary can also be switched off in the app, that
-is 250 fewer and 81%; I have not checked that it can.
+Kept: about 1,870 failed runs and 2,040 thread notices, 3,910 in all.
+*75% removed.* If the Codex summary can also be switched off in the app, that
+is 250 fewer and 76%; I have not checked that it can.
 
 If cancelled runs are notices::
 Add 8,200 to the total, none of them worth having. The same cures leave the
-same 3,210. *86% removed.*
+same 3,910. *84% removed.*
 
 What blocks the rest::
 What is left is mostly the *first* notice for each cause, once per repository
@@ -404,11 +408,11 @@ row says otherwise. The same list as data: `estate-notices/ranked-causes.jsonl`.
 |4 |Other workflows that cannot start: an invalid lock pin, a rejected file |2,100 |Wire the existing workflow-totality and lock checks as a required context |standards
 |5 |A bot links to itself on every pull request |1,600 |Remove the comment |App settings (GitNotebooks)
 |6 |A scanner comments "passed" |1,200 |Comment only on failure |App settings (SonarQube Cloud)
-|7 |Status reports posted on green pull requests |880 removable, of 1,300 |Write to the job summary; comment only when not green |standards, hypatia
-|8 |The CI gate repeats another workflow's failure as its own failed run, and cancels itself |970 failed, and 4,396 cancelled in three repositories [M] |Post the status and end in success; do not start a superseded evaluation |proven-cicd-and-workflows
-|9 |Dependabot opens the same Actions bump in each repository |619 pull requests and about 1,100 comments |One monthly group, or hold the pins in the canon |rsr-template-repo, then each repository
-|10 |A review bot says it cannot run |280 |Turn that review off, or fund it |App settings (Codex)
-|11 |A scheduled job lacks a credential |190 |Check once; report "could not run"; one issue |hypatia, standards
+|7 |The CI gate repeats another workflow's failure as its own failed run, and cancels itself |970 failed, and 4,396 cancelled in three repositories [M] |Post the status and end in success; do not start a superseded evaluation |proven-cicd-and-workflows
+|8 |Dependabot opens the same Actions bump in each repository |619 pull requests and about 1,100 comments |One monthly group, or hold the pins in the canon |rsr-template-repo, then each repository
+|9 |A review bot says it cannot run |280 |Turn that review off, or fund it |App settings (Codex)
+|10 |A scheduled job lacks a credential |190 |Check once; report "could not run"; one issue |hypatia, standards
+|11 |Status reports posted on green pull requests |180 measured as removable, of 1,300 |Write to the job summary; comment only when not green |standards, hypatia
 |12 |The tamper guard repeats its request for a label |90 |Say it once per pull request |proven-cicd-and-workflows
 |13 |A dated exemption expired |90 |Judge dates on a schedule on the default branch |standards
 |14 |The runner or the network failed |20 |Retry, then "could not run" |proven-cicd-and-workflows
@@ -526,13 +530,13 @@ items 6 and 7 contain design or proof work.
 |1 |*Three app settings.* Turn off the Codex security review that cannot run. Remove the GitNotebooks comment. Set Sonar to comment only on failure |3,000 (T1, T2, T3) |Change them on `standards` only, for one week. Count comments of each kind before and after |Anyone, person or agent, turns out to have used one of those comments
 |2 |*Repoint the old-owner callers and refuse the next one.* Finish the sweep (463 and 57 files). Make "every first-party reference names the current owner and resolves" a required check through the canon |4,000 (two thirds of F1) |Already replayed: the check flags 49 of the 87 workflow files that could not start, which produced 636 of the 967 such runs [M]. Before the sweep, run it read-only over all clones and list the breaking set |It refuses fewer than half of the cannot-start runs in a fresh fortnight
 |3 |*The CI gate stops failing as a run and stops cancelling itself.* Post the commit status, then end in success. Skip an evaluation that is already superseded |970 failed runs, and 4,400 cancelled runs in three repositories [M] |One repository, one week. The status must still block a merge exactly as before |A merge gets through that the failing run used to stop
-|4 |*Status reports go to the job summary.* Comment only when something is not green |About 880 (the green part of T4), and their edit events |`standards`, two workflows (K9 report, fork-governance summary), one week |A reviewer needed the green report in the thread
-|5 |*Inherited from base.* Switch on the differential mode in one CI-gate profile. One issue per cause on the default branch |About 1,300 (the pull-request part of F7 is 424 of 703 in the sample) |Replay it over the fortnight first. None of the 67 change-specific failures may be marked inherited |Any change-specific failure is marked inherited
+|4 |*Status reports go to the job summary.* Comment only when something is not green |180 measured (the green reports in the ten fully counted repositories), and their edit events; not known elsewhere |`standards`, two workflows (K9 report, fork-governance summary), one week |A reviewer needed the green report in the thread
+|5 |*Inherited from base.* Switch on the differential mode in one CI-gate profile. One issue per cause on the default branch |About 1,300 (the pull-request part of F7 is 424 of 712 in the sample) |Replay it over the fortnight first. None of the 67 change-specific failures may be marked inherited |Any change-specific failure is marked inherited
 |6 |*Could not run, as a third result.* Extend the verdict type; map it to a neutral conclusion; one issue per cause |About 200 (F5, F6), and the same rule covers a bot that cannot run |Idris2, in proven-cicd-and-workflows. Plant one fault per case, as gate admission requires |"Could not run" can be reached by a real failure
 |7 |*Dates are judged on the default branch.* A scheduled job warns before an exemption expires. A pull request is judged at its base commit's date |90 (F4); small in count, large in annoyance |Replay 2026-12-10 and 2026-12-25, the two expiries on record |An expired exemption stops blocking anything at all
 |8 |*Actions bumps arrive once.* Thin callers of the canon's reusable workflows, or one Dependabot group on a monthly schedule |About 470 pull requests and 1,100 comments (O1, T8) |Two repositories for a month |Security updates are delayed by it (they must stay immediate)
 |9 |*Declare what each gate reads*, and lint the triggers |Not estimated |Classify the 83 workflows in `standards` by hand; count those that read only the repository and still run on pull requests |Fewer than ten such workflows
-|10 |*One identity per cause across repositories* |The step from about 79% to 90% |Group the fortnight's failure signatures across repositories and count how many causes are shared. Not yet run |Fewer than half of the remaining notices share a cause with another repository
+|10 |*One identity per cause across repositories* |The step from about 75% to 90% |Group the fortnight's failure signatures across repositories and count how many causes are shared. Not yet run |Fewer than half of the remaining notices share a cause with another repository
 |===
 
 Order matters. Items 1 to 4 change nothing about what blocks a merge, so they
@@ -607,29 +611,40 @@ These go through the selector, not this page.
 
 == Corrections after review
 
-An automated review of this pull request on 2026-12-28 made four points about
-the method. Each was checked against the data before anything was changed.
+An automated review of this pull request on 2026-12-28 made six points about
+the method, in two rounds. Each was checked against the data before anything
+was changed. Together they moved the headline from 82% to 75%.
 
 . *The removal estimate took out every status report, though the cure keeps
-  the ones that are not green.* Correct, and it changed the headline. Measured
-  as described under step 2 above: the estimate fell from 68% to 65%, from 82%
-  to 79%, and from 88% to 86%. Data: `estate-notices/status-report-states.jsonl`.
+  the ones that are not green.* Correct. Measured as described under step 2
+  above. Data: `estate-notices/status-report-states.jsonl`.
+. *My first correction then scaled the green share to the whole estate, though
+  every green report was in the stratum that is not scaled.* Correct. The
+  removable figure is the 180 measured, not 880. With both corrections the
+  estimate fell from 68% to 61%, from 82% to 75%, and from 88% to 84%.
 . *Thread events were not bounded by the window.* Correct. It is now stated as
   a cohort measurement under "What this misses", with the 40 late events
   counted. No figure was recomputed.
 . *The classifier tested for status codes after the digits had been replaced*,
   so its rules for 503, 403 and exit code 139 could never match. Correct. The
   rules now read the raw error line. Re-running over all 2,612 failed runs
-  moved one run (a registry authorisation failure on a Dependabot branch) from
-  F8 to F6. No count for the owner's account changed [M].
+  changed no count for the owner's account [M].
+. *The class for a missing credential matched the bare word "secret"*, so nine
+  failures of a secret scanner were filed as a missing credential. Correct.
+  I read the log: the scanner reported a finding, which is a standing failure
+  on the default branch (F7), not an absent credential. The class now needs an
+  explicit diagnostic. One step-only signature stays in it because its log
+  says "Bad credentials (HTTP 401)". F6 fell from 55 to 46 and F7 rose from
+  703 to 712 for the owner's account; the report-once replay still leaves
+  397 [M].
 . *A run whose jobs had not been fetched would have been read as a workflow
   that could not start.* Correct as a defect in the script: absence must never
   read as a class. All 2,612 failed runs do have a jobs record and no fetch
   failed [M], so no count changed. The script now marks such a run "not
   observed" and gives it no cause.
 
-Points 3 and 4 each have a planted case that the corrected probe classifies as
-expected.
+The three classifier points each have a planted case that the corrected probe
+classifies as expected.
 
 == What comes after this survey, and how the work was split
 

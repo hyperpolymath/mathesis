@@ -28,7 +28,7 @@
     (primitive :prover agda :module "Agda.Primitive" :name "_⊔_" :binding "BUILTIN LEVELMAX")
     (primitive :prover agda :module "Agda.Builtin.Char" :name "Char" :binding "BUILTIN CHAR")
     (primitive :prover agda :module "Agda.Builtin.String" :name "String" :binding "BUILTIN STRING"))
-  (claim :id "THY-1" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "THY-1" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party cones of FeatureReachability (1 module), Applied/Missing (3) and Applied/IntLaws (6)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
@@ -82,17 +82,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
-               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "1ff2d86001e2d62c759cdc15ec3affbf352bf690d736cefd6fb7a4ce8771269f")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms))
       ; the run reported: local run: compiles; Print Assumptions: closed under the global context for absent_under_all_features, reach_mono and edge_mono
       (receipt :run "local run, 2026-11-09"
                :commit "f1be654e69b23873ea40651cb40e0e095ac53680"
@@ -119,23 +108,17 @@
                :inputs-sha256 "1c5814d6040f119382ebeccffe477cbd7d8485a45cf9e8877782316378e28709"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4)"
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "2519cdbdb3b22ee5132e5708bbbeb9e87e3b2d8c2c318329c96c0545863b6260")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms)))
-    (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
                :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "e3ff1d650c4ee0dc732ec0c028403476050885fe7e2b51eb8bf24fa9eafe0052")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
+               (axioms)))
+    (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: local run: compiles; #print axioms: none for absentUnderAllFeatures, reachMono and onMono
       (receipt :run "local run, 2026-11-09"
                :commit "f1be654e69b23873ea40651cb40e0e095ac53680"
@@ -162,12 +145,17 @@
                :inputs-sha256 "de2e3324f91b25f4a05658dfcfb435c7417709667b8766f7aeaa832fa874c4c1"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4); for THY-1 it is also the first under the gate that fails on an empty audit: this receipt's empty axiom list came from an audit that inspected none of THY-1's results, which are definitions (proof audit 2026-11-16, finding 31)"
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "b91e2aa7b1322284d67710ea918858497bc1245a6b941448df2deba4b521ce10")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "4158e54f85c8e83e49789869a4e9b12fe4b8d7460981f5c8442479268f17d55a")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
+               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-1" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-1" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party cones of FeatureReachability (1 module), Applied/Missing (3) and Applied/IntLaws (6)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
@@ -203,17 +191,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
-               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "1ff2d86001e2d62c759cdc15ec3affbf352bf690d736cefd6fb7a4ce8771269f")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -222,23 +199,17 @@
                :inputs-sha256 "1c5814d6040f119382ebeccffe477cbd7d8485a45cf9e8877782316378e28709"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4)"
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "2519cdbdb3b22ee5132e5708bbbeb9e87e3b2d8c2c318329c96c0545863b6260")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms)))
-    (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
                :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "e3ff1d650c4ee0dc732ec0c028403476050885fe7e2b51eb8bf24fa9eafe0052")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
+               (axioms)))
+    (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -247,12 +218,17 @@
                :inputs-sha256 "de2e3324f91b25f4a05658dfcfb435c7417709667b8766f7aeaa832fa874c4c1"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4); for THY-1 it is also the first under the gate that fails on an empty audit: this receipt's empty axiom list came from an audit that inspected none of THY-1's results, which are definitions (proof audit 2026-11-16, finding 31)"
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "b91e2aa7b1322284d67710ea918858497bc1245a6b941448df2deba4b521ce10")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "4158e54f85c8e83e49789869a4e9b12fe4b8d7460981f5c8442479268f17d55a")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
+               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-2" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-2" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party cones of FeatureReachability (1 module), Applied/Missing (3) and Applied/IntLaws (6)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
@@ -288,17 +264,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
-               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "1ff2d86001e2d62c759cdc15ec3affbf352bf690d736cefd6fb7a4ce8771269f")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -307,23 +272,17 @@
                :inputs-sha256 "1c5814d6040f119382ebeccffe477cbd7d8485a45cf9e8877782316378e28709"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4)"
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "2519cdbdb3b22ee5132e5708bbbeb9e87e3b2d8c2c318329c96c0545863b6260")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms)))
-    (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
                :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "e3ff1d650c4ee0dc732ec0c028403476050885fe7e2b51eb8bf24fa9eafe0052")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
+               (axioms)))
+    (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -332,12 +291,17 @@
                :inputs-sha256 "de2e3324f91b25f4a05658dfcfb435c7417709667b8766f7aeaa832fa874c4c1"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4); for THY-1 it is also the first under the gate that fails on an empty audit: this receipt's empty axiom list came from an audit that inspected none of THY-1's results, which are definitions (proof audit 2026-11-16, finding 31)"
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "b91e2aa7b1322284d67710ea918858497bc1245a6b941448df2deba4b521ce10")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "4158e54f85c8e83e49789869a4e9b12fe4b8d7460981f5c8442479268f17d55a")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
+               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-3" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-3" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party cones of FeatureReachability (1 module), Applied/Missing (3) and Applied/IntLaws (6)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
@@ -373,17 +337,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
-               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "1ff2d86001e2d62c759cdc15ec3affbf352bf690d736cefd6fb7a4ce8771269f")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -392,23 +345,17 @@
                :inputs-sha256 "1c5814d6040f119382ebeccffe477cbd7d8485a45cf9e8877782316378e28709"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4)"
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "2519cdbdb3b22ee5132e5708bbbeb9e87e3b2d8c2c318329c96c0545863b6260")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms)))
-    (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
                :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "e3ff1d650c4ee0dc732ec0c028403476050885fe7e2b51eb8bf24fa9eafe0052")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
+               (axioms)))
+    (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -417,12 +364,17 @@
                :inputs-sha256 "de2e3324f91b25f4a05658dfcfb435c7417709667b8766f7aeaa832fa874c4c1"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4); for THY-1 it is also the first under the gate that fails on an empty audit: this receipt's empty axiom list came from an audit that inspected none of THY-1's results, which are definitions (proof audit 2026-11-16, finding 31)"
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "b91e2aa7b1322284d67710ea918858497bc1245a6b941448df2deba4b521ce10")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "4158e54f85c8e83e49789869a4e9b12fe4b8d7460981f5c8442479268f17d55a")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
+               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-4" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-4" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party cones of FeatureReachability (1 module), Applied/Missing (3) and Applied/IntLaws (6)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
@@ -458,17 +410,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
-               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "1ff2d86001e2d62c759cdc15ec3affbf352bf690d736cefd6fb7a4ce8771269f")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -477,23 +418,17 @@
                :inputs-sha256 "1c5814d6040f119382ebeccffe477cbd7d8485a45cf9e8877782316378e28709"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4)"
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "2519cdbdb3b22ee5132e5708bbbeb9e87e3b2d8c2c318329c96c0545863b6260")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1"))
-               (axioms)))
-    (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity; Print Assumptions: closed under the global context for 11 declaration(s) of FeatureReachability.v and 134 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
                :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "e3ff1d650c4ee0dc732ec0c028403476050885fe7e2b51eb8bf24fa9eafe0052")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
+               (axioms)))
+    (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -502,9 +437,14 @@
                :inputs-sha256 "de2e3324f91b25f4a05658dfcfb435c7417709667b8766f7aeaa832fa874c4c1"
                :state superseded
                :reason "replaced by the CI receipt of run 44190913019 on main 8c55804, whose inputs add APP-1's middle clause and THY-1's propositional theorems, checked under the gate that audits definitions as well as theorems (PROOF-POLICY 8.4); for THY-1 it is also the first under the gate that fails on an empty audit: this receipt's empty axiom list came from an audit that inspected none of THY-1's results, which are definitions (proof audit 2026-11-16, finding 31)"
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "b91e2aa7b1322284d67710ea918858497bc1245a6b941448df2deba4b521ce10")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "4158e54f85c8e83e49789869a4e9b12fe4b8d7460981f5c8442479268f17d55a")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 8 theorem(s) and 48 definition(s) of FeatureReachability.lean, and 102 theorem(s) and 128 definition(s) of Cohort.lean
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/44190913019/job/134419742986"
+               :commit "8c55804163fd15deb1e89f0630a72d4ba8588001"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 8c55804163fd, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
 )

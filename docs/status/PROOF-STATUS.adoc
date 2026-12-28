@@ -15,7 +15,7 @@ reader of PROOF-POLICY §8.5.1.
 
 |THY-1
 |Discharged
-|`PWG-2ii`
+|`PWG-3` (`PWG-2ii` until 2026-12-25)
 |The receipt `verification/receipts/theory_praxis.deed`; the record below
 
 |The token-lattice theorems (next on the theory shelf)
@@ -25,13 +25,15 @@ reader of PROOF-POLICY §8.5.1.
 
 |APP-1 to APP-4, the cohort model of the applied shelf (WO 4.2)
 |Proved in Agda, Rocq and Lean
-|`PWG-2ii`
+|`PWG-3` (`PWG-2ii` until 2026-12-25)
 |The receipt `verification/receipts/theory_praxis.deed`; the record below.
 Claim pins at main `10f9f46` (2026-11-18)
 |===
 
 *Overall*: 5 of 6 obligations are proved in all three provers, and each of the
-5 has a receipt and a derived grade, `PWG-2ii`. None is `PWG-1`: since
+5 has a receipt and a derived grade, `PWG-3` since 2026-12-25: the Rocq and
+Lean receipts are `stale` (§8.4) until a run on main is recorded, and the
+grade was `PWG-2ii` before. No proof was found broken. None is `PWG-1`: since
 standards#1625 (2026-11-17), `PWG-1` needs every counted checker to have run
 in a container image pinned by digest, and the proof lanes run in the pinned
 Guix shell, which the receipt cannot name as such an image. The token-lattice theorems
@@ -372,6 +374,18 @@ just receipt-record ROWS
 [cols="1,3",options="header"]
 |===
 |Date |Change
+
+|2026-12-28
+|The receipt says what the tree says: the Rocq and Lean receipts of run
+44190913019 are `stale`, because #164 and #166 added proofs to the inputs of
+those lanes and no run of the new inputs is recorded yet. A stale receipt
+counts toward no grade, so THY-1 and APP-1 to APP-4 derive `PWG-3` from the
+Agda leg alone. The proofs still check in all three lanes. The claims registry
+reads the receipt at its claim pin (`10f9f46`), so it still shows `PWG-2ii`.
+The gate on main can pass again and list its ledger rows; recording them
+(`just receipt-record`) makes the receipts current. The gate now gives a row
+the totals of a run (`scripts/receipt-reported.sh`): the line that named every
+module had outgrown the 998 octets of a deed line, so no row could be listed.
 
 |2026-11-23
 |The receipt is generated, not written: Mathesis adopts the shared generator

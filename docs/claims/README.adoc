@@ -50,7 +50,7 @@ receipt is not null.
   directory, or a file name holding a double-brace or `@@NAME@@` generator placeholder).
 
 `stubAudit` applies the same template test to the files the census counted. On
-the census row for `hyperpolymath/maa-framework` (commit `314750d`) it returns
+the census row for `hyperpolymath/maa-framework` (commit `50b2b1b`) it returns
 `TEMPLATE-ONLY`: all eight counted proof files are `aletheia/templates/...`
 generator stubs. The row's `agda 3, spark 3, other 2` therefore says nothing
 about MAA. The test `tests/claims/claims.test.mjs` pins this.

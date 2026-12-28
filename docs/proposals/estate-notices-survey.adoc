@@ -374,6 +374,47 @@ About 120 change-specific failed runs and 315 findings by reviewers and people
 a fortnight, plus one notice per new cause. That is 3% to 5% of today's
 volume. A plan that removes more than about 95% is removing signal.
 
+[[ranked]]
+== The ranked list of causes
+
+One list, largest first: the cause, how many notices, the one-line fix, and the
+repository where the fix belongs. Estimates are per fortnight [I] unless the
+row says otherwise. The same list as data: `estate-notices/ranked-causes.jsonl`.
+
+[cols="1,6,3,5,4",options="header"]
+|===
+|# |Cause |Notices |Fix |Where
+
+|1 |Private repositories cannot start any job because of billing, while the CI gate is scheduled every 15 minutes in about 19 of them |About 1,800 failed runs a day while it lasts [R] |Pause that schedule in private repositories until billing is settled |proven-cicd-and-workflows (the caller), and billing settings
+|2 |Workflow files still name the canon's former owner and cannot start |4,000 |Repoint them; make "names the current owner and resolves" a required check |standards, then each caller
+|3 |The default branch is red and every push and pull request inherits it |2,200 |Switch on the differential verdict; one issue per cause |proven-cicd-and-workflows
+|4 |Other workflows that cannot start: an invalid lock pin, a rejected file |2,100 |Wire the existing workflow-totality and lock checks as a required context |standards
+|5 |A bot links to itself on every pull request |1,600 |Remove the comment |App settings (GitNotebooks)
+|6 |Status reports posted on green pull requests |1,300 |Write to the job summary; comment only when not green |standards, hypatia
+|7 |A scanner comments "passed" |1,200 |Comment only on failure |App settings (SonarQube Cloud)
+|8 |The CI gate repeats another workflow's failure as its own failed run, and cancels itself |970 failed, and 4,396 cancelled in three repositories [M] |Post the status and end in success; do not start a superseded evaluation |proven-cicd-and-workflows
+|9 |Dependabot opens the same Actions bump in each repository |619 pull requests and about 1,100 comments |One monthly group, or hold the pins in the canon |rsr-template-repo, then each repository
+|10 |A review bot says it cannot run |280 |Turn that review off, or fund it |App settings (Codex)
+|11 |A scheduled job lacks a credential |190 |Check once; report "could not run"; one issue |hypatia, standards
+|12 |The tamper guard repeats its request for a label |90 |Say it once per pull request |proven-cicd-and-workflows
+|13 |A dated exemption expired |90 |Judge dates on a schedule on the default branch |standards
+|14 |The runner or the network failed |20 |Retry, then "could not run" |proven-cicd-and-workflows
+|===
+
+Row 1 is not mine. The hub session reported it on 2026-12-28: one private
+repository had 51 failed runs by 11:27 UTC that day, and the hub is handling it
+[R]. The daily figure is my arithmetic on the hub's numbers (19 repositories,
+four runs an hour) and is not measured. Private repositories were outside my
+run sample, so nothing in the rest of this document includes it. If it holds,
+it is larger than every other cause while it lasts, and it is the same class as
+row 2: a workflow that cannot start, on a schedule.
+
+A second record from the creating session, also not measured here: on
+2026-12-26 `metadatastician/standards` had no required check on `main`, because
+the ruleset that required three secret scans had been deleted [R]. That bears
+on the plan in one way: nothing in <<plan>> may rely on a required check in the
+canon until one exists again.
+
 [[built]]
 == What has been built since 2026-11-30
 
@@ -385,7 +426,7 @@ repositories it names on 2026-12-28 [M]. Full rows with commits:
 |===
 |# |Cure |State |Evidence
 
-|1 |Gate admission, both fibres |Partly |proven-cicd-and-workflows `src/Assurance/Registry.idr` (2026-12-23) proves "success earns no credit unless a planted fault was caught". No consumer workflow calls it
+|1 |Gate admission, both fibres |Partly |`hyperpolymath/proven-cicd-and-workflows/src/Assurance/Registry.idr` (2026-12-23) proves "success earns no credit unless a planted fault was caught". No consumer workflow calls it
 |2 |Closed-world pre-flight |Partly |standards `estate-allowlist-census.yml` (2026-12-01), for one gate only
 |3 |Call-site validity |Partly |standards: a test of header examples only (2026-12-25)
 |4 |Reference resolver, by sort and reachability |Not built |The older online resolver is still what is wired
@@ -551,10 +592,41 @@ These go through the selector, not this page.
 . Should the build steps be opened as threads on cheaper models, as doctrine 16
   says?
 
+== What comes after this survey, and how the work was split
+
+The creating session relayed three further requests from the owner on
+2026-12-26. They reached this session only on 2026-12-28, after the survey was
+written, so none of them is done here:
+
+* a second phase that works back through history to find every class that has
+  ever been a problem, when it stopped and what stopped it, and then a longer
+  plan in the style of the `ULTRAPLAN` documents in standards;
+* leave to use proofs where a chosen cure depends on one;
+* a loop of discover, prioritise, cure, propagate, with pre-flight, one canary
+  and small batches.
+
+On 2026-12-28 the hub session relayed a week plan from the owner: at most three
+threads at once, this thread to write the ranked list (<<ranked>>) and stop, and
+the fixes to go to cheaper threads later in the week. The two do not agree
+about what this thread does next. I have followed the later and narrower one,
+started no fix and no second phase, and put the question to the owner.
+
+The class table in `estate-notices/notice-classes.jsonl` is the ledger a later
+loop would keep: one row per class with the state of its cure.
+
+How the work was split. Counting, fetching and joining were done by scripts
+(`estate-notices/probes/`); no raw log or run listing was read by a model. Three
+reading tasks were given to sub-agents: attaching the sample, checking the
+portfolio items against current main, and reading the five instrument
+repositories. The request to put such reading on a cheaper model arrived after
+they had run, so they ran on this session's model. The class design, the
+refutation attempts, the estimate and the ranking were done in this session.
+
 == Data and method files
 
 All in `estate-notices/`:
 
+* `ranked-causes.jsonl`: the ranked list in <<ranked>>.
 * `notice-classes.jsonl`: the class table.
 * `sample.jsonl`: the 28 repositories, their stratum and their run counts.
 * `failed-run-causes.jsonl`: one row per repository, class and failure

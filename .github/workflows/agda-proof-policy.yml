@@ -132,6 +132,7 @@ jobs:
         run: |
           guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
             PROOF_REPORT_DIR="$RUNNER_TEMP/proof-report" bash scripts/check-proofs.sh agda
+            bash scripts/receipt-reported.sh "$RUNNER_TEMP/proof-report/agda"
             bash tests/proofs/gate_controls_test.sh agda'
 
       - name: Rocq lane (gate, then planted controls)
@@ -139,6 +140,7 @@ jobs:
         run: |
           guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
             PROOF_REPORT_DIR="$RUNNER_TEMP/proof-report" bash scripts/check-proofs.sh coq
+            bash scripts/receipt-reported.sh "$RUNNER_TEMP/proof-report/coq"
             bash tests/proofs/gate_controls_test.sh coq'
 
       - name: Lean lane (gate, then planted controls)
@@ -146,6 +148,7 @@ jobs:
         run: |
           guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
             PROOF_REPORT_DIR="$RUNNER_TEMP/proof-report" bash scripts/check-proofs.sh lean4
+            bash scripts/receipt-reported.sh "$RUNNER_TEMP/proof-report/lean4"
             bash tests/proofs/gate_controls_test.sh lean4'
 
       # The golden path (re-anchoring plan WO 2.5): `just check` runs the view
@@ -202,8 +205,11 @@ jobs:
       # main only: a receipt names a commit on the default branch (§8.5.3). Each
       # lane's gate wrote its own report above (check-proofs.sh,
       # PROOF_REPORT_DIR), and only a run that passed writes one; nothing is read
-      # back from the log. --emit-run checks the rows with the ledger and reads
-      # the receipt they give with the pinned reader and its negative control.
+      # back from the log. The report names every module, so receipt-reported.sh
+      # gives its totals, which fit one deed line at any size of the shelf; each
+      # lane runs it too, so a pull request shows a report it cannot read.
+      # --emit-run checks the rows with the ledger and reads the receipt they
+      # give with the pinned reader and its negative control.
       # The rows go to the job summary. `bash scripts/grade-receipt.sh --record
       # ROWS` adds them to the ledger and rewrites the receipt, in a pull request
       # that --check and review accept: CI does not write to the repository.
@@ -229,8 +235,9 @@ jobs:
               echo "::error::the $gate gate wrote no receipt report"; exit 1
             fi
             [ "$(sed -n 2p "$f")" = none ] || { echo "::error::the $gate gate reported axioms: $(sed -n 2p "$f")"; exit 1; }
+            reported="$(bash scripts/receipt-reported.sh "$f")"
             bash scripts/grade-receipt.sh --run-row "$prover" --run "$run" --commit "$GITHUB_SHA" \
-              --checker "$(sed -n 1p "$f") (Guix ${guix:0:7})" --reported "$(sed -n 3p "$f")" --axioms none >> "$rows"
+              --checker "$(sed -n 1p "$f") (Guix ${guix:0:7})" --reported "$reported" --axioms none >> "$rows"
           done
           bash scripts/grade-receipt.sh --emit-run "$rows" --out "$RUNNER_TEMP/receipt/theory_praxis.deed"
           {

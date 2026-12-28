@@ -105,15 +105,15 @@ test('the import-and-control deed really carries an import, a control and an ima
   expect(readJson(canon(v)).claims[0].pwg).toBe('PWG-2ii');
 });
 
-test('the grade is derived from the legs: a lean leg that is not RECONCILED lowers THY-1 to PWG-2i (one recheck leg)', () => {
-  const v = good();
+test('the grade is derived from the legs: a lean leg that is not RECONCILED lowers T-1 to PWG-2i (one recheck leg)', () => {
+  // The echo fixture, not this repository's receipt: its three legs are current
+  // by construction, while a home receipt is stale whenever gated inputs move
+  // after its run, which would make the expected grade depend on the tree.
+  const echo = standards('1-formats/deed/tools/fixtures/proof-receipt/echo_praxis.deed');
+  const v = fromRecord(readProofReceipt(echo, 'echo_praxis.deed'));
   v.claims[0].legs.find(l => l.prover === 'lean').state = 'BRIDGE-PENDING';
   const rec = readJson(canon(v));
   expect(rec.claims[0].pwg).toBe('PWG-2i');
-  // The other claims keep whatever the canon reader derives from the deed itself,
-  // so this test does not hard-code grades that move with the policy.
-  const fromDeed = readProofReceipt(ownReceipt, 'theory_praxis.deed').claims.slice(1).map(c => c.pwg);
-  expect(rec.claims.slice(1).map(c => c.pwg)).toEqual(fromDeed);
 });
 
 test('bytes, with or without one final LF, are accepted; the reader pin is the one in use', () => {

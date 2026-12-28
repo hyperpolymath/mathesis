@@ -30,10 +30,10 @@ test('the committed claims validate against the census inventory and the registr
 });
 
 test('X4 pass condition: the census row for maa-framework counts only template stubs', () => {
-  const files = read('./fixtures/maa-framework-314750d.files.jsonl');
+  const files = read('./fixtures/maa-framework-50b2b1b.files.jsonl');
   const row = rows.find(r => r.repo === 'hyperpolymath/maa-framework');
   // The fixture is the census re-run at the very commit the row names.
-  expect(row.commit).toBe('314750d03ec580e2404c70173ac0a0f6f5ea86be');
+  expect(row.commit).toBe('50b2b1b7eded10a8a090b8c3f8344407b2f52f56');
   expect(files).toHaveLength(row.own_files);
   const audit = stubAudit(files);
   expect(audit.verdict).toBe('TEMPLATE-ONLY');

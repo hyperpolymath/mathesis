@@ -27,61 +27,71 @@ than one.
 |===
 |Repository |Own files |Fixtures |Provers (files) |Declarations |Holes |Axioms |Unsafe |Policy |Proof-status doc
 
-|https://github.com/hyperpolymath/echo-types[hyperpolymath/echo-types] |165 |0 |agda 163, lean 1, rocq 1 |1762 |0 |1 |0 |1 |`PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/echo-types[hyperpolymath/echo-types] |187 |0 |agda 183, lean 2, rocq 2 |2065 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/echidna[hyperpolymath/echidna] |163 |84 |agda 28, lean 18, rocq 9, isabelle 6, idris2 41, spark 17, smt-atp 31, why3 1, fstar 6, dafny 1, alloy 1, other 4 |1676 |3 |1 |4 |27 |`docs/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/echidna[hyperpolymath/echidna] |171 |91 |agda 31, lean 22, rocq 9, isabelle 6, idris2 41, spark 17, smt-atp 32, why3 1, fstar 6, dafny 1, alloy 1, other 4 |1877 |3 |1 |4 |27 |`docs/PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/system-et[hyperpolymath/system-et] |102 |0 |agda 80, lean 22 |773 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/system-et[hyperpolymath/system-et] |119 |0 |agda 97, lean 22 |883 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/ordinal-notation[hyperpolymath/ordinal-notation] |82 |0 |agda 78, idris2 2, tla 2 |656 |0 |2 |0 |1 |`docs/status/PROOF-STATUS.adoc`
 
+|https://github.com/hyperpolymath/valence-shell[hyperpolymath/valence-shell] |75 |0 |agda 16, lean 17, rocq 12, isabelle 9, idris2 15, dedukti 1, smt-atp 5 |1279 |3 |0 |0 |0 |`docs/proof-debt.md`
+
+|https://github.com/hyperpolymath/mathesis[hyperpolymath/mathesis] |74 |0 |agda 48, lean 13, rocq 13 |1523 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
+|https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] |72 |36 |agda 66, lean 5, rocq 1 |1444 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/epistemic-types[hyperpolymath/epistemic-types] |69 |33 |agda 69 |590 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/valence-shell[hyperpolymath/valence-shell] |68 |0 |agda 12, lean 17, rocq 12, isabelle 9, idris2 12, dedukti 1, smt-atp 5 |1031 |5 |0 |0 |0 |`docs/proof-debt.md`
+|https://github.com/hyperpolymath/arghda-core[hyperpolymath/arghda-core] |66 |61 |agda 18, lean 11, rocq 9, isabelle 8, idris2 11, smt-atp 9 |50 |4 |5 |0 |2 |—
 
-|https://github.com/hyperpolymath/resource-algebra[hyperpolymath/resource-algebra] |60 |33 |agda 54, lean 5, rocq 1 |1361 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/affinescript[hyperpolymath/affinescript] |61 |0 |agda 30, lean 1, rocq 21, idris2 9 |927 |0 |0 |0 |0 |`docs/PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/affinescript[hyperpolymath/affinescript] |54 |0 |agda 23, lean 1, rocq 21, idris2 9 |568 |0 |0 |0 |0 |`docs/PROOF-NEEDS.adoc`
+|https://github.com/metadatastician/MetaManifold-Evidence[metadatastician/MetaManifold-Evidence] |61 |0 |agda 17, lean 22, rocq 22 |429 |0 |1 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/gnpl[hyperpolymath/gnpl] |53 |8 |lean 49, idris2 4 |737 |4 |7 |0 |0 |`docs/proof-debt.adoc`
+|https://github.com/hyperpolymath/atoma[hyperpolymath/atoma] |57 |0 |agda 15, lean 5, rocq 13, idris2 6, tla 2, smt-atp 16 |592 |0 |0 |0 |5 |`docs/status/PROOF-STATUS.adoc`
 
-|https://github.com/metadatastician/MetaManifold-Evidence[metadatastician/MetaManifold-Evidence] |49 |0 |agda 13, lean 18, rocq 18 |341 |0 |1 |0 |0 |`PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/trope-checker[hyperpolymath/trope-checker] |55 |0 |agda 17, lean 17, rocq 4, idris2 16, creusot 1 |863 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+
+|https://github.com/hyperpolymath/ephapax[hyperpolymath/ephapax] |54 |0 |agda 1, rocq 27, idris2 26 |806 |0 |12 |0 |0 |`formal/PROOF-STATUS.a2ml`
+
+|https://github.com/hyperpolymath/gnpl[hyperpolymath/gnpl] |53 |8 |lean 49, idris2 4 |747 |4 |6 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/hyperpolymath/marches[hyperpolymath/marches] |46 |14 |agda 29, lean 17 |370 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
+|https://github.com/hyperpolymath/choreographic-types[hyperpolymath/choreographic-types] |44 |13 |agda 44 |447 |0 |1 |0 |1 |`PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/absolute-zero[hyperpolymath/absolute-zero] |42 |0 |agda 7, lean 11, rocq 16, isabelle 2, idris2 5, smt-atp 1 |1074 |7 |87 |0 |4 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/protocol-squisher[hyperpolymath/protocol-squisher] |42 |0 |agda 10, lean 4, rocq 4, isabelle 2, idris2 12, tla 6, smt-atp 4 |365 |0 |2 |0 |0 |`provenance/PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/protocol-squisher[hyperpolymath/protocol-squisher] |42 |0 |agda 10, lean 4, rocq 4, isabelle 2, idris2 12, tla 6, smt-atp 4 |378 |0 |2 |0 |0 |`provenance/PROOF-NEEDS.adoc`
+
+|https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] |40 |0 |lean 31, isabelle 9 |693 |4 |0 |0 |0 |`PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/firmboot[hyperpolymath/firmboot] |38 |0 |agda 19, lean 19 |409 |0 |1 |0 |0 |—
 
-|https://github.com/hyperpolymath/trope-checker[hyperpolymath/trope-checker] |38 |0 |agda 10, lean 12, idris2 16 |514 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/januskey[hyperpolymath/januskey] |37 |18 |agda 11, lean 10, rocq 8, idris2 8 |366 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/residual-evidence-types[hyperpolymath/residual-evidence-types] |37 |23 |agda 37 |391 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/choreographic-types[hyperpolymath/choreographic-types] |36 |11 |agda 36 |218 |0 |1 |0 |1 |`PROOF-STATUS.adoc`
-
-|https://github.com/hyperpolymath/arghda-core[hyperpolymath/arghda-core] |32 |32 |agda 13, lean 2, rocq 4, isabelle 4, idris2 7, smt-atp 2 |15 |0 |0 |0 |0 |—
+|https://github.com/metadatastician/standards[metadatastician/standards] |34 |10 |agda 21, idris2 10, spark 2, other 1 |399 |0 |15 |0 |8 |`3-practice/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/secret-types[hyperpolymath/secret-types] |30 |6 |agda 22, lean 7, rocq 1 |304 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/tropical-types[hyperpolymath/tropical-types] |29 |0 |lean 20, isabelle 9 |564 |4 |0 |0 |0 |`PROOF-STATUS.adoc`
-
 |https://github.com/hyperpolymath/my-lang[hyperpolymath/my-lang] |25 |0 |rocq 16, idris2 9 |617 |0 |26 |0 |0 |`docs/proof-debt.md`
+
+|https://github.com/hyperpolymath/jtv-lang[hyperpolymath/jtv-lang] |24 |0 |agda 10, lean 13, idris2 1 |428 |0 |0 |0 |0 |`verification/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/occupancy-types[hyperpolymath/occupancy-types] |24 |2 |agda 8, lean 6, idris2 8, tla 2 |121 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/januskey[hyperpolymath/januskey] |23 |12 |agda 11, lean 2, rocq 2, idris2 8 |223 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/autoformal-fidelity[hyperpolymath/autoformal-fidelity] |21 |8 |agda 21 |97 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
+|https://github.com/metadatastician/hvn-dehallucinator[metadatastician/hvn-dehallucinator] |21 |8 |agda 11, lean 1, rocq 1, idris2 1, tla 7 |655 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/lintel[metadatastician/lintel] |21 |9 |agda 13, lean 7, rocq 1 |240 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
-|https://github.com/metadatastician/hvn-dehallucinator[metadatastician/hvn-dehallucinator] |19 |7 |agda 10, lean 1, rocq 1, idris2 1, tla 6 |640 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/wokelang[hyperpolymath/wokelang] |18 |0 |lean 7, rocq 3, idris2 8 |418 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/JuliaPackageSpitter.jl[hyperpolymath/JuliaPackageSpitter.jl] |17 |12 |agda 17 |87 |1 |1 |1 |1 |`PROOF-NEEDS.adoc`
-
-|https://github.com/hyperpolymath/jtv-lang[hyperpolymath/jtv-lang] |16 |0 |agda 5, lean 10, idris2 1 |301 |0 |0 |0 |0 |`verification/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/nextgen-typing[hyperpolymath/nextgen-typing] |16 |11 |agda 3, lean 6, rocq 7 |118 |4 |0 |0 |0 |`PROOF-STATUS.adoc`
 
@@ -95,13 +105,13 @@ than one.
 
 |https://github.com/hyperpolymath/MetaManifold-WebUI[hyperpolymath/MetaManifold-WebUI] |13 |0 |agda 13 |107 |0 |0 |0 |0 |`proofs/PROOF-STATUS.md`
 
-|https://github.com/hyperpolymath/lithoglyph[hyperpolymath/lithoglyph] |13 |0 |lean 8, idris2 5 |264 |1 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/echidnabot[hyperpolymath/echidnabot] |13 |0 |agda 2, lean 4, rocq 3, idris2 3, smt-atp 1 |82 |5 |0 |0 |0 |`docs/PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/echidnabot[hyperpolymath/echidnabot] |12 |0 |agda 2, lean 4, rocq 3, idris2 3 |82 |5 |0 |0 |0 |`docs/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/lithoglyph[hyperpolymath/lithoglyph] |13 |0 |lean 8, idris2 5 |298 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/phronesis[hyperpolymath/phronesis] |12 |0 |agda 3, lean 3, rocq 1, idris2 2, tla 3 |140 |0 |0 |0 |2 |—
+|https://github.com/hyperpolymath/phronesis[hyperpolymath/phronesis] |12 |0 |agda 3, lean 3, rocq 1, idris2 2, tla 3 |140 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/eclexia[hyperpolymath/eclexia] |11 |0 |agda 1, rocq 6, idris2 4 |218 |0 |5 |0 |1 |`docs/proof-debt.adoc`
+|https://github.com/hyperpolymath/eclexia[hyperpolymath/eclexia] |11 |0 |agda 1, rocq 6, idris2 4 |218 |0 |5 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/hyperpolymath/zigzag-testing[hyperpolymath/zigzag-testing] |11 |0 |agda 5, lean 3, rocq 1, idris2 2 |60 |0 |0 |0 |0 |—
 
@@ -113,15 +123,15 @@ than one.
 
 |https://github.com/hyperpolymath/palimpsest-license[hyperpolymath/palimpsest-license] |7 |4 |agda 5, lean 1, rocq 1 |43 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/mathesis[hyperpolymath/mathesis] |6 |0 |agda 2, lean 3, rocq 1 |51 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/quandledb[hyperpolymath/quandledb] |7 |0 |agda 2, lean 1, idris2 1, tla 3 |55 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/neurophone[hyperpolymath/neurophone] |6 |0 |lean 3, tla 2, dafny 1 |19 |0 |0 |0 |6 |—
 
-|https://github.com/hyperpolymath/autoformal-fidelity[hyperpolymath/autoformal-fidelity] |4 |1 |agda 4 |7 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/catachresis-colloquium/megadog[catachresis-colloquium/megadog] |4 |0 |lean 4 |117 |0 |88 |0 |0 |`docs/PROOF-STATUS.adoc`
+
+|https://github.com/hyperpolymath/oikosbot[hyperpolymath/oikosbot] |4 |0 |agda 1, lean 2, rocq 1 |58 |0 |0 |0 |0 |—
 
 |https://github.com/hyperpolymath/statistikles[hyperpolymath/statistikles] |4 |0 |agda 4 |22 |0 |0 |0 |3 |`PROOF-NEEDS.adoc`
-
-|https://github.com/catachresis-colloquium/megadog[catachresis-colloquium/megadog] |3 |0 |lean 3 |25 |0 |0 |0 |3 |—
 
 |https://github.com/hyperpolymath/contractiles[hyperpolymath/contractiles] |3 |0 |lean 1, tla 2 |13 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
@@ -133,11 +143,7 @@ than one.
 
 |https://github.com/hyperpolymath/ResidualEvidenceTypes.jl[hyperpolymath/ResidualEvidenceTypes.jl] |1 |1 |agda 1 |1 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/bofj-kitt[hyperpolymath/bofj-kitt] |1 |0 |agda 1 |0 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
 |https://github.com/hyperpolymath/invariant-path[hyperpolymath/invariant-path] |1 |0 |agda 1 |16 |0 |0 |0 |0 |—
-
-|https://github.com/hyperpolymath/oikosbot[hyperpolymath/oikosbot] |1 |0 |agda 1 |12 |0 |0 |0 |0 |—
 
 |https://github.com/hyperpolymath/zerostep[hyperpolymath/zerostep] |1 |0 |isabelle 1 |16 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 |===
@@ -148,71 +154,77 @@ than one.
 |===
 |Repository |Own files |Fixtures |Provers (files) |Declarations |Holes |Axioms |Unsafe |Policy |Proof-status doc
 
-|https://github.com/hyperpolymath/proven[hyperpolymath/proven] |927 |60 |lean 14, idris2 906, spark 2, tla 1, other 4 |11166 |22 |368 |10 |0 |`docs/proof-debt-triage-tier-a.adoc`
+|https://github.com/hyperpolymath/proven[hyperpolymath/proven] |962 |73 |agda 4, lean 16, rocq 2, idris2 933, spark 2, tla 1, other 4 |11595 |0 |242 |10 |0 |`docs/proof-debt-triage-tier-a.adoc`
 
-|https://github.com/hyperpolymath/proven-servers[hyperpolymath/proven-servers] |899 |0 |idris2 899 |6242 |3 |3 |0 |0 |`PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/proven-servers[hyperpolymath/proven-servers] |938 |0 |idris2 938 |6359 |0 |2 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/developer-ecosystem[hyperpolymath/developer-ecosystem] |649 |40 |agda 2, lean 3, rocq 274, idris2 347, spark 18, tla 2, other 3 |4024 |91 |6 |61 |2 |`PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/developer-ecosystem[hyperpolymath/developer-ecosystem] |649 |40 |agda 2, lean 3, rocq 274, idris2 347, spark 18, tla 2, other 3 |4024 |91 |6 |61 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/asdf-tool-plugins[hyperpolymath/asdf-tool-plugins] |567 |0 |idris2 567 |11340 |567 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/boj-server-cartridges[hyperpolymath/boj-server-cartridges] |184 |0 |idris2 184 |1500 |0 |3 |0 |0 |—
+|https://github.com/hyperpolymath/iseriser[hyperpolymath/iseriser] |248 |0 |idris2 248 |3932 |0 |0 |0 |0 |`satellites/typedqliser/PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/hypatia[hyperpolymath/hypatia] |77 |37 |agda 7, lean 1, rocq 1, idris2 66, tla 2 |1040 |3 |1 |0 |1 |`verification/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/boj-server-cartridges[hyperpolymath/boj-server-cartridges] |188 |1 |idris2 188 |1516 |0 |3 |0 |0 |—
 
-|https://github.com/hyperpolymath/proven-tests-and-benches[hyperpolymath/proven-tests-and-benches] |75 |29 |idris2 75 |891 |0 |0 |0 |0 |—
+|https://github.com/hyperpolymath/hypatia[hyperpolymath/hypatia] |100 |47 |agda 17, lean 3, rocq 3, idris2 75, tla 2 |1333 |4 |3 |0 |2 |`verification/PROOF-STATUS.adoc`
+
+|https://github.com/hyperpolymath/proven-tests-and-benches[hyperpolymath/proven-tests-and-benches] |89 |38 |agda 4, idris2 85 |1173 |0 |0 |1 |1 |—
 
 |https://github.com/hyperpolymath/ambientops[hyperpolymath/ambientops] |64 |0 |idris2 39, spark 20, other 5 |777 |39 |0 |8 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/typed-wasm[hyperpolymath/typed-wasm] |64 |23 |idris2 64 |1112 |0 |0 |0 |0 |`docs/proof-debt.adoc`
 
-|https://github.com/metadatastician/paint-type[metadatastician/paint-type] |64 |8 |agda 3, lean 2, rocq 1, idris2 51, tla 7 |1149 |4 |0 |8 |3 |`PROOF-STATUS.adoc`
+|https://github.com/metadatastician/paint-type[metadatastician/paint-type] |64 |8 |agda 3, lean 2, rocq 1, idris2 51, tla 7 |1149 |4 |0 |8 |1 |`PROOF-STATUS.adoc`
 
-|https://github.com/metadatastician/gossamer[metadatastician/gossamer] |62 |10 |idris2 53, tla 9 |1868 |0 |0 |8 |0 |`PROOF-NEEDS.md`
-
-|https://github.com/hyperpolymath/ephapax[hyperpolymath/ephapax] |48 |0 |rocq 24, idris2 24 |719 |0 |12 |1 |0 |`formal/PROOF-STATUS.a2ml`
+|https://github.com/metadatastician/gossamer[metadatastician/gossamer] |63 |11 |idris2 54, tla 9 |1943 |0 |0 |8 |0 |`PROOF-NEEDS.md`
 
 |https://github.com/hyperpolymath/ochrance[hyperpolymath/ochrance] |48 |8 |idris2 48 |404 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/metadatastician/cerro-torre[metadatastician/cerro-torre] |38 |0 |idris2 8, spark 28, other 2 |91 |18 |0 |69 |0 |—
+|https://github.com/metadatastician/cerro-torre[metadatastician/cerro-torre] |48 |0 |idris2 18, spark 28, other 2 |305 |18 |0 |69 |0 |—
 
 |https://github.com/hyperpolymath/vcl-ut[hyperpolymath/vcl-ut] |36 |15 |idris2 36 |953 |0 |0 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/catachresis-colloquium/universal-modding-studio[catachresis-colloquium/universal-modding-studio] |29 |0 |idris2 25, spark 3, other 1 |254 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/boj-server[hyperpolymath/boj-server] |26 |0 |idris2 19, tla 6, alloy 1 |421 |4 |22 |0 |0 |`docs/proof-debt.adoc`
+|https://github.com/hyperpolymath/boj-server[hyperpolymath/boj-server] |28 |0 |idris2 21, tla 6, alloy 1 |426 |4 |22 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/metadatastician/vordr[metadatastician/vordr] |26 |2 |idris2 10, spark 12, creusot 2, verus 1, other 1 |129 |0 |0 |4 |0 |—
 
 |https://github.com/hyperpolymath/julia-ecosystem[hyperpolymath/julia-ecosystem] |25 |0 |idris2 25 |399 |15 |9 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/atoma[hyperpolymath/atoma] |24 |0 |agda 4, idris2 4, smt-atp 16 |128 |0 |0 |0 |4 |`docs/status/PROOF-STATUS.adoc`
-
 |https://github.com/hyperpolymath/nextgen-databases[hyperpolymath/nextgen-databases] |24 |3 |idris2 24 |279 |0 |0 |0 |0 |`docs/proof-debt.adoc`
+
+|https://github.com/catachresis-colloquium/IDApTIK[catachresis-colloquium/IDApTIK] |23 |0 |agda 1, idris2 19, creusot 1, verus 2 |441 |0 |2 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
+|https://github.com/hyperpolymath/verisimdb[hyperpolymath/verisimdb] |23 |0 |rocq 10, idris2 13 |506 |3 |43 |0 |0 |`docs/proof-debt.adoc`
+
+|https://github.com/metadatastician/stapeln[metadatastician/stapeln] |23 |8 |idris2 22, alloy 1 |320 |0 |0 |0 |0 |`docs/proof-debt.md`
 
 |https://github.com/hyperpolymath/panll[hyperpolymath/panll] |21 |11 |idris2 17, tla 4 |169 |0 |0 |0 |0 |`docs/proof-debt.adoc`
 
-|https://github.com/hyperpolymath/verisimdb[hyperpolymath/verisimdb] |21 |0 |rocq 10, idris2 11 |424 |3 |43 |0 |0 |`docs/proof-debt.adoc`
-
-|https://github.com/catachresis-colloquium/enaction-engine[catachresis-colloquium/enaction-engine] |20 |3 |agda 1, lean 1, rocq 1, idris2 16, tla 1 |199 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/kategoria[hyperpolymath/kategoria] |19 |0 |agda 5, idris2 14 |326 |1 |0 |0 |0 |`PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/groove[metadatastician/groove] |19 |3 |idris2 19 |185 |0 |0 |0 |0 |—
-
-|https://github.com/metadatastician/stapeln[metadatastician/stapeln] |19 |8 |idris2 18, alloy 1 |294 |0 |0 |0 |0 |`docs/proof-debt.md`
 
 |https://github.com/hyperpolymath/anytype[hyperpolymath/anytype] |18 |1 |idris2 18 |107 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/deed-core[hyperpolymath/deed-core] |18 |0 |idris2 15, spark 3 |161 |0 |0 |10 |0 |—
 
-|https://github.com/hyperpolymath/iseriser[hyperpolymath/iseriser] |18 |0 |idris2 18 |254 |0 |0 |0 |0 |—
-
 |https://github.com/hyperpolymath/lol[hyperpolymath/lol] |18 |0 |agda 3, idris2 15 |314 |0 |2 |0 |2 |`docs/proof-debt.md`
 
-|https://github.com/hyperpolymath/rsr-template-repo[hyperpolymath/rsr-template-repo] |18 |0 |agda 1, lean 2, rocq 1, idris2 11, tla 3 |136 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/proven-cicd-and-workflows[hyperpolymath/proven-cicd-and-workflows] |18 |1 |idris2 17, creusot 1 |245 |2 |0 |0 |0 |—
+
+|https://github.com/hyperpolymath/rsr-template-repo[hyperpolymath/rsr-template-repo] |18 |0 |agda 1, lean 2, rocq 1, idris2 11, tla 3 |148 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/ssg-collection[hyperpolymath/ssg-collection] |18 |0 |lean 1, idris2 6, spark 8, other 3 |108 |3 |0 |2 |0 |`PROOF-NEEDS.adoc`
 
+|https://github.com/hyperpolymath/unified-api-adapter[hyperpolymath/unified-api-adapter] |18 |0 |agda 1, idris2 15, tla 2 |175 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/raze-tui[hyperpolymath/raze-tui] |17 |0 |idris2 3, spark 13, other 1 |59 |0 |0 |2 |0 |—
+
+|https://github.com/hyperpolymath/snifs[hyperpolymath/snifs] |17 |0 |agda 3, lean 1, rocq 1, idris2 11, tla 1 |287 |0 |0 |0 |1 |`PROOF-STATUS.adoc`
+
+|https://github.com/catachresis-colloquium/evil-weevil[catachresis-colloquium/evil-weevil] |14 |0 |idris2 14 |468 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/betlang[hyperpolymath/betlang] |14 |9 |lean 3, idris2 11 |95 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
@@ -220,15 +232,11 @@ than one.
 
 |https://github.com/hyperpolymath/panic-attack[hyperpolymath/panic-attack] |14 |1 |idris2 5, tla 9 |65 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/kategoria[hyperpolymath/kategoria] |13 |0 |idris2 13 |105 |1 |0 |0 |0 |`PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/recon-silly-ation[hyperpolymath/recon-silly-ation] |13 |7 |agda 1, idris2 12 |116 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/robodog-defensive-systems-lab[hyperpolymath/robodog-defensive-systems-lab] |13 |0 |idris2 6, spark 6, other 1 |64 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/snifs[hyperpolymath/snifs] |13 |0 |agda 3, lean 1, rocq 1, idris2 7, tla 1 |223 |0 |0 |0 |1 |`PROOF-STATUS.adoc`
-
-|https://github.com/catachresis-colloquium/IDApTIK[catachresis-colloquium/IDApTIK] |12 |0 |idris2 9, creusot 3 |131 |0 |2 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
-|https://github.com/catachresis-colloquium/evil-weevil[catachresis-colloquium/evil-weevil] |12 |0 |idris2 12 |274 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/catachresis-colloquium/enaction-engine[catachresis-colloquium/enaction-engine] |12 |3 |agda 3, rocq 2, idris2 7 |275 |0 |0 |0 |2 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/Axiom.jl[hyperpolymath/Axiom.jl] |12 |0 |idris2 11, creusot 1 |145 |3 |0 |0 |0 |—
 
@@ -312,11 +320,13 @@ than one.
 
 |https://github.com/hyperpolymath/aerie[hyperpolymath/aerie] |8 |2 |idris2 8 |128 |1 |0 |0 |0 |`PROOF-NEEDS.md`
 
+|https://github.com/hyperpolymath/bofj-kitt[hyperpolymath/bofj-kitt] |8 |0 |agda 1, lean 1, idris2 5, verus 1 |56 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+
 |https://github.com/hyperpolymath/deed-ecosystem[hyperpolymath/deed-ecosystem] |8 |3 |idris2 8 |99 |0 |0 |0 |0 |`deno/PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/laniakea[hyperpolymath/laniakea] |8 |0 |idris2 7, alloy 1 |32 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/maa-framework[hyperpolymath/maa-framework] |8 |1 |agda 3, spark 3, other 2 |11 |0 |0 |1 |2 |`docs/proof-debt.adoc`
+|https://github.com/hyperpolymath/maa-framework[hyperpolymath/maa-framework] |8 |1 |agda 3, spark 3, other 2 |11 |0 |0 |1 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/hyperpolymath/zig-dnssec[hyperpolymath/zig-dnssec] |8 |0 |agda 1, lean 1, rocq 1, idris2 5 |110 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
@@ -324,13 +334,13 @@ than one.
 
 |https://github.com/hyperpolymath/bofig[hyperpolymath/bofig] |7 |0 |idris2 7 |166 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/ddraig-ssg[hyperpolymath/ddraig-ssg] |7 |0 |idris2 7 |236 |0 |0 |0 |0 |`docs/proof-debt.adoc`
+|https://github.com/hyperpolymath/ddraig-ssg[hyperpolymath/ddraig-ssg] |7 |0 |idris2 7 |240 |0 |0 |0 |0 |`docs/proof-debt.adoc`
 
 |https://github.com/hyperpolymath/docudactyl[hyperpolymath/docudactyl] |7 |0 |idris2 7 |223 |0 |0 |0 |0 |—
 
 |https://github.com/hyperpolymath/poly-ssg[hyperpolymath/poly-ssg] |7 |0 |idris2 2, spark 4, other 1 |44 |0 |0 |1 |0 |—
 
-|https://github.com/hyperpolymath/proven-cicd-and-workflows[hyperpolymath/proven-cicd-and-workflows] |7 |1 |idris2 6, creusot 1 |47 |0 |0 |0 |0 |—
+|https://github.com/hyperpolymath/puggle[hyperpolymath/puggle] |7 |0 |agda 1, idris2 4, tla 2 |55 |0 |0 |0 |1 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/somethings-fishy[hyperpolymath/somethings-fishy] |7 |0 |spark 6, other 1 |0 |0 |0 |2 |0 |`PROOF-STATUS.adoc`
 
@@ -342,7 +352,7 @@ than one.
 
 |https://github.com/hyperpolymath/conflow[hyperpolymath/conflow] |6 |0 |tla 6 |8 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
-|https://github.com/hyperpolymath/docmatrix[hyperpolymath/docmatrix] |6 |0 |spark 5, other 1 |0 |0 |0 |0 |0 |`PROOF-NEEDS.md`
+|https://github.com/hyperpolymath/docmatrix[hyperpolymath/docmatrix] |6 |0 |spark 5, other 1 |0 |0 |0 |0 |0 |`verification/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/formatrix-docs[hyperpolymath/formatrix-docs] |6 |0 |spark 5, other 1 |0 |0 |0 |0 |0 |`PROOF-NEEDS.md`
 
@@ -378,7 +388,7 @@ than one.
 
 |https://github.com/hyperpolymath/polyglot-i18n[hyperpolymath/polyglot-i18n] |5 |0 |spark 4, other 1 |0 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/quandledb[hyperpolymath/quandledb] |5 |0 |agda 1, idris2 1, tla 3 |36 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/quintessence[hyperpolymath/quintessence] |5 |0 |agda 1, idris2 2, tla 2 |21 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/reposystem[hyperpolymath/reposystem] |5 |0 |idris2 1, spark 2, other 2 |7 |0 |0 |2 |0 |`PROOF-NEEDS.adoc`
 
@@ -390,9 +400,9 @@ than one.
 
 |https://github.com/hyperpolymath/bebop-ffi[hyperpolymath/bebop-ffi] |4 |0 |idris2 4 |29 |0 |0 |0 |0 |—
 
-|https://github.com/hyperpolymath/cicd-squabbler[hyperpolymath/cicd-squabbler] |4 |0 |spark 2, creusot 1, other 1 |6 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/cicd-squabbler[hyperpolymath/cicd-squabbler] |4 |0 |spark 2, creusot 1, other 1 |10 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/civic-connect[hyperpolymath/civic-connect] |4 |0 |idris2 4 |46 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
+|https://github.com/hyperpolymath/civic-connect[hyperpolymath/civic-connect] |4 |0 |idris2 4 |49 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/conative-gating[hyperpolymath/conative-gating] |4 |0 |idris2 4 |23 |3 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
@@ -409,10 +419,6 @@ than one.
 |https://github.com/hyperpolymath/odds-and-sods-package-manager[hyperpolymath/odds-and-sods-package-manager] |4 |0 |idris2 4 |41 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
 |https://github.com/hyperpolymath/patallm-gallery[hyperpolymath/patallm-gallery] |4 |0 |idris2 4 |113 |6 |0 |0 |0 |`PROOF-NEEDS.md`
-
-|https://github.com/hyperpolymath/quintessence[hyperpolymath/quintessence] |4 |0 |idris2 2, tla 2 |20 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
-|https://github.com/hyperpolymath/unified-api-adapter[hyperpolymath/unified-api-adapter] |4 |0 |idris2 4 |28 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/common-signal[metadatastician/common-signal] |4 |0 |idris2 4 |27 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
@@ -437,6 +443,8 @@ than one.
 |https://github.com/hyperpolymath/cloudguard-server[hyperpolymath/cloudguard-server] |3 |0 |idris2 3 |60 |3 |0 |0 |0 |—
 
 |https://github.com/hyperpolymath/cookie-rebound[hyperpolymath/cookie-rebound] |3 |0 |idris2 3 |83 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
+
+|https://github.com/hyperpolymath/dictask[hyperpolymath/dictask] |3 |0 |agda 1, idris2 2 |21 |2 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/explicit-trust-plane[hyperpolymath/explicit-trust-plane] |3 |0 |idris2 3 |47 |3 |0 |0 |0 |—
 
@@ -478,13 +486,9 @@ than one.
 
 |https://github.com/metadatastician/authority-watch[metadatastician/authority-watch] |3 |0 |idris2 3 |13 |0 |0 |0 |0 |—
 
-|https://github.com/metadatastician/standards[metadatastician/standards] |3 |0 |idris2 3 |66 |0 |0 |0 |0 |`docs/proof-debt.adoc`
-
 |https://github.com/catachresis-colloquium/pong-ping[catachresis-colloquium/pong-ping] |2 |0 |idris2 2 |13 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/cloud-sync-tuner[hyperpolymath/cloud-sync-tuner] |2 |1 |spark 1, other 1 |0 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
-
-|https://github.com/hyperpolymath/dictask[hyperpolymath/dictask] |2 |0 |idris2 2 |17 |2 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/feedback-o-tron[hyperpolymath/feedback-o-tron] |2 |0 |idris2 2 |38 |0 |0 |0 |0 |`PROOF-NEEDS.adoc`
 
@@ -499,10 +503,6 @@ than one.
 |https://github.com/hyperpolymath/panoply[hyperpolymath/panoply] |2 |0 |idris2 2 |14 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/hyperpolymath/phantom-metal-taste[hyperpolymath/phantom-metal-taste] |2 |0 |tla 2 |9 |0 |0 |0 |0 |—
-
-|https://github.com/hyperpolymath/puggle[hyperpolymath/puggle] |2 |0 |idris2 2 |12 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
-
-|https://github.com/hyperpolymath/recon-silly-ation[hyperpolymath/recon-silly-ation] |2 |0 |idris2 2 |25 |0 |0 |0 |0 |`docs/status/PROOF-STATUS.adoc`
 
 |https://github.com/metadatastician/selur[metadatastician/selur] |2 |0 |idris2 2 |23 |4 |0 |0 |0 |—
 

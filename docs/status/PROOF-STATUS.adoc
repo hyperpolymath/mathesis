@@ -15,7 +15,7 @@ reader of PROOF-POLICY §8.5.1.
 
 |THY-1
 |Discharged
-|`PWG-2ii`
+|`PWG-3` (`PWG-2ii` until 2026-12-25)
 |The receipt `verification/receipts/theory_praxis.deed`; the record below
 
 |The token-lattice theorems (next on the theory shelf)
@@ -25,13 +25,15 @@ reader of PROOF-POLICY §8.5.1.
 
 |APP-1 to APP-4, the cohort model of the applied shelf (WO 4.2)
 |Proved in Agda, Rocq and Lean
-|`PWG-2ii`
+|`PWG-3` (`PWG-2ii` until 2026-12-25)
 |The receipt `verification/receipts/theory_praxis.deed`; the record below.
 Claim pins at main `10f9f46` (2026-11-18)
 |===
 
 *Overall*: 5 of 6 obligations are proved in all three provers, and each of the
-5 has a receipt and a derived grade, `PWG-2ii`. None is `PWG-1`: since
+5 has a receipt and a derived grade, `PWG-3` since 2026-12-25: the Rocq and
+Lean receipts are `stale` (§8.4) until a run on main is recorded, and the
+grade was `PWG-2ii` before. No proof was found broken. None is `PWG-1`: since
 standards#1625 (2026-11-17), `PWG-1` needs every counted checker to have run
 in a container image pinned by digest, and the proof lanes run in the pinned
 Guix shell, which the receipt cannot name as such an image. The token-lattice theorems

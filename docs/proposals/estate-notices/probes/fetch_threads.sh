@@ -3,6 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath)
 # Read-only probe used for docs/proposals/estate-notices-survey.adoc, kept as run.
 # Needs gh (REST) and jq, and API read access to each repository it is given.
+# This measures a cohort: every comment and review, whenever written, on the
+# threads opened in the window. It does not bound events by their own date, and
+# it does not see events in the window on threads opened earlier.
 # usage: fetch_threads.sh owner/repo -> threads/<repo>.jsonl : one record per thread event (comment, review, review_comment) on PRs/issues created in window
 set -u
 r="$1"; mkdir -p threads; o="threads/${r/\//__}.jsonl"; : > "$o"

@@ -1,13 +1,17 @@
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath)
 # Assign a cause class to each failed run. Order matters: first match wins.
+# Rules read the raw first error line where there is one (raw_err), because the
+# signature (sig_err) has its digits replaced and would hide a status code.
+# A run whose jobs were not fetched is never given a cause.
 def cls:
-  (.sig_err) as $e | (.sig_job) as $j | (.wf) as $w |
-  if $j=="<no job ran>" then "F1 cannot-start"
+  (if ((.raw_err // "") != "") then .raw_err else .sig_err end) as $e | (.sig_job) as $j | (.wf) as $w |
+  if $j=="<jobs not observed>" then "F? not observed"
+  elif $j=="<no job ran>" then "F1 cannot-start"
   elif ($e|test("invalid lockfile pin|Unable to resolve action")) then "F1 cannot-start"
   elif ($e|test("tamper guard")) then "F3 approval-request"
   elif ($w|test("^CI gate$|^CI / gate$")) or ($e|test("^CI ?/ ?gate failed")) or ($j|test("^CI/gate$")) then "F2 aggregate-echo"
   elif ($e|test("expires_at|waiver-expired|expired acceptance|Forecast baseline expiry|past expir";"i")) then "F4 time-expiry"
-  elif ($e|test("Docker pull failed|Initialize containers|Guix daemon|couldn.t find remote ref|503|timed out|timeout|Service Unavailable|rate limit|ECONNRESET|exit code 139|Segmentation|network|Could not resolve host|TLS|Build Hypatia scanner";"i")) then "F5 infrastructure"
-  elif ($e|test("credential|Token cannot|token|secret|prerequisite missing|must be a full commit SHA \\(got ..\\)|Query repos with open vulnerability|Preflight|permission|Resource not accessible|403|401";"i")) then "F6 credential-or-config-absent"
+  elif ($e|test("Docker pull failed|Initialize containers|Guix daemon|couldn.t find remote ref|\\b50[234]\\b|\\b429\\b|timed out|timeout|Service Unavailable|rate limit|ECONNRESET|exit code 139|Segmentation|network|Could not resolve host|TLS|Build Hypatia scanner";"i")) then "F5 infrastructure"
+  elif ($e|test("credential|Token cannot|token|secret|prerequisite missing|must be a full commit SHA \\(got ..\\)|Query repos with open vulnerability|Preflight|permission|Resource not accessible|\\b40[13]\\b";"i")) then "F6 credential-or-config-absent"
   else "F?" end;

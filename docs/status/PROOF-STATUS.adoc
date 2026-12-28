@@ -375,6 +375,18 @@ just receipt-record ROWS
 |===
 |Date |Change
 
+|2026-12-28
+|The receipt says what the tree says: the Rocq and Lean receipts of run
+44190913019 are `stale`, because #164 and #166 added proofs to the inputs of
+those lanes and no run of the new inputs is recorded yet. A stale receipt
+counts toward no grade, so THY-1 and APP-1 to APP-4 derive `PWG-3` from the
+Agda leg alone. The proofs still check in all three lanes. The claims registry
+reads the receipt at its claim pin (`10f9f46`), so it still shows `PWG-2ii`.
+The gate on main can pass again and list its ledger rows; recording them
+(`just receipt-record`) makes the receipts current. The gate now gives a row
+the totals of a run (`scripts/receipt-reported.sh`): the line that named every
+module had outgrown the 998 octets of a deed line, so no row could be listed.
+
 |2026-11-23
 |The receipt is generated, not written: Mathesis adopts the shared generator
 of standards (`scripts/proof-receipt.sh`, PROOF-POLICY §8.5.1) through

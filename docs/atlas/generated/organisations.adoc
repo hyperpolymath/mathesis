@@ -122,7 +122,7 @@
 * `hyperpolymath/ipfs-overlay` — engineering; 5 own proof files, 17 detected declarations; provers: idris2 5
 * `hyperpolymath/iseriser` — engineering; 248 own proof files, 3932 detected declarations; provers: idris2 248
 * `hyperpolymath/januskey` — theory; 37 own proof files, 366 detected declarations; provers: agda 11, lean 10, rocq 8, idris2 8
-* `hyperpolymath/jtv-lang` — theory; 24 own proof files, 428 detected declarations; provers: agda 10, lean 13, idris2 1
+* `hyperpolymath/jtv-lang` — theory; 28 own proof files, 456 detected declarations; provers: agda 14, lean 13, idris2 1
 * `hyperpolymath/julia-ecosystem` — engineering; 25 own proof files, 399 detected declarations; provers: idris2 25
 * `hyperpolymath/julia-professional-registry` — engineering; 4 own proof files, 18 detected declarations; provers: idris2 4
 * `hyperpolymath/julianiser` — engineering; 9 own proof files, 140 detected declarations; provers: idris2 9

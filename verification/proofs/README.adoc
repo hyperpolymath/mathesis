@@ -33,6 +33,17 @@ its axioms. CI runs it in the pinned Guix shell through `just check-proofs`:
 guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- just check-proofs
 ----
 
+In that shell Rocq and Lean are the pinned channel's packages, and Agda is not:
+it is the official Agda 2.7.0.1 static release binary, packaged in
+`build/agda-release.scm` (owner ruling 2026-12-28: the release binary is the
+estate-wide Agda route). Guix fetches the tarball as a fixed-output download
+with a pinned SHA-256 (hex `975b515a14877ab6bce5bfc641e16c4a3ee52ca5d7f846577dee80aa2145db8a`),
+so a different file fails the build. The package wraps the binary so that
+`Agda_datadir` names its own data directory, and builds the interfaces of
+Agda's primitive modules once. CI fails if the shell's `agda` is any other
+build. Agda's ledger rows record the checker as
+`agda 2.7.0.1 (release binary 975b515a14877ab6, Guix <commit>)`.
+
 The template example proofs (Idris2, TLA+ and one example each for Agda,
 Rocq and Lean) were removed in WO 4.1 of the re-anchoring plan.
 

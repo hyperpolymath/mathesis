@@ -349,6 +349,15 @@ by reading. The trusted base gains `Char` and `String`, the postulates that
 `Applied/IntLaws` reaches through `Agda.Builtin.Int`.
 |===
 
+Provisioning change, 2026-12-28 (owner ruling: the official Agda release
+binary is the estate-wide route). From this change the Agda lane runs the
+static release binary of Agda 2.7.0.1, packaged in `build/agda-release.scm`,
+instead of Guix's source build of the same version. The Agda receipts above
+were earned with Guix's build (`agda 2.7.0.1 (Guix 8edb9da)`); they are not
+re-earned by this change, and no receipt names the release binary until a run
+on main after it merges is recorded with `scripts/grade-receipt.sh --record`.
+The Rocq and Lean lanes are unchanged.
+
 == Verification commands
 
 [source,bash]

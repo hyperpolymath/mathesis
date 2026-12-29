@@ -77,9 +77,9 @@ than one.
 
 |https://github.com/hyperpolymath/secret-types[hyperpolymath/secret-types] |30 |6 |agda 22, lean 7, rocq 1 |304 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/my-lang[hyperpolymath/my-lang] |25 |0 |rocq 16, idris2 9 |617 |0 |26 |0 |0 |`docs/proof-debt.md`
+|https://github.com/hyperpolymath/jtv-lang[hyperpolymath/jtv-lang] |28 |0 |agda 14, lean 13, idris2 1 |456 |0 |0 |0 |0 |`verification/PROOF-STATUS.adoc`
 
-|https://github.com/hyperpolymath/jtv-lang[hyperpolymath/jtv-lang] |24 |0 |agda 10, lean 13, idris2 1 |428 |0 |0 |0 |0 |`verification/PROOF-STATUS.adoc`
+|https://github.com/hyperpolymath/my-lang[hyperpolymath/my-lang] |25 |0 |rocq 16, idris2 9 |617 |0 |26 |0 |0 |`docs/proof-debt.md`
 
 |https://github.com/hyperpolymath/occupancy-types[hyperpolymath/occupancy-types] |24 |2 |agda 8, lean 6, idris2 8, tla 2 |121 |0 |0 |0 |0 |`PROOF-STATUS.adoc`
 

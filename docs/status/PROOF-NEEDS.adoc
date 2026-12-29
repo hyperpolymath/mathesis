@@ -24,7 +24,7 @@ link:../../EXPLAINME.adoc#proof-ledger[proof ledger].
 (backs the `--all-features` rule of the standards upstream dependency
 watch)
 |Agda, re-proved in Rocq and Lean
-|Discharged: the receipt derives `PWG-1`
+|Discharged: the receipt derives `PWG-2ii`
 |`verification/proofs/agda/FeatureReachability.agda`,
 `verification/receipts/theory_praxis.deed`
 
@@ -42,9 +42,9 @@ missing input is missing, in every period after it too, and never zero. A
 verdict is "no" on a known breach and otherwise missing when any value it
 depends on is missing; it is never "yes" then
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2). The
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-2ii` (WO 4.2). The
 middle clause ("otherwise missing") is `verdict-missing`, proved 2026-11-17;
-its receipt is still to be earned
+the receipt covers it since run 44190913019 (2026-11-17)
 |`verification/proofs/agda/Applied/Missing.agda`; Rocq and Lean: `Cohort.v`, `Cohort.lean`
 
 |APP-2
@@ -52,12 +52,13 @@ its receipt is still to be earned
 plus, summed over the periods, receipts minus payments; when a value is
 missing, both sides are missing
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2) for
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-2ii` (WO 4.2) for
 `cash-identity` at the file digests it records. Added 2026-12-25, in Agda,
-Rocq and Lean, no receipt yet (checked outside the pinned Guix shell): the
+Rocq and Lean, ungraded (checked in the pinned Guix shell by run
+52402561779): the
 missing clause is exact, the last closing is missing if and only if the
 previous balance, or a receipt or payment of some period, is missing
-(`closing-missing`, `missing-closing`). Open: the receipt, as for APP-3
+(`closing-missing`, `missing-closing`). Open: a grade, as for APP-3
 |`verification/proofs/agda/Applied/Cash.agda` (`cash-identity`),
 `CashMissing.agda`; Rocq and Lean: `cash_identity`, `closing_missing`,
 `missing_closing`
@@ -67,9 +68,10 @@ previous balance, or a receipt or payment of some period, is missing
 keeps every closing balance at or above its floor, and no smaller
 non-negative amount does
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2) for
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-2ii` (WO 4.2) for
 `gap-sound` and `gap-least` at the file digests it records. Added
-2026-12-25, no receipt yet (checked outside the pinned Guix shell), each in
+2026-12-25, ungraded (checked in the pinned Guix shell by run 52402561779),
+each in
 Agda, Rocq and Lean. Proved: the gap is itself non-negative (`gap-nonneg`,
 `gap-is-least`); the non-negative amounts that meet every floor are exactly
 those at or above the gap (`gap-upward`, `gap-exact`); when the gap is
@@ -80,10 +82,8 @@ antisymmetric (`gap-unique`), as the integer order is (`gap-unique-int`). Refute
 so the least gap is not unique under `Laws` alone
 (`laws-without-antisymmetry`, `gap-not-unique`). Proved, with APP-1: the cash
 verdict is "yes" if and only if the gap is given and at most zero
-(`cash-yes-gap`, `cash-yes-given`). Open:
-`Cohort.v` and `Cohort.lean` changed, so the receipt of APP-1 to APP-4 no
-longer names their digests and must be re-earned in the pinned shell before
-any grade is read; `just receipt-check` was not run (no standards checkout).
+(`cash-yes-gap`, `cash-yes-given`). Open: a grade for these
+additions, whose Agda modules are not among the graded roots of the receipt.
 Whether antisymmetry joins `Laws` is for the owner
 |`verification/proofs/agda/Applied/Cash.agda` (`gap-sound`, `gap-least`),
 `Gap.agda`, `GapExact.agda`, `GapNotUnique.agda`, `GapUnique.agda`,
@@ -94,7 +94,7 @@ Whether antisymmetry joins `Laws` is for the owner
 |Status never upgrades: the evidence status of an output is never stronger
 than the weakest status of the inputs that it depends on
 |Agda, re-checked in Rocq and Lean
-|Proved in Agda, Rocq and Lean; the receipt derives `PWG-1` (WO 4.2)
+|Proved in Agda, Rocq and Lean; the receipt derives `PWG-2ii` (WO 4.2)
 |`verification/proofs/agda/Applied/Missing.agda`; Rocq and Lean: `Cohort.v`, `Cohort.lean`
 |===
 
@@ -114,7 +114,8 @@ restate the same definitions and re-prove every theorem, the integer laws
 included. Every module is gated: no postulate in an Agda import cone, every
 Rocq theorem closed under the global context, and no axiom in any Lean
 theorem. The receipt `verification/receipts/theory_praxis.deed` records the
-three legs of each, and the canon reader derives `PWG-1` for each (2026-11-13).
+three legs of each, and the canon reader derives `PWG-2ii` for each. (It derived `PWG-1` until
+standards#1625, 2026-11-17: PROOF-STATUS.)
 
 No Mathesis obligation concerns an ABI or an FFI: since WO 3.2 the deed
 declares neither capability.

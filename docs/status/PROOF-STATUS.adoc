@@ -15,7 +15,7 @@ reader of PROOF-POLICY §8.5.1.
 
 |THY-1
 |Discharged
-|`PWG-3` (`PWG-2ii` until 2026-12-25)
+|`PWG-2ii`
 |The receipt `verification/receipts/theory_praxis.deed`; the record below
 
 |The token-lattice theorems (next on the theory shelf)
@@ -25,15 +25,13 @@ reader of PROOF-POLICY §8.5.1.
 
 |APP-1 to APP-4, the cohort model of the applied shelf (WO 4.2)
 |Proved in Agda, Rocq and Lean
-|`PWG-3` (`PWG-2ii` until 2026-12-25)
+|`PWG-2ii`
 |The receipt `verification/receipts/theory_praxis.deed`; the record below.
 Claim pins at main `10f9f46` (2026-11-18)
 |===
 
 *Overall*: 5 of 6 obligations are proved in all three provers, and each of the
-5 has a receipt and a derived grade, `PWG-3` since 2026-12-25: the Rocq and
-Lean receipts are `stale` (§8.4) until a run on main is recorded, and the
-grade was `PWG-2ii` before. No proof was found broken. None is `PWG-1`: since
+5 has a receipt and a derived grade, `PWG-2ii`. None is `PWG-1`: since
 standards#1625 (2026-11-17), `PWG-1` needs every counted checker to have run
 in a container image pinned by digest, and the proof lanes run in the pinned
 Guix shell, which the receipt cannot name as such an image. The token-lattice theorems
@@ -96,9 +94,11 @@ missing crate as missing from every build.
 * CI receipt (superseded on 2026-11-17): the same, at main `034f215`, run
   43498592499. It records the inputs manifest and the axioms (none) that
   PROOF-POLICY §8.5.1 now requires (standards `e5a39d7`).
-* CI receipt (current, 2026-11-17): the same, at main `8c55804`, run 44190913019,
+* CI receipt (superseded on 2026-12-28): the same, at main `8c55804`, run 44190913019,
   under the gate of #107. The file SHA-256 is unchanged, and the log reports
   no postulate in the cone.
+* CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
+  The inputs of this leg are unchanged.
 
 |Rocq leg
 |`PROVEN`, route `re-proved`, correspondence `RECONCILED`. Receipt:
@@ -121,11 +121,13 @@ missing crate as missing from every build.
   `absent_under_all_features` closed under the global context.
 * CI receipt (superseded on 2026-11-17): the same, at main `034f215`, run
   43498592499, with the inputs manifest and the axioms (none).
-* CI receipt (current, 2026-11-17): the same, at main `8c55804`, run 44190913019,
+* CI receipt (superseded on 2026-12-28): the same, at main `8c55804`, run 44190913019,
   under the gate of #107. The file SHA-256 is unchanged. `Print Assumptions`
   reports all 11 declarations of the file closed under the global context,
   and the kernel checker `coqchk -o` reports no axiom, type-in-type, unsafe
   (co)fixpoint or assumed positivity in the library or its import cone.
+* CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
+  The file is unchanged; the inputs of the lane gained #164, #166 and #177.
 
 |Lean leg
 |`PROVEN`, route `re-proved`, correspondence `RECONCILED`. Receipt:
@@ -153,10 +155,12 @@ missing crate as missing from every build.
 * CI receipt (superseded on 2026-11-17): the same, at main `034f215`, run
   43498592499, with the inputs manifest and an empty axiom list. That list
   is the vacuous one described below.
-* CI receipt (current, 2026-11-17): the same, at main `8c55804`, run 44190913019,
+* CI receipt (superseded on 2026-12-28): the same, at main `8c55804`, run 44190913019,
   under the gate of #107, with the propositional theorems. The log reports
   "axioms: none for 8 theorem(s) and 48 definition(s) with a source range",
   and the file declares no axiom.
+* CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
+  The file is unchanged; the inputs of the lane gained #164, #166 and #177.
 * Axiom evidence, corrected 2026-11-17. Every THY-1 result in this file is a
   `def` (the leg is Type-valued, like the Agda), and until 2026-11-17 the
   gate audited theorems only. So the empty `(axioms)` element of the Lean
@@ -176,8 +180,8 @@ missing crate as missing from every build.
   range". `absent_under_all_features` and the other five carry each
   definition in their own `#print axioms` cone as well. No axiom was found, so none had
   to be removed. The CI receipt under the fixed gate was earned on
-  2026-11-17 (run 44190913019, main `8c55804`, above), so the current receipt's
-  axiom evidence for this leg is no longer the vacuous one.
+  2026-11-17 (run 44190913019, main `8c55804`, above), so the axiom evidence for
+  this leg is no longer the vacuous one, in that receipt or the current one.
 
 |Why neither leg is transported
 |Lambdapi's Rocq and Lean exports translate before elaboration and drop
@@ -255,7 +259,7 @@ same reader derives
 pinned CI run on the exact source commit (PROOF-POLICY §8.2). Standards#1625
 then required the checker's image, pinned by digest, on each receipt; the
 pinned Guix shell is not such an image, so the reader derives `PWG-2ii`.
-The receipts are unchanged. The commits: `336768958d01` until 2026-11-13, `034f215` until 2026-11-17, `8c55804` since. The grade holds while those receipts stay
+The receipts are unchanged. The commits: `336768958d01` until 2026-11-13, `034f215` until 2026-11-17, `8c55804` until 2026-12-28, `4c3076c` since. From 2026-12-25 to 2026-12-28 the grade was `3`: the Rocq and Lean receipts were `stale` (§8.4). The grade holds while those receipts stay
 current: a later commit that breaks a leg, or a run that cannot be repeated,
 drops it (§8.4). Before 2026-11-10 it was `2ii`, because each receipt came
 from a local run.
@@ -296,9 +300,10 @@ stated by no declaration (proof audit 2026-11-16, finding 33).
 |`PROVEN`, route `re-proved`. `verification/proofs/coq/Cohort.v`, Rocq
 8.18.0. The gate's `Print Assumptions` finds all 89 theorems closed under
 the global context, and since 2026-11-17 every definition and fixpoint as
-well: 134 declarations in all. The current receipt (run 44190913019) covers all
-of them; the receipt before it (run 43498592499) covered 82 theorems, before
-the seven of APP-1's middle clause. The kernel
+well. The current receipt (run 52402561779) covers all 172 declarations of the
+file, the theorems added for APP-2 and APP-3 on 2026-12-25 (#166) among them;
+the receipt before it (run 44190913019) covered 134, and run 43498592499
+covered 82 theorems, before the seven of APP-1's middle clause. The kernel
 checker `coqchk -o` finds no axiom, type-in-type, unsafe (co)fixpoint or
 assumed positivity in the compiled library or its import cone, the
 standard library included (gate, 2026-11-17). The standard library's
@@ -307,11 +312,11 @@ file.
 
 |Lean leg
 |`PROVEN`, route `re-proved`. `verification/proofs/lean4/Cohort.lean`,
-Lean 4.29.0, core only. The gate's audit finds no axiom in any of the 102
-theorems or in the 128 definitions with a source range, and the file
-declares no axiom of its own. The current receipt (run 44190913019) covers all of
-them; the receipt before it covered 95 theorems, before the seven of APP-1's
-middle clause. No `simp`, `omega` or `ac_rfl`: each brings `propext` in.
+Lean 4.29.0, core only. The gate's audit finds no axiom in any of the 137
+theorems or in the 135 definitions with a source range, and the file
+declares no axiom of its own. The current receipt (run 52402561779) covers all of
+them; the receipt before it (run 44190913019) covered 102 theorems and 128
+definitions, before #166, and run 43498592499 covered 95 theorems. No `simp`, `omega` or `ac_rfl`: each brings `propext` in.
 
 |Statement correspondence (§2.2)
 |Compared by reading, item by item. Each target restates every Agda
@@ -338,9 +343,9 @@ Residual assumptions: none in any leg.
 
 |Machine receipt (§8.5.1)
 |`verification/receipts/theory_praxis.deed`, with THY-1. The current receipts
-come from CI run 44190913019 on main `8c55804` (Agda 2.7.0.1, Rocq 8.18.0,
-Lean 4.29.0, pinned Guix `8edb9da`), the first under the gate of #107; the
-receipts of run 43498592499 on main `034f215` are superseded. Each records the inputs manifest of its
+come from CI run 52402561779 on main `4c3076c` (Agda 2.7.0.1, Rocq 8.18.0,
+Lean 4.29.0, pinned Guix `8edb9da`); the receipts of runs 43498592499 on
+main `034f215` and 44190913019 on main `8c55804` are superseded. Each records the inputs manifest of its
 prover and no axiom. The canon reader at standards `b8b20d6` derives `PWG-2ii`
 for each of APP-1 to APP-4 (no digest-pinned checker image, standards#1625), and `just receipt-check`
 (the shared generator: the receipt regenerated from the run ledger, the git
@@ -374,6 +379,17 @@ just receipt-record ROWS
 [cols="1,3",options="header"]
 |===
 |Date |Change
+
+|2026-12-28
+|The receipt is earned again from CI run 52402561779 on main `4c3076c` (#176), for
+THY-1 and APP-1 to APP-4 in Agda, Rocq and Lean. The receipts of run
+44190913019 are superseded, and the reader derives `PWG-2ii` for all five
+again. The Rocq and Lean receipts cover every gated file of their lane, so
+they now cover the token and trust-expression proofs too, but those are not
+claims of this receipt and stay ungraded. So do the theorems added for APP-2
+and APP-3 by #166: their Agda modules are not in the cone of the receipt's
+graded roots. The claim pins still name the receipt at `10f9f46`; they can
+move once this one is on main.
 
 |2026-12-28
 |The receipt says what the tree says: the Rocq and Lean receipts of run

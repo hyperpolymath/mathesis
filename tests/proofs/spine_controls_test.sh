@@ -88,9 +88,29 @@ plant_clash() {
     > "$t/$controls/agda/$name.agda"
 }
 
+# Agda keeps the interfaces of its own primitive modules in <data dir>/lib/prim/_build.
+# A packaged Agda whose store path is read-only and ships without them (the
+# pinned Guix agda 2.7.0.1) cannot check any module, so this gives it a writable
+# copy of its data directory, as scripts/check-proofs.sh does. The copy holds
+# Agda's own library unchanged; only the interfaces are written there.
+writable_agda_data() {
+  local agda_data
+  [[ -z "${Agda_datadir:-}" ]] || return 0
+  agda_data="$(agda --print-agda-data-dir 2>/dev/null || true)"
+  if [[ -n "$agda_data" && ! -d "$agda_data/lib/prim/_build" && ! -w "$agda_data/lib/prim" ]]; then
+    Agda_datadir="$t/agda-data"
+    mkdir -p "$Agda_datadir"
+    cp -r "$agda_data/." "$Agda_datadir/" || die "could not copy Agda's data directory $agda_data"
+    chmod -R u+w "$Agda_datadir"
+    export Agda_datadir
+    echo "Agda data directory is read-only without interfaces; using a writable copy"
+  fi
+}
+
 run_agda() {
   local file want
   command -v agda >/dev/null || die "agda not found on PATH"
+  writable_agda_data
   same_files "$agda_table" agda
   mkdir -p "$t/$proofs/agda" "$t/$controls/agda"
   cp "$root/$proofs"/agda/Codec*.agda "$t/$proofs/agda/"

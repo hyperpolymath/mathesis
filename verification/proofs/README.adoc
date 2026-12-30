@@ -21,7 +21,20 @@ link:../../docs/theory/README.adoc[the theory shelf].
 
 |`<prover>/MANIFEST`
 |The modules that the proof gate checks (`gated`)
+
+|`provenance/`
+|The programs and the table by which files moved from another repository are
+compared with their source
 |===
+
+The `Codec*` sources are the canonical-form spine moved from
+`metadatastician/kyq` (D13). `bash scripts/check-d13-identity.sh [KYQ_CLONE]`
+checks that each of them, and each moved control, is its source at the revision
+`provenance/d13-identity.tsv` names, under the program that row names. It is run
+by hand and is not part of `just check`. Their negative controls are in
+`tests/proofs/controls/`: `tests/proofs/spine_controls_test.sh agda|coq`
+requires each to be refused with its own message, and
+`tests/proofs/gate_controls_test.sh` runs it in the Agda and Rocq lanes.
 
 == Checking
 

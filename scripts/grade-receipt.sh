@@ -91,8 +91,9 @@ receipt_header() {
 ;; proof lanes in the pinned Guix shell is one row a prover; its current
 ;; receipt carries the inputs manifest of that prover and the axioms the run
 ;; reported (none). No row names a container image pinned by digest, so no
-;; claim is PWG-1 (§8.2, standards#1625): the generator and the reader derive
-;; PWG-2ii. Earlier receipts stay as superseded receipts, each with a reason.
+;; claim is PWG-1 (§8.2, standards#1625). Each claim below records the grade the
+;; generator and the reader derive for it; this header states none. Earlier
+;; receipts stay as superseded receipts, each with a reason.
 ;; The trusted base is each prover-supplied postulate that the Agda import
 ;; cones reach (agda --dependency-graph): the four of Agda.Primitive, and Char
 ;; and String, which Applied/IntLaws reaches through Agda.Builtin.Int. Agda

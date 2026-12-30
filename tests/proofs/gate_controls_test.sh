@@ -32,7 +32,7 @@
 # main (a fifth, behind a `Print Assumptions`, failed there only through the
 # miscount); a functor holding an Admitted passed too (measured 2026-12-30). A
 # functor, whose fields cannot be named, fails; a Module Type, which holds no
-# constant, passes. Rocq tree controls (tree_<Name> below) write the proof
+# constant, passes. Rocq tree controls (tree_<name> below, <name> in snake case) write the proof
 # directory themselves. A compiled library already beside the sources (a stale
 # one of a quarantined module, one of a module listed later, one with no
 # source), a library or plugin reached through COQPATH, XDG_DATA_HOME,
@@ -82,7 +82,7 @@ t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 # Each list holds "Name|body" entries; a body may span lines.
 must_pass=() must_fail=() tree_pass=() tree_fail=() ctl_env=()
 declare -A must_say=()
-# The tree_<Name> functions are called by name, in run_tree.
+# The tree_<name> functions are called by name, in run_tree (see control_fn).
 # shellcheck disable=SC2317
 case "$prover" in
   agda)  ext=agda
@@ -97,11 +97,11 @@ postulate X : Set')
          # repository file outside its source root, which the audit did not
          # scan and the receipt's cone omits (passed before 2026-12-30).
          # shellcheck disable=SC2317
-         tree_LibraryInclude() { mkdir -p "$1/../../../docs/evil"
-           printf '%s\n' 'name: mathesis' 'include: . ../../../docs/evil' > "$1/mathesis.agda-lib"
-           printf '%s\n' 'module Lib where' 'data Nat : Set where' '  zero : Nat' '  suc : Nat -> Nat' 'answer : Nat' 'answer = suc zero' > "$1/../../../docs/evil/Lib.agda"
-           printf '%s\n' 'module Main where' 'open import Agda.Builtin.Equality' 'open import Lib' 'thm : answer ≡ suc zero' 'thm = refl' > "$1/Main.agda"
-           echo 'verification/proofs/agda|Main.agda|gated| control' > "$1/MANIFEST"; }
+         tree_library_include() { local pdir="$1"; mkdir -p "$pdir/../../../docs/evil"
+           printf '%s\n' 'name: mathesis' 'include: . ../../../docs/evil' > "$pdir/mathesis.agda-lib"
+           printf '%s\n' 'module Lib where' 'data Nat : Set where' '  zero : Nat' '  suc : Nat -> Nat' 'answer : Nat' 'answer = suc zero' > "$pdir/../../../docs/evil/Lib.agda"
+           printf '%s\n' 'module Main where' 'open import Agda.Builtin.Equality' 'open import Lib' 'thm : answer ≡ suc zero' 'thm = refl' > "$pdir/Main.agda"
+           echo 'verification/proofs/agda|Main.agda|gated| control' > "$pdir/MANIFEST"; }
          tree_fail=(LibraryInclude)
          must_say[LibraryInclude]='Failed to find source of module Lib' ;;
   coq)   ext=v
@@ -222,82 +222,85 @@ $ok")
          done
          must_say[PlantedFunctor]='is not a plain Module structure'
          for u in MLDeclareCore MLDeclareSplit MLDeclareAttr; do must_say[$u]='the source holds the word ML'; done
-         # A tree control: tree_<Name> <proof dir> <scratch dir> writes the
+         # A tree control: tree_<name> <proof dir> <scratch dir> writes the
          # sources, the MANIFEST and any compiled library, and may set ctl_env.
          uip='Set Definitional UIP.
 Inductive seq {A} (a:A) : A -> SProp := srefl : seq a a.
 Definition transport {A} (P : A -> Type) {a b : A} (e : seq a b) (x : P a) : P b := match e with srefl _ => x end.
 Definition hard : Prop := True.'
          prebuilt() { # dir name body: compile name.v elsewhere and leave only name.vo in dir
-           mkdir -p "$2.src"; printf '%s\n' "$3" > "$2.src/$(basename "$2").v"
-           (cd "$2.src" && coqc -q "$(basename "$2").v") && cp "$2.src/$(basename "$2").vo" "$1/"
+           local dir="$1" stem="$2" body="$3"
+           mkdir -p "$stem.src"; printf '%s\n' "$body" > "$stem.src/$(basename "$stem").v"
+           (cd "$stem.src" && coqc -q "$(basename "$stem").v") && cp "$stem.src/$(basename "$stem").vo" "$dir/"
          }
-         gated() { printf '%s\n' "$3" > "$1/$2.v"; echo "verification/proofs/coq|$2.v|gated| control" >> "$1/MANIFEST"; }
-         tree_ChainClean() { gated "$1" A 'Definition valid : Prop := True.'
-           gated "$1" B "Require A. Theorem main : A.valid. Proof. exact I. Qed."; }
-         tree_CoqRcPrints() { mkdir -p "$2/config/coq"; echo 'Print Assumptions nat.' > "$2/config/coq/coqrc"
-           ctl_env=(XDG_CONFIG_HOME="$2/config"); gated "$1" CoqRcPrints "$ok"; }
-         tree_StaleQuarantine() { prebuilt "$1" "$2/Q" 'Definition valid : Prop := True.'
-           printf '%s\n' 'Definition valid : Prop := False.' 'Theorem q : valid. Proof. exact I. Qed.' > "$1/Q.v"
-           echo 'verification/proofs/coq|Q.v|quarantine| control' > "$1/MANIFEST"
-           gated "$1" B 'Require Q. Theorem main : Q.valid. Proof. exact I. Qed.'; }
-         tree_StaleListedLater() { prebuilt "$1" "$2/A" 'Definition valid : Prop := True.'
-           gated "$1" B 'Require A. Theorem main : A.valid. Proof. exact I. Qed.'
-           gated "$1" A 'Definition valid : Prop := False.'; }
-         tree_SourcelessLibrary() { prebuilt "$1" "$2/Dep" "$uip"
-           gated "$1" Main "Require Dep. Notation transport := Dep.transport.
+         gated() { local pdir="$1" name="$2" body="$3"; printf '%s\n' "$body" > "$pdir/$name.v"; echo "verification/proofs/coq|$name.v|gated| control" >> "$pdir/MANIFEST"; }
+         tree_chain_clean() { local pdir="$1"; gated "$pdir" A 'Definition valid : Prop := True.'
+           gated "$pdir" B "Require A. Theorem main : A.valid. Proof. exact I. Qed."; }
+         tree_coq_rc_prints() { local pdir="$1" scratch="$2"; mkdir -p "$scratch/config/coq"; echo 'Print Assumptions nat.' > "$scratch/config/coq/coqrc"
+           ctl_env=(XDG_CONFIG_HOME="$scratch/config"); gated "$pdir" CoqRcPrints "$ok"; }
+         tree_stale_quarantine() { local pdir="$1" scratch="$2"; prebuilt "$pdir" "$scratch/Q" 'Definition valid : Prop := True.'
+           printf '%s\n' 'Definition valid : Prop := False.' 'Theorem q : valid. Proof. exact I. Qed.' > "$pdir/Q.v"
+           echo 'verification/proofs/coq|Q.v|quarantine| control' > "$pdir/MANIFEST"
+           gated "$pdir" B 'Require Q. Theorem main : Q.valid. Proof. exact I. Qed.'; }
+         tree_stale_listed_later() { local pdir="$1" scratch="$2"; prebuilt "$pdir" "$scratch/A" 'Definition valid : Prop := True.'
+           gated "$pdir" B 'Require A. Theorem main : A.valid. Proof. exact I. Qed.'
+           gated "$pdir" A 'Definition valid : Prop := False.'; }
+         tree_sourceless_library() { local pdir="$1" scratch="$2"; prebuilt "$pdir" "$scratch/Dep" "$uip"
+           gated "$pdir" Main "Require Dep. Notation transport := Dep.transport.
 Theorem main : Dep.hard. Proof. exact I. Qed."; }
          lib_via() { # dir scratch var: Evil.vo reachable only through the variable
-           local d="$2/env"; case "$3" in XDG_DATA_HOME|XDG_DATA_DIRS) d="$2/env/coq" ;; esac
-           mkdir -p "$d"; prebuilt "$d" "$2/Evil" "$uip"; ctl_env=("$3=$2/env")
-           gated "$1" "Via$3" "Require Evil. Notation transport := Evil.transport.
+           local pdir="$1" scratch="$2" var="$3"
+           local d="$scratch/env"; case "$var" in XDG_DATA_HOME|XDG_DATA_DIRS) d="$scratch/env/coq" ;; *) ;; esac  # any other variable searches $scratch/env itself
+           mkdir -p "$d"; prebuilt "$d" "$scratch/Evil" "$uip"; ctl_env=("$var=$scratch/env")
+           gated "$pdir" "Via$var" "Require Evil. Notation transport := Evil.transport.
 Theorem main : Evil.hard. Proof. exact I. Qed."; }
-         tree_EnvCoqPath() { lib_via "$1" "$2" COQPATH; }
-         tree_EnvXdgDataHome() { lib_via "$1" "$2" XDG_DATA_HOME; }
-         tree_EnvXdgDataDirs() { lib_via "$1" "$2" XDG_DATA_DIRS; }
-         tree_EnvOcamlPath() { mkdir -p "$2/ocaml/gatefilt"
-           printf '%s\n' 'requires = "unix"' 'package "plugin" (' '  directory = "."' '  archive(native) = "filt.cmxs"' '  plugin(native) = "filt.cmxs"' ')' > "$2/ocaml/gatefilt/META"
-           echo 'not a plugin' > "$2/ocaml/gatefilt/filt.cmxs"; ctl_env=(OCAMLPATH="$2/ocaml")
-           gated "$1" EnvOcamlPath "Declare ML Module \"gatefilt.plugin\".
+         tree_env_coq_path() { local pdir="$1" scratch="$2"; lib_via "$pdir" "$scratch" COQPATH; }
+         tree_env_xdg_data_home() { local pdir="$1" scratch="$2"; lib_via "$pdir" "$scratch" XDG_DATA_HOME; }
+         tree_env_xdg_data_dirs() { local pdir="$1" scratch="$2"; lib_via "$pdir" "$scratch" XDG_DATA_DIRS; }
+         tree_env_ocaml_path() { local pdir="$1" scratch="$2"; mkdir -p "$scratch/ocaml/gatefilt"
+           printf '%s\n' 'requires = "unix"' 'package "plugin" (' '  directory = "."' '  archive(native) = "filt.cmxs"' '  plugin(native) = "filt.cmxs"' ')' > "$scratch/ocaml/gatefilt/META"
+           echo 'not a plugin' > "$scratch/ocaml/gatefilt/filt.cmxs"; ctl_env=(OCAMLPATH="$scratch/ocaml")
+           gated "$pdir" EnvOcamlPath "Declare ML Module \"gatefilt.plugin\".
 $ok"; }
-         tree_LoadOutside() { mkdir -p "$2"; echo 'Definition hard : Prop := True.' > "$2/defs.v"
-           gated "$1" LoadOutside "Load \"$2/defs\".
+         tree_load_outside() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; echo 'Definition hard : Prop := True.' > "$scratch/defs.v"
+           gated "$pdir" LoadOutside "Load \"$scratch/defs\".
 Theorem main : hard. Proof. exact I. Qed."; }
-         tree_LoadAfterNumeral() { mkdir -p "$2"; echo 'Definition hard : Prop := True.' > "$2/defs.v"
-           gated "$1" LoadAfterNumeral "Timeout 5Load \"$2/defs\".
+         tree_load_after_numeral() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; echo 'Definition hard : Prop := True.' > "$scratch/defs.v"
+           gated "$pdir" LoadAfterNumeral "Timeout 5Load \"$scratch/defs\".
 Theorem main : hard. Proof. exact I. Qed."; }
          fake_coqlib() { # scratch: a copy of coqc's library directory, with its coq-core beside it
+           local scratch="$1"
            local lib core f; lib="$(coqc -where)"; core="$(coqc -config | sed -n 's/^COQCORELIB=//p')"
-           mkdir -p "$1/lib/coq/user-contrib" "$1/lib/coq-core"
-           for f in "$lib"/*; do [ "${f##*/}" = user-contrib ] || ln -s "$f" "$1/lib/coq/"; done
-           for f in "$lib"/user-contrib/*; do ln -s "$f" "$1/lib/coq/user-contrib/"; done
-           for f in "$core"/*; do ln -s "$f" "$1/lib/coq-core/"; done; }
-         tree_EnvCoqLib() { fake_coqlib "$2"; prebuilt "$2/lib/coq/user-contrib" "$2/Evil" "$uip"
-           ctl_env=(COQLIB="$2/lib/coq"); gated "$1" EnvCoqLib "Require Evil. Notation transport := Evil.transport.
+           mkdir -p "$scratch/lib/coq/user-contrib" "$scratch/lib/coq-core"
+           for f in "$lib"/*; do [[ "${f##*/}" = "user-contrib" ]] || ln -s "$f" "$scratch/lib/coq/"; done
+           for f in "$lib"/user-contrib/*; do ln -s "$f" "$scratch/lib/coq/user-contrib/"; done
+           for f in "$core"/*; do ln -s "$f" "$scratch/lib/coq-core/"; done; }
+         tree_env_coq_lib() { local pdir="$1" scratch="$2"; fake_coqlib "$scratch"; prebuilt "$scratch/lib/coq/user-contrib" "$scratch/Evil" "$uip"
+           ctl_env=(COQLIB="$scratch/lib/coq"); gated "$pdir" EnvCoqLib "Require Evil. Notation transport := Evil.transport.
 Theorem main : Evil.hard. Proof. exact I. Qed."; }
-         tree_EnvCoqCoreLib() { fake_coqlib "$2"; mkdir -p "$2/lib/gatefilt"
-           printf '%s\n' 'package "plugin" (' '  directory = "."' '  archive(native) = "filt.cmxs"' '  plugin(native) = "filt.cmxs"' ')' > "$2/lib/gatefilt/META"
-           echo 'not a plugin' > "$2/lib/gatefilt/filt.cmxs"; ctl_env=(COQCORELIB="$2/lib/coq-core")
-           gated "$1" EnvCoqCoreLib "Declare ML Module \"gatefilt.plugin\".
+         tree_env_coq_core_lib() { local pdir="$1" scratch="$2"; fake_coqlib "$scratch"; mkdir -p "$scratch/lib/gatefilt"
+           printf '%s\n' 'package "plugin" (' '  directory = "."' '  archive(native) = "filt.cmxs"' '  plugin(native) = "filt.cmxs"' ')' > "$scratch/lib/gatefilt/META"
+           echo 'not a plugin' > "$scratch/lib/gatefilt/filt.cmxs"; ctl_env=(COQCORELIB="$scratch/lib/coq-core")
+           gated "$pdir" EnvCoqCoreLib "Declare ML Module \"gatefilt.plugin\".
 $ok"; }
          # The MANIFEST reads one way: the receipt's input set took Dep.v as
          # not gated while the gate read it as gated (a NUL byte), and took a
          # last line with no newline as gated while the gate never read it.
-         tree_NulStatus() { printf '%s\n' 'Definition k := 2.' > "$1/Dep.v"
-           printf 'verification/proofs/coq|Dep.v|gat\000ed| control\n' > "$1/MANIFEST"
-           gated "$1" Top 'Require Dep. Theorem t : Dep.k = 2. Proof. reflexivity. Qed.'; }
-         tree_NoFinalNewline() { gated "$1" A "$ok"; printf '%s\n' 'Theorem bad : False. Proof. exact I. Qed.' > "$1/Q.v"
-           echo 'verification/proofs/coq|Q.v|quarantine| control' >> "$1/MANIFEST"
-           printf 'verification/proofs/coq|Q.v|gated| control' >> "$1/MANIFEST"; }
-         tree_DuplicateEntry() { gated "$1" A "$ok"; gated "$1" B "$ok"; gated "$1" A "$ok"; }
-         tree_UnknownStatus() { gated "$1" A "$ok"; printf '%s\n' 'Theorem bad : False. Proof. exact I. Qed.' > "$1/Q.v"
-           echo 'verification/proofs/coq|Q.v|gatd| control' >> "$1/MANIFEST"; }
-         tree_DotSegment() { gated "$1" A "$ok"; echo 'verification/proofs/coq/.|A.v|gated| control' >> "$1/MANIFEST"; }
-         tree_GatedSymlink() { mkdir -p "$2"; printf '%s\n' "$ok" > "$2/Outside.v"; ln -s "$2/Outside.v" "$1/GatedSymlink.v"
-           echo 'verification/proofs/coq|GatedSymlink.v|gated| control' > "$1/MANIFEST"; }
-         tree_QuarantineNotSource() { prebuilt "$1" "$2/Evil" "$uip"
-           echo 'verification/proofs/coq|Evil.vo|quarantine| control' > "$1/MANIFEST"
-           gated "$1" Main "Require Evil. Notation transport := Evil.transport.
+         tree_nul_status() { local pdir="$1"; printf '%s\n' 'Definition k := 2.' > "$pdir/Dep.v"
+           printf 'verification/proofs/coq|Dep.v|gat\000ed| control\n' > "$pdir/MANIFEST"
+           gated "$pdir" Top 'Require Dep. Theorem t : Dep.k = 2. Proof. reflexivity. Qed.'; }
+         tree_no_final_newline() { local pdir="$1"; gated "$pdir" A "$ok"; printf '%s\n' 'Theorem bad : False. Proof. exact I. Qed.' > "$pdir/Q.v"
+           echo 'verification/proofs/coq|Q.v|quarantine| control' >> "$pdir/MANIFEST"
+           printf 'verification/proofs/coq|Q.v|gated| control' >> "$pdir/MANIFEST"; }
+         tree_duplicate_entry() { local pdir="$1"; gated "$pdir" A "$ok"; gated "$pdir" B "$ok"; gated "$pdir" A "$ok"; }
+         tree_unknown_status() { local pdir="$1"; gated "$pdir" A "$ok"; printf '%s\n' 'Theorem bad : False. Proof. exact I. Qed.' > "$pdir/Q.v"
+           echo 'verification/proofs/coq|Q.v|gatd| control' >> "$pdir/MANIFEST"; }
+         tree_dot_segment() { local pdir="$1"; gated "$pdir" A "$ok"; echo 'verification/proofs/coq/.|A.v|gated| control' >> "$pdir/MANIFEST"; }
+         tree_gated_symlink() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; printf '%s\n' "$ok" > "$scratch/Outside.v"; ln -s "$scratch/Outside.v" "$pdir/GatedSymlink.v"
+           echo 'verification/proofs/coq|GatedSymlink.v|gated| control' > "$pdir/MANIFEST"; }
+         tree_quarantine_not_source() { local pdir="$1" scratch="$2"; prebuilt "$pdir" "$scratch/Evil" "$uip"
+           echo 'verification/proofs/coq|Evil.vo|quarantine| control' > "$pdir/MANIFEST"
+           gated "$pdir" Main "Require Evil. Notation transport := Evil.transport.
 Theorem main : Evil.hard. Proof. exact I. Qed."; }
          # A toolchain that carries a library or an OCaml plugin beyond Rocq's
          # own: wrappers for coqc and coqchk, first on PATH, give them a copy
@@ -308,118 +311,121 @@ Theorem main : Evil.hard. Proof. exact I. Qed."; }
          # where decl compiles a library Evil that declares decl and puts it
          # in the copy's user-contrib, or in its theories as Coq.Evil.
          fake_toolchain() {
+           local scratch="$1"
            local lib core f t
            lib="$(coqc -where)"; core="$(coqc -config | sed -n 's/^COQCORELIB=//p')"
-           mkdir -p "$1/lib/coq" "$1/lib/coq-core" "$1/bin" "$1/src"
+           mkdir -p "$scratch/lib/coq" "$scratch/lib/coq-core" "$scratch/bin" "$scratch/src"
            # Rocq resolves the links of what it finds under its library, so
            # the directories it reads are copied, not linked.
-           for f in "$lib"/*; do case "${f##*/}" in user-contrib|theories) cp -r "$f" "$1/lib/coq/" ;; *) ln -s "$f" "$1/lib/coq/" ;; esac; done
-           for f in "$core"/*; do case "${f##*/}" in plugins|META) cp -r "$f" "$1/lib/coq-core/" ;; *) ln -s "$f" "$1/lib/coq-core/" ;; esac; done
-           mkdir -p "$1/lib/coq/user-contrib"; chmod -R u+w "$1/lib"
+           for f in "$lib"/*; do case "${f##*/}" in user-contrib|theories) cp -r "$f" "$scratch/lib/coq/" ;; *) ln -s "$f" "$scratch/lib/coq/" ;; esac; done
+           for f in "$core"/*; do case "${f##*/}" in plugins|META) cp -r "$f" "$scratch/lib/coq-core/" ;; *) ln -s "$f" "$scratch/lib/coq-core/" ;; esac; done
+           mkdir -p "$scratch/lib/coq/user-contrib"; chmod -R u+w "$scratch/lib"
            for t in coqc coqchk; do
-             printf '#!/bin/sh\nexec env COQLIB="%s" COQCORELIB="%s" "%s" "$@"\n' "$1/lib/coq" "$1/lib/coq-core" "$(command -v "$t")" > "$1/bin/$t"
-             chmod +x "$1/bin/$t"
+             printf '#!/bin/sh\nexec env COQLIB="%s" COQCORELIB="%s" "%s" "$@"\n' "$scratch/lib/coq" "$scratch/lib/coq-core" "$(command -v "$t")" > "$scratch/bin/$t"
+             chmod +x "$scratch/bin/$t"
            done
-           ctl_env=(PATH="$1/bin:$PATH")
+           ctl_env=(PATH="$scratch/bin:$PATH")
          }
          fake_plugin() {
+           local scratch="$1" plugin="$2" dest="$3"
            local core f; core="$(coqc -config | sed -n 's/^COQCORELIB=//p')"
-           f="$(find "$core/plugins" -name "$2" | head -n 1)"; [ -n "$f" ] || { echo "no $2 under $core/plugins" >&2; return 1; }
-           mkdir -p "$(dirname "$1/$3")"; cp "$f" "$1/$3"
+           f="$(find "$core/plugins" -name "$plugin" | head -n 1)"; [[ -n "$f" ]] || { echo "no $plugin under $core/plugins" >&2; return 1; }
+           mkdir -p "$(dirname "$scratch/$dest")"; cp "$f" "$scratch/$dest"
          }
          fake_evil() {
-           printf '%s\n' "Declare ML Module \"$3\"." 'Definition hard : Prop := True.' > "$1/src/Evil.v"
-           case "$2" in
-             theories) (cd "$1/src" && "$1/bin/coqc" -q -Q . Coq Evil.v) && cp "$1/src/Evil.vo" "$1/lib/coq/theories/" ;;
-             *) (cd "$1/src" && "$1/bin/coqc" -q Evil.v) && cp "$1/src/Evil.vo" "$1/lib/coq/user-contrib/" ;;
+           local scratch="$1" where="$2" decl="$3"
+           printf '%s\n' "Declare ML Module \"$decl\"." 'Definition hard : Prop := True.' > "$scratch/src/Evil.v"
+           case "$where" in
+             theories) (cd "$scratch/src" && "$scratch/bin/coqc" -q -Q . Coq Evil.v) && cp "$scratch/src/Evil.vo" "$scratch/lib/coq/theories/" ;;
+             *) (cd "$scratch/src" && "$scratch/bin/coqc" -q Evil.v) && cp "$scratch/src/Evil.vo" "$scratch/lib/coq/user-contrib/" ;;
            esac
          }
          # A findlib package of coq-core whose files sit outside its plugins
          # directory, so the ML path does not show it.
-         fake_findlib() { fake_plugin "$1" "$2" lib/gatefilt/gatefilt_plugin.cmxs
-           printf '%s\n' 'package "gatefilt" (' '  directory = "../gatefilt"' '  archive(native) = "gatefilt_plugin.cmxs"' '  plugin(native) = "gatefilt_plugin.cmxs"' ')' >> "$1/lib/coq-core/META"; }
+         fake_findlib() { local scratch="$1" plugin="$2"; fake_plugin "$scratch" "$plugin" lib/gatefilt/gatefilt_plugin.cmxs
+           printf '%s\n' 'package "gatefilt" (' '  directory = "../gatefilt"' '  archive(native) = "gatefilt_plugin.cmxs"' '  plugin(native) = "gatefilt_plugin.cmxs"' ')' >> "$scratch/lib/coq-core/META"; }
          # Layer (b): a library under the toolchain's own theories, which the
          # toolchain check cannot tell from the standard library, loads a
          # plugin that is not one of the 17: by a legacy name at an absolute
          # path, through coq-core's META, or under a core plugin's basename
          # beside that core plugin.
-         tree_MLToolchainLegacy() { fake_toolchain "$2"; fake_plugin "$2" btauto_plugin.cmxs abs/gatefilt_plugin.cmxs
-           fake_evil "$2" theories "$2/abs/gatefilt_plugin:mathesis.gatefilt"
-           gated "$1" MLToolchainLegacy 'From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
-         tree_MLToolchainFindlib() { fake_toolchain "$2"; fake_findlib "$2" rtauto_plugin.cmxs
-           fake_evil "$2" theories coq-core.gatefilt
-           gated "$1" MLToolchainFindlib 'From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
-         tree_MLToolchainTwice() { fake_toolchain "$2"; fake_plugin "$2" rtauto_plugin.cmxs abs/btauto_plugin.cmxs
-           fake_evil "$2" theories "$2/abs/btauto_plugin:mathesis.gatefilt"
-           gated "$1" MLToolchainTwice 'From Coq Require Import Btauto. From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
+         tree_ml_toolchain_legacy() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" btauto_plugin.cmxs abs/gatefilt_plugin.cmxs
+           fake_evil "$scratch" theories "$scratch/abs/gatefilt_plugin:mathesis.gatefilt"
+           gated "$pdir" MLToolchainLegacy 'From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
+         tree_ml_toolchain_findlib() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_findlib "$scratch" rtauto_plugin.cmxs
+           fake_evil "$scratch" theories coq-core.gatefilt
+           gated "$pdir" MLToolchainFindlib 'From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
+         tree_ml_toolchain_twice() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" rtauto_plugin.cmxs abs/btauto_plugin.cmxs
+           fake_evil "$scratch" theories "$scratch/abs/btauto_plugin:mathesis.gatefilt"
+           gated "$pdir" MLToolchainTwice 'From Coq Require Import Btauto. From Coq Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
          # The toolchain check: a library in user-contrib, which a Require
          # reaches by its bare name, is refused before anything is compiled,
          # whatever the source does with it. Each of these passed layer (b),
          # since what the Require loaded leaves no trace in the finished
          # library (measured 2026-12-30), and the plugin had already run.
-         tc_user() { fake_toolchain "$2"; fake_plugin "$2" btauto_plugin.cmxs abs/gatefilt_plugin.cmxs
-           fake_evil "$2" user-contrib "$2/abs/gatefilt_plugin:mathesis.gatefilt"; }
-         tree_TcSucceedRequire() { tc_user "$@"; gated "$1" TcSucceedRequire "Succeed Require Evil.
+         tc_user() { local scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" btauto_plugin.cmxs abs/gatefilt_plugin.cmxs
+           fake_evil "$scratch" user-contrib "$scratch/abs/gatefilt_plugin:mathesis.gatefilt"; }
+         tree_tc_succeed_require() { local pdir="$1"; tc_user "$@"; gated "$pdir" TcSucceedRequire "Succeed Require Evil.
 $ok"; }
-         tree_TcFailFailRequire() { tc_user "$@"; gated "$1" TcFailFailRequire "Fail Fail Require Evil.
+         tree_tc_fail_fail_require() { local pdir="$1"; tc_user "$@"; gated "$pdir" TcFailFailRequire "Fail Fail Require Evil.
 $ok"; }
-         tree_TcTimeoutSucceed() { tc_user "$@"; gated "$1" TcTimeoutSucceed "Timeout 100 Succeed Require Import Evil.
+         tree_tc_timeout_succeed() { local pdir="$1"; tc_user "$@"; gated "$pdir" TcTimeoutSucceed "Timeout 100 Succeed Require Import Evil.
 $ok"; }
-         tree_TcSucceedFindlib() { fake_toolchain "$2"; fake_findlib "$2" rtauto_plugin.cmxs
-           fake_evil "$2" user-contrib coq-core.gatefilt; gated "$1" TcSucceedFindlib "Succeed Require Evil.
+         tree_tc_succeed_findlib() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_findlib "$scratch" rtauto_plugin.cmxs
+           fake_evil "$scratch" user-contrib coq-core.gatefilt; gated "$pdir" TcSucceedFindlib "Succeed Require Evil.
 $ok"; }
-         tree_TcAbsPathCoreName() { fake_toolchain "$2"; fake_plugin "$2" rtauto_plugin.cmxs abs/btauto_plugin.cmxs
-           fake_evil "$2" user-contrib "$2/abs/btauto_plugin:mathesis.gatefilt"
-           gated "$1" TcAbsPathCoreName 'Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
-         tree_TcQuarantinedRequire() { tc_user "$@"
-           printf '%s\n' 'Require Evil. Theorem q : False. Proof. exact I. Qed.' > "$1/Q.v"
-           echo 'verification/proofs/coq|Q.v|quarantine| control' > "$1/MANIFEST"; gated "$1" Clean "$ok"; }
+         tree_tc_abs_path_core_name() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" rtauto_plugin.cmxs abs/btauto_plugin.cmxs
+           fake_evil "$scratch" user-contrib "$scratch/abs/btauto_plugin:mathesis.gatefilt"
+           gated "$pdir" TcAbsPathCoreName 'Require Evil. Theorem main : Evil.hard. Proof. exact I. Qed.'; }
+         tree_tc_quarantined_require() { local pdir="$1"; tc_user "$@"
+           printf '%s\n' 'Require Evil. Theorem q : False. Proof. exact I. Qed.' > "$pdir/Q.v"
+           echo 'verification/proofs/coq|Q.v|quarantine| control' > "$pdir/MANIFEST"; gated "$pdir" Clean "$ok"; }
          # A plugin directory beyond the 17 under coq-core/plugins is on the
          # ML path, and is refused there, with no library to load it.
-         tree_TcPluginDir() { fake_toolchain "$2"; fake_plugin "$2" btauto_plugin.cmxs lib/coq-core/plugins/gatefilt/gatefilt_plugin.cmxs
-           gated "$1" TcPluginDir "$ok"; }
+         tree_tc_plugin_dir() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" btauto_plugin.cmxs lib/coq-core/plugins/gatefilt/gatefilt_plugin.cmxs
+           gated "$pdir" TcPluginDir "$ok"; }
          # The same copy of the toolchain, with nothing added, passes.
-         tree_TcCopyClean() { fake_toolchain "$2"; gated "$1" TcCopyClean "From Coq Require Import Btauto Lia.
+         tree_tc_copy_clean() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; gated "$pdir" TcCopyClean "From Coq Require Import Btauto Lia.
 $ok"; }
          # A core plugin's own file shadowed through COQCORELIB: if the
          # variable reached coqc, `Require Btauto` would load the planted file
          # and fail; with coq_env it loads Rocq's own and passes.
-         tree_EnvCoqCoreLibShadow() { local core f; core="$(coqc -config | sed -n 's/^COQCORELIB=//p')"
-           mkdir -p "$2/coq-core/plugins/btauto"
-           for f in "$core"/*; do [ "${f##*/}" = plugins ] || ln -s "$f" "$2/coq-core/"; done
-           for f in "$core"/plugins/*; do [ "${f##*/}" = btauto ] || ln -s "$f" "$2/coq-core/plugins/"; done
-           echo 'not a plugin' > "$2/coq-core/plugins/btauto/btauto_plugin.cmxs"; ctl_env=(COQCORELIB="$2/coq-core")
-           gated "$1" EnvCoqCoreLibShadow "From Coq Require Import Btauto.
+         tree_env_coq_core_lib_shadow() { local pdir="$1" scratch="$2"; local core f; core="$(coqc -config | sed -n 's/^COQCORELIB=//p')"
+           mkdir -p "$scratch/coq-core/plugins/btauto"
+           for f in "$core"/*; do [[ "${f##*/}" = "plugins" ]] || ln -s "$f" "$scratch/coq-core/"; done
+           for f in "$core"/plugins/*; do [[ "${f##*/}" = "btauto" ]] || ln -s "$f" "$scratch/coq-core/plugins/"; done
+           echo 'not a plugin' > "$scratch/coq-core/plugins/btauto/btauto_plugin.cmxs"; ctl_env=(COQCORELIB="$scratch/coq-core")
+           gated "$pdir" EnvCoqCoreLibShadow "From Coq Require Import Btauto.
 $ok"; }
          # A gated file in a git checkout is checked as git stores it, and git
          # must see the checkout as its own and the file as tracked.
-         git_tree() { git init -q "$1/../../.."; [ -z "${2:-}" ] || echo "$2" > "$1/../../../.gitattributes"; }
-         git_add() { git -C "$1/../../.." add -A; }
-         tree_GitClean() { git_tree "$1"; gated "$1" GitClean "$ok"; git_add "$1"; }
+         git_tree() { local pdir="$1" attrs="${2:-}"; git init -q "$pdir/../../.."; [[ -z "$attrs" ]] || echo "$attrs" > "$pdir/../../../.gitattributes"; }
+         git_add() { local pdir="$1"; git -C "$pdir/../../.." add -A; }
+         tree_git_clean() { local pdir="$1"; git_tree "$pdir"; gated "$pdir" GitClean "$ok"; git_add "$pdir"; }
          # shellcheck disable=SC2016 # the $Id$ keyword is meant literally
          ident='From Coq Require Import String.
 Definition s := "$Id: 7e6e706f $"%string.
 Theorem len : String.length s = 15. Proof. reflexivity. Qed.'
-         tree_GitIdent() { git_tree "$1" '*.v ident'; gated "$1" GitIdent "$ident"; git_add "$1"; }
+         tree_git_ident() { local pdir="$1"; git_tree "$pdir" '*.v ident'; gated "$pdir" GitIdent "$ident"; git_add "$pdir"; }
          # GIT_DIR naming no repository made git hash outside it, with no
          # attribute, so the ident file passed again (before 2026-12-30).
-         tree_GitDirElsewhere() { git_tree "$1" '*.v ident'; gated "$1" GitDirElsewhere "$ident"; git_add "$1"
-           ctl_env=(GIT_DIR="$2/none"); }
+         tree_git_dir_elsewhere() { local pdir="$1" scratch="$2"; git_tree "$pdir" '*.v ident'; gated "$pdir" GitDirElsewhere "$ident"; git_add "$pdir"
+           ctl_env=(GIT_DIR="$scratch/none"); }
          # An untracked gated file has no bytes in git for the receipt.
-         tree_GitUntracked() { git_tree "$1"; gated "$1" GitUntracked "$ok"; }
+         tree_git_untracked() { local pdir="$1"; git_tree "$pdir"; gated "$pdir" GitUntracked "$ok"; }
          # Words that write outside the staging tree: the source is not compiled.
-         tree_WriteCd() { mkdir -p "$2"; gated "$1" WriteCd "Cd \"$2\".
+         tree_write_cd() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; gated "$pdir" WriteCd "Cd \"$scratch\".
 $ok"; }
-         tree_WriteRedirect() { mkdir -p "$2"; gated "$1" WriteRedirect "Redirect \"$2/planted\" Print nat.
+         tree_write_redirect() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; gated "$pdir" WriteRedirect "Redirect \"$scratch/planted\" Print nat.
 $ok"; }
-         tree_WriteExtraction() { mkdir -p "$2"; gated "$1" WriteExtraction "Require Extraction.
+         tree_write_extraction() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; gated "$pdir" WriteExtraction "Require Extraction.
 Definition n := 0.
-Extraction \"$2/planted\" n.
+Extraction \"$scratch/planted\" n.
 $ok"; }
          # Set Debug writes a graph to the temporary directory and runs dot
          # from PATH (a stand-in dot, first on PATH, was run, 2026-12-30).
-         tree_WriteDebug() { mkdir -p "$2/bin"; printf '#!/bin/sh\necho dot ran >> "%s/ran"\n' "$2" > "$2/bin/dot"; chmod +x "$2/bin/dot"
-           ctl_env=(PATH="$2/bin:$PATH"); gated "$1" WriteDebug "Set Debug \"all\".
+         tree_write_debug() { local pdir="$1" scratch="$2"; mkdir -p "$scratch/bin"; printf '#!/bin/sh\necho dot ran >> "%s/ran"\n' "$scratch" > "$scratch/bin/dot"; chmod +x "$scratch/bin/dot"
+           ctl_env=(PATH="$scratch/bin:$PATH"); gated "$pdir" WriteDebug "Set Debug \"all\".
 $ok"; }
          tree_pass=(ChainClean CoqRcPrints GitClean EnvCoqCoreLibShadow TcCopyClean)
          tree_fail=(StaleQuarantine StaleListedLater SourcelessLibrary EnvCoqPath EnvXdgDataHome EnvXdgDataDirs EnvOcamlPath LoadOutside
@@ -487,14 +493,31 @@ theorem bad : 2 + 2 = 5 := sorry")
          # A module found through LEAN_PATH is imported unchecked; the gate
          # clears the environment, so lean finds only its own library.
          # shellcheck disable=SC2317
-         tree_LeanPathImport() { mkdir -p "$2"; echo 'theorem hard : True := trivial' > "$2/Evil.lean"
-           (cd "$2" && lean -o Evil.olean Evil.lean); ctl_env=(LEAN_PATH="$2")
-           printf '%s\n' 'import Evil' 'theorem main : True := hard' > "$1/LeanPathImport.lean"
-           echo 'verification/proofs/lean4|LeanPathImport.lean|gated| control' > "$1/MANIFEST"; }
+         tree_lean_path_import() { local pdir="$1" scratch="$2"; mkdir -p "$scratch"; echo 'theorem hard : True := trivial' > "$scratch/Evil.lean"
+           (cd "$scratch" && lean -o Evil.olean Evil.lean); ctl_env=(LEAN_PATH="$scratch")
+           printf '%s\n' 'import Evil' 'theorem main : True := hard' > "$pdir/LeanPathImport.lean"
+           echo 'verification/proofs/lean4|LeanPathImport.lean|gated| control' > "$pdir/MANIFEST"; }
          tree_fail=(LeanPathImport)
          must_say[LeanPathImport]="unknown module prefix 'Evil'" ;;
   *) echo "unknown prover: $prover" >&2; exit 2 ;;
 esac
+# A tree control <Name> is written by tree_<name>, its name in snake case
+# (LeanPathImport: tree_lean_path_import). Each listed control must have its own
+# function, checked here: in run_tree, called under `if`, a missing one would
+# not stop the run.
+control_fn() { # control name -> function name
+  local name="$1"
+  printf 'tree_%s\n' "$(LC_ALL=C sed -E 's/([a-z0-9])([A-Z])/\1_\2/g; s/([A-Z]+)([A-Z][a-z])/\1_\2/g' <<<"$name" | LC_ALL=C tr '[:upper:]' '[:lower:]')"
+}
+declare -A tree_of=() control_of=()
+for name in ${tree_pass[@]+"${tree_pass[@]}"} ${tree_fail[@]+"${tree_fail[@]}"}; do
+  fn=$(control_fn "$name")
+  if [[ -n "${control_of[$fn]:-}" && "${control_of[$fn]}" != "$name" ]]; then
+    echo "FAIL: $prover tree controls ${control_of[$fn]} and $name both map to the function $fn" >&2; exit 1
+  fi
+  declare -F "$fn" >/dev/null || { echo "FAIL: $prover tree control $name has no function $fn" >&2; exit 1; }
+  control_of[$fn]=$name tree_of[$name]=$fn
+done
 run() { # name body -> exit status of the gate on a tree holding that module
   local name=$1 body=$2 d=$t/$1
   mkdir -p "$d/scripts" "$d/verification/proofs/$prover"
@@ -503,11 +526,11 @@ run() { # name body -> exit status of the gate on a tree holding that module
   echo "verification/proofs/$prover|$name.$ext|gated| control" > "$d/verification/proofs/$prover/MANIFEST"
   bash "$d/scripts/check-proofs.sh" "$prover" > "$d.log" 2>&1
 }
-run_tree() { # name -> exit status of the gate on the tree that tree_<name> writes
+run_tree() { # name -> exit status of the gate on the tree that its tree_ function writes
   local name=$1 d=$t/$1
   mkdir -p "$d/scripts" "$d/verification/proofs/$prover"
   cp "$root/scripts/check-proofs.sh" "$root/scripts/scan-postulates.sh" "$d/scripts/"
-  ctl_env=(); "tree_$name" "$d/verification/proofs/$prover" "$t/$name.scratch"
+  ctl_env=(); "${tree_of[$name]}" "$d/verification/proofs/$prover" "$t/$name.scratch"
   env ${ctl_env[@]+"${ctl_env[@]}"} bash "$d/scripts/check-proofs.sh" "$prover" > "$d.log" 2>&1
 }
 fail=0
@@ -523,7 +546,7 @@ done
 for e in "${must_fail[@]}"; do
   name=${e%%|*}
   if run "$name" "${e#*|}"; then echo "FAIL: $prover control $name passed the gate"; cat "$t/$name.log"; fail=1
-  elif [ -n "${must_say[$name]:-}" ] && ! grep -qF -- "${must_say[$name]}" "$t/$name.log"; then
+  elif [[ -n "${must_say[$name]:-}" ]] && ! grep -qF -- "${must_say[$name]}" "$t/$name.log"; then
     echo "FAIL: $prover control $name fails the gate, but not with '${must_say[$name]}'"; cat "$t/$name.log"; fail=1
   else echo "PASS: $prover control $name fails the gate${must_say[$name]:+ (${must_say[$name]})}"; fi
 done

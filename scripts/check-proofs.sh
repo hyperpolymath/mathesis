@@ -55,7 +55,7 @@ set -euo pipefail
 PROVER="${1:-}" MODE="${2:-}"
 case "$PROVER" in idris2|lean4|agda|coq) ;; *) PROVER="" ;; esac
 case "$#:$MODE" in 1:|2:--entries) ;; *) PROVER="" ;; esac
-[ -n "$PROVER" ] || { echo "usage: $(basename "$0") <idris2|lean4|agda|coq> [--entries]" >&2; exit 2; }
+[[ -n "$PROVER" ]] || { echo "usage: $(basename "$0") <idris2|lean4|agda|coq> [--entries]" >&2; exit 2; }
 
 # This script lives in <repo-root>/scripts/ ; run everything from the repo root.
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -85,11 +85,11 @@ MANIFEST_FILE="$PROOF_DIR/MANIFEST"
 #     the receipt's totals).
 manifest_entries() {
   local f="$MANIFEST_FILE"
-  [ -f "$f" ] || { echo "FAIL: no $f" >&2; return 1; }
-  if [ "$(LC_ALL=C tr -d '\000-\010\013-\037\177' <"$f" | wc -c)" -ne "$(wc -c <"$f")" ]; then
+  [[ -f "$f" ]] || { echo "FAIL: no $f" >&2; return 1; }
+  if [[ "$(LC_ALL=C tr -d '\000-\010\013-\037\177' <"$f" | wc -c)" -ne "$(wc -c <"$f")" ]]; then
     echo "FAIL: $f holds a control byte other than TAB and LF, so its readers could read different entries" >&2; return 1
   fi
-  if [ -s "$f" ] && [ "$(tail -c 1 "$f" | od -An -tx1 | tr -d ' \n')" != 0a ]; then
+  if [[ -s "$f" ]] && [[ "$(tail -c 1 "$f" | od -An -tx1 | tr -d ' \n')" != "0a" ]]; then
     echo "FAIL: the last line of $f has no newline, so its readers could read different entries" >&2; return 1
   fi
   LC_ALL=C awk -F'|' -v f="$f" '
@@ -107,7 +107,7 @@ manifest_entries() {
     { print }
     END { if (failed) exit 1 }' "$f"
 }
-if [ "$MODE" = --entries ]; then manifest_entries; exit 0; fi
+if [[ "$MODE" = "--entries" ]]; then manifest_entries; exit 0; fi
 
 # --- per-prover configuration -------------------------------------------------
 # CMD      : executable that must be on PATH (absent => FAIL, never skip).
@@ -174,11 +174,11 @@ lean_env() { env -i PATH="$PATH" HOME="$LEAN_EMPTY" "$@"; }
 # first word found and succeeds, or fails if there is none. -a reads a source
 # that holds a NUL byte as text.
 coq_refused_word() {
-  local h
+  local src="$1" h
   for h in Load Cd Redirect Extraction Debug; do
-    if LC_ALL=C grep -qaE "$h([^A-Za-z0-9_']|\$)" "$1"; then printf '%s\n' "$h"; return 0; fi
+    if LC_ALL=C grep -qaE "$h([^A-Za-z0-9_']|\$)" "$src"; then printf '%s\n' "$h"; return 0; fi
   done
-  if LC_ALL=C grep -qaE "(^|[^A-Za-z_])ML([^A-Za-z0-9_']|\$)" "$1"; then printf '%s\n' ML; return 0; fi
+  if LC_ALL=C grep -qaE "(^|[^A-Za-z_])ML([^A-Za-z0-9_']|\$)" "$src"; then printf '%s\n' ML; return 0; fi
   return 1
 }
 # The OCaml plugins a gated Rocq library may load: Rocq 8.18's own core
@@ -245,12 +245,12 @@ coq_toolchain_ok() {
   dir="$(mktemp -d "$RUN_TMP/toolchain.XXXXXX")"
   if ! cfg="$(coq_env coqc -config 2>&1)"; then LAST_OUT="coqc -config fails:"$'\n'"$cfg"; return 1; fi
   lib="$(sed -n 's/^COQLIB=//p' <<<"$cfg")"; core="$(sed -n 's/^COQCORELIB=//p' <<<"$cfg")"
-  if [ -z "$lib" ] || [ -z "$core" ]; then LAST_OUT="coqc -config names no COQLIB or no COQCORELIB"; return 1; fi
+  if [[ -z "$lib" ]] || [[ -z "$core" ]]; then LAST_OUT="coqc -config names no COQLIB or no COQCORELIB"; return 1; fi
   lib="$(realpath -m -- "$lib")"; core="$(realpath -m -- "$core")"
-  if [ -e "$lib/user-contrib" ]; then
+  if [[ -e "$lib/user-contrib" ]]; then
     uc="$(find "$lib/user-contrib" -mindepth 1 -maxdepth 1 ! -name Ltac2 2>&1 | LC_ALL=C sort)"
     extra="$(find "$lib/user-contrib" \( -name '*.cmxs' -o -name '*.cma' -o -name '*.cmxa' -o -name '*.so' \) 2>&1 | LC_ALL=C sort)"
-    if [ -n "$uc$extra" ]; then
+    if [[ -n "$uc$extra" ]]; then
       LAST_OUT="the Rocq toolchain holds a library or plugin beyond its standard library and Ltac2, which a Require could reach: $(printf '%s ' $uc $extra)"; return 1
     fi
   fi
@@ -312,22 +312,22 @@ coq_toolchain_ok() {
 # variables that point it elsewhere removed, its top level must be this
 # directory, and the file must be in its index.
 git_bytes_ok() {
-  local raw="" stored="" top="" g
-  [ -e "$ROOT/.git" ] || return 0
+  local path="$1" file="$2" raw="" stored="" top="" g
+  [[ -e "$ROOT/.git" ]] || return 0
   g=(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_COMMON_DIR -u GIT_INDEX_FILE -u GIT_ATTR_SOURCE
      -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES -u GIT_CONFIG_PARAMETERS
      -u GIT_CONFIG_COUNT -u GIT_NAMESPACE -u GIT_CEILING_DIRECTORIES git -C "$ROOT")
-  if ! top="$("${g[@]}" rev-parse --show-toplevel 2>&1)" || [ "$top" != "$(pwd -P)" ]; then
-    LAST_OUT="$1: git does not see $(pwd -P) as its work tree, so it cannot say which bytes it stores, and the receipt digests git's bytes: ${top:-no top level}"; return 1
+  if ! top="$("${g[@]}" rev-parse --show-toplevel 2>&1)" || [[ "$top" != "$(pwd -P)" ]]; then
+    LAST_OUT="$path: git does not see $(pwd -P) as its work tree, so it cannot say which bytes it stores, and the receipt digests git's bytes: ${top:-no top level}"; return 1
   fi
-  if ! "${g[@]}" ls-files --error-unmatch -- "$1" >/dev/null 2>&1; then
-    LAST_OUT="$1: the file is not tracked by git (git add it), so git stores no bytes of it, and the receipt digests git's bytes"; return 1
+  if ! "${g[@]}" ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
+    LAST_OUT="$path: the file is not tracked by git (git add it), so git stores no bytes of it, and the receipt digests git's bytes"; return 1
   fi
-  if raw="$("${g[@]}" hash-object --no-filters -- "$2" 2>&1)" &&
-     stored="$("${g[@]}" hash-object --path="$1" -- "$2" 2>&1)" && [ "$raw" = "$stored" ]; then
+  if raw="$("${g[@]}" hash-object --no-filters -- "$file" 2>&1)" &&
+     stored="$("${g[@]}" hash-object --path="$path" -- "$file" 2>&1)" && [[ "$raw" = "$stored" ]]; then
     return 0
   fi
-  LAST_OUT="$1: git would store other bytes than the gate checks (an ident, eol, working-tree-encoding or filter attribute, or core.autocrlf), or git could not compare them, and the receipt digests git's bytes: $raw / $stored"
+  LAST_OUT="$path: git would store other bytes than the gate checks (an ident, eol, working-tree-encoding or filter attribute, or core.autocrlf), or git could not compare them, and the receipt digests git's bytes: $raw / $stored"
   return 1
 }
 
@@ -526,7 +526,7 @@ audit_one() {
       mapfile -t cone < <(sed -n 's/.*label="\([^"]*\)".*/\1/p' "$dir/cone.dot" | LC_ALL=C sort -u)
       for name in "${cone[@]}"; do
         f="$ROOT/$root/${name//.//}.agda"
-        if [ -f "$f" ]; then echo "$f" >>"$dir/own"
+        if [[ -f "$f" ]]; then echo "$f" >>"$dir/own"
         elif ! grep -qxE 'Agda[.]Primitive|Agda[.](Primitive|Builtin)[.][^/]+' <<<"$name"; then
           LAST_OUT="axiom audit: module $name of the import cone is neither a file under $root nor one of Agda's own primitive modules, so it is not scanned"; rm -rf "$dir"; return 1
         fi
@@ -547,14 +547,15 @@ audit_one() {
       lib="${rel%.v}"
       case "$rel" in */*)
         rm -rf "$dir"; LAST_OUT="axiom audit: gated Rocq modules must sit directly in their source root: coqc names $rel the library ${lib##*/}, so its declarations cannot be named"; return 1 ;;
+        *) ;;  # no slash: the module sits in its source root, so nothing is refused
       esac
-      if ! grep -qxE "[A-Za-z_][A-Za-z0-9_']*" <<<"$lib" || [ "${lib#MathesisGate}" != "$lib" ]; then
+      if ! grep -qxE "[A-Za-z_][A-Za-z0-9_']*" <<<"$lib" || [[ "${lib#MathesisGate}" != "$lib" ]]; then
         rm -rf "$dir"; LAST_OUT="axiom audit: '$rel' has no Rocq library name this audit can use, so its declarations cannot be named"; return 1
       fi
       # The source is compiled as it is: no line of it is removed, rewritten
       # or added, and what it prints is not read.
       set +e; src_out="$(cd "$COQ_STAGE/$root" && coq_env coqc -q "$rel" 2>&1)"; src_rc=$?; set -e
-      if [ "$src_rc" -ne 0 ]; then
+      if [[ "$src_rc" -ne 0 ]]; then
         rm -rf "$dir"; LAST_OUT="axiom audit: the source does not compile unmodified (exit $src_rc)"$'\n'"$src_out"; return 1
       fi
       # The names come from Rocq, not from the source text: generated files in
@@ -567,18 +568,18 @@ audit_one() {
       # kind not listed here fails the audit, and a Module Type is skipped,
       # since it holds no constant.
       names=""; level=("$lib"); rounds=0
-      while [ "${#level[@]}" -gt 0 ]; do
+      while [[ "${#level[@]}" -gt 0 ]]; do
         rounds=$((rounds + 1))
-        if [ "$rounds" -gt 64 ]; then rm -rf "$dir"; LAST_OUT="axiom audit: Modules nested more than 64 deep"; return 1; fi
+        if [[ "$rounds" -gt 64 ]]; then rm -rf "$dir"; LAST_OUT="axiom audit: Modules nested more than 64 deep"; return 1; fi
         printf '%s\n' "${level[@]}" >"$dir/want"
         # The first round also lists the OCaml plugins that the Require
         # loaded, and only Rocq's own core plugins may be among them (see the
         # header above, layer (b)).
-        { echo "Require $lib."; [ "$rounds" -gt 1 ] || echo "Print ML Modules."
+        { echo "Require $lib."; [[ "$rounds" -gt 1 ]] || echo "Print ML Modules."
           echo "Set Short Module Printing."; printf 'Print Module %s.\n' "${level[@]}"; } >"$dir/MathesisGateList.v"
         set +e
         lst="$(cd "$dir" && coq_env coqc -q -Q "$COQ_STAGE/$root" "" MathesisGateList.v 2>&1)"; lst_rc=$?
-        if [ "$rounds" -eq 1 ] && [ "$lst_rc" -eq 0 ]; then
+        if [[ "$rounds" -eq 1 ]] && [[ "$lst_rc" -eq 0 ]]; then
           rest="$(coq_ml_rest <<<"$lst")" || {
             set -e; rm -rf "$dir"
             LAST_OUT="axiom audit: the library may load only Rocq's own core OCaml plugins, and its Print ML Modules does not show that: $(tail -n 1 <<<"$rest")"$'\n'"$lst"; return 1; }
@@ -607,14 +608,14 @@ audit_one() {
               k++ }
             if (k != nt + 1) { print "the listing holds more than the modules asked for"; exit 1 } }' "$dir/want" -)"
         fields_rc=$?; set -e
-        if [ "$lst_rc" -ne 0 ] || [ "$fields_rc" -ne 0 ]; then
+        if [[ "$lst_rc" -ne 0 ]] || [[ "$fields_rc" -ne 0 ]]; then
           rm -rf "$dir"; LAST_OUT="axiom audit: Rocq's list of the library's fields does not read (exit $lst_rc): $(tail -n 1 <<<"$fields")"$'\n'"$lst"; return 1
         fi
         names+="$(sed -n 's/^C //p' <<<"$fields")"$'\n'
         mapfile -t level < <(sed -n 's/^M //p' <<<"$fields")
       done
       names="$(grep . <<<"$names" || true)"
-      if [ -z "$names" ]; then rm -rf "$dir"; LAST_OUT="axiom audit: the library has no constant or inductive, so nothing was audited"; return 1; fi
+      if [[ -z "$names" ]]; then rm -rf "$dir"; LAST_OUT="axiom audit: the library has no constant or inductive, so nothing was audited"; return 1; fi
       # The audit file holds only the Require and one command per field, so
       # the library it reads is the one the source compiled to.
       audit="MathesisGateAudit"
@@ -624,7 +625,7 @@ audit_one() {
       aud_rc=$rc
       # The kernel audit reads the library that coqc has just written.
       chk=""; chk_rc=1
-      [ "$rc" -eq 0 ] && { chk="$(cd "$COQ_STAGE/$root" && coq_env coqchk -silent -o -Q . "" "$lib" 2>&1)"; chk_rc=$?; }
+      [[ "$rc" -eq 0 ]] && { chk="$(cd "$COQ_STAGE/$root" && coq_env coqchk -silent -o -Q . "" "$lib" 2>&1)"; chk_rc=$?; }
       set -e
       expect="$(grep -c . <<<"$names")"
       got="$(grep -cxF 'Closed under the global context' <<<"$out" || true)"
@@ -645,10 +646,10 @@ audit_one() {
         done
         grep -qxF "* Theory: Set is predicative" <<<"$summary" || kernel_ok=0
       fi
-      if [ "$rc" -eq 0 ] && [ "$got" -eq "$expect" ] && [ "$other" -eq 0 ] && [ "$kernel_ok" -eq 1 ]; then rc=0
+      if [[ "$rc" -eq 0 ]] && [[ "$got" -eq "$expect" ]] && [[ "$other" -eq 0 ]] && [[ "$kernel_ok" -eq 1 ]]; then rc=0
         AUDIT_SUMMARY="coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for $expect declaration(s)"
         mapfile -t nl <<<"$names"; AUDIT_NOTE="$AUDIT_SUMMARY: $(printf '%s ' "${nl[@]#"$lib".}")"
-      elif [ "$rc" -eq 0 ] && [ "$got" -eq "$expect" ] && [ "$other" -eq 0 ]; then rc=1
+      elif [[ "$rc" -eq 0 ]] && [[ "$got" -eq "$expect" ]] && [[ "$other" -eq 0 ]]; then rc=1
         out="axiom audit: the kernel checker (coqchk -o) reports an assumption, or did not run (exit $chk_rc)"$'\n'"${summary:-$chk}"
       else rc=1
         out="axiom audit: $got of $expect declaration(s) closed under the global context, $other other line(s) in the audit output (exit $aud_rc)"$'\n'"$out"
@@ -668,12 +669,12 @@ audit_one() {
       # `initialize` that printed a done line printed nothing, measured
       # 2026-12-30).
       mod="${rel%.lean}"
-      if ! grep -qxE "[A-Za-z_][A-Za-z0-9_']*(/[A-Za-z_][A-Za-z0-9_']*)*" <<<"$mod" || [ "${mod#MathesisGate}" != "$mod" ]; then
+      if ! grep -qxE "[A-Za-z_][A-Za-z0-9_']*(/[A-Za-z_][A-Za-z0-9_']*)*" <<<"$mod" || [[ "${mod#MathesisGate}" != "$mod" ]]; then
         rm -rf "$dir"; LAST_OUT="axiom audit: '$rel' has no Lean module name this audit can use"; return 1
       fi
       mkdir -p "$dir/out/$(dirname "$mod")"
       set +e; src_out="$(cd "$ROOT/$root" && lean_env lean -o "$dir/out/$mod.olean" "$rel" 2>&1)"; src_rc=$?; set -e
-      if [ "$src_rc" -ne 0 ] || [ ! -s "$dir/out/$mod.olean" ]; then
+      if [[ "$src_rc" -ne 0 ]] || [[ ! -s "$dir/out/$mod.olean" ]]; then
         rm -rf "$dir"; LAST_OUT="axiom audit: the module does not compile to a .olean (exit $src_rc)"$'\n'"$src_out"; return 1
       fi
       cat >"$dir/MathesisGateAudit.lean" <<'LEAN'
@@ -718,8 +719,8 @@ LEAN
       set +e; out="$(cd "$dir" && lean_env LEAN_PATH="$dir/out" lean --run MathesisGateAudit.lean "${mod//\//.}" 2>&1)"; rc=$?; set -e
       thms="$(sed -n 's/^GATE-AUDIT-DONE \([0-9]*\) \([0-9]*\) 0$/\1/p' <<<"$out")"
       defs="$(sed -n 's/^GATE-AUDIT-DONE \([0-9]*\) \([0-9]*\) 0$/\2/p' <<<"$out")"
-      if [ "$rc" -ne 0 ] || [ "$(grep -c '^GATE-AUDIT-DONE ' <<<"$out")" -ne 1 ] || [ -z "$thms" ] ||
-         [ "$(tail -n 1 <<<"$out")" != "GATE-AUDIT-DONE $thms $defs 0" ] || grep -q 'GATE-AXIOMS' <<<"$out"; then
+      if [[ "$rc" -ne 0 ]] || [[ "$(grep -c '^GATE-AUDIT-DONE ' <<<"$out")" -ne 1 ]] || [[ -z "$thms" ]] ||
+         [[ "$(tail -n 1 <<<"$out")" != "GATE-AUDIT-DONE $thms $defs 0" ]] || grep -q 'GATE-AXIOMS' <<<"$out"; then
         if grep -q '^GATE-AUDIT-DONE 0 0 0$' <<<"$out"; then
           out="axiom audit: no theorem or definition declared, so nothing was audited"
         else
@@ -817,19 +818,19 @@ RUN_TMP="$(mktemp -d)"
 trap 'rm -rf "$RUN_TMP"' EXIT
 RUN_TMP="$(cd "$RUN_TMP" && pwd -P)"
 listed_tmp="$(mktemp "$RUN_TMP/listed.XXXXXX")"
-if [ "$PROVER" = coq ]; then
+if [[ "$PROVER" = "coq" ]]; then
   COQ_STAGE="$(mktemp -d "$RUN_TMP/stage.XXXXXX")"; COQ_EMPTY="$(mktemp -d "$RUN_TMP/empty.XXXXXX")"
 fi
-[ "$PROVER" != lean4 ] || LEAN_EMPTY="$(mktemp -d "$RUN_TMP/empty.XXXXXX")"
+[[ "$PROVER" != "lean4" ]] || LEAN_EMPTY="$(mktemp -d "$RUN_TMP/empty.XXXXXX")"
 entries="$(manifest_entries)" || {
   echo "RESULT: FAIL ($MANIFEST_FILE does not read one way, see above, so nothing is checked)"; exit 1; }
-if [ "$PROVER" = coq ] && ! coq_toolchain_ok; then
+if [[ "$PROVER" = "coq" ]] && ! coq_toolchain_ok; then
   printf 'FAIL: %s\n' "${LAST_OUT//$'\n'/$'\n      '}"
   echo "RESULT: FAIL (the Rocq toolchain reaches a library or plugin that is not its own, see above, so nothing is compiled)"; exit 1
 fi
 
 while IFS='|' read -r root rel status note; do
-  [ -n "$root" ] || continue  # an empty MANIFEST: the here-string's one empty line
+  [[ -n "$root" ]] || continue  # an empty MANIFEST: the here-string's one empty line
   printf '  %-30s %-24s ' "$root" "$rel"
   echo "$root/$rel" >>"$listed_tmp"
   src="$ROOT/$root/$rel"
@@ -837,7 +838,7 @@ while IFS='|' read -r root rel status note; do
   # a link is not, and a module of another kind is never a proof the coverage
   # scan below counts, so neither is read (a quarantined Rocq entry naming a
   # compiled library was copied into the staging tree before 2026-12-30).
-  if [ -L "$src" ]; then
+  if [[ -L "$src" ]]; then
     echo "FAIL"; echo "        $root/$rel is a symbolic link: list the file it points to"
     fails=$((fails + 1)); continue
   fi
@@ -845,15 +846,15 @@ while IFS='|' read -r root rel status note; do
     *."$EXT") ;;
     *) echo "FAIL"; echo "        $root/$rel is not a .$EXT file"; fails=$((fails + 1)); continue ;;
   esac
-  if [ "$PROVER" = coq ]; then
+  if [[ "$PROVER" = "coq" ]]; then
     # Rocq compiles a copy in the staging tree (see coq_env above), and the
     # digest is of that copy, the bytes coqc read. manifest_entries refused an
     # absolute root or module and any .. segment, so the copy stays inside it.
     mkdir -p "$(dirname "$COQ_STAGE/$root/$rel")"
-    [ ! -f "$src" ] || cp -- "$src" "$COQ_STAGE/$root/$rel"
+    [[ ! -f "$src" ]] || cp -- "$src" "$COQ_STAGE/$root/$rel"
     src="$COQ_STAGE/$root/$rel"
   fi
-  if [ "$status" = gated ] && [ -f "$src" ] && ! git_bytes_ok "$root/$rel" "$src"; then
+  if [[ "$status" = "gated" ]] && [[ -f "$src" ]] && ! git_bytes_ok "$root/$rel" "$src"; then
     echo "FAIL"; echo "        $LAST_OUT"
     fails=$((fails + 1)); continue
   fi

@@ -26,7 +26,41 @@ link:../../docs/theory/README.adoc[the theory shelf].
 == Checking
 
 `scripts/check-proofs.sh <prover>` compiles each gated module and then audits
-its axioms. CI runs it in the pinned Guix shell through `just check-proofs`:
+its axioms. The script is also the one reader of each `MANIFEST`: the receipt
+takes its input set from `scripts/check-proofs.sh <prover> --entries`, and a
+`MANIFEST` with a control byte, no final newline, an unknown status, a path
+with a `.` or `..` segment or an entry listed twice is refused. A gated file
+must not be a symbolic link, and in a git checkout it must be the bytes git
+stores: tracked, and seen by a git that no variable points elsewhere. For
+Rocq it compiles a private copy of the listed sources, with an empty
+environment apart from `PATH`, and refuses what its audit cannot name or pin:
+a gated module in a subdirectory, a functor or a declared, sealed or aliased
+module, a library name starting `MathesisGate`, a field kind it does not read,
+any warning or other output in its listing or audit, and the words `Load`,
+`Cd`, `Redirect`, `Extraction`, `Debug` and `ML`. Rocq OCaml plugins are
+refused (owner ruling 2026-12-30). The word `ML` refuses every
+`Declare ML Module`, at any locality and with comments or line breaks between
+its words; it also refuses `ML` after a digit, a quote or a non-ASCII letter,
+but not `HTML` or `KYAML`. Before anything is compiled, Rocq is asked where it
+looks (`Print ML Path`, `Print LoadPath`), and a toolchain that reaches any
+library beyond its standard library and Ltac2, or any plugin directory beyond
+its 17 core plugins, is refused, so no `Require` (under `Succeed` or
+`Fail Fail` included) and no quarantined module can load another plugin. After
+each compile, `Print ML Modules` runs right after the `Require` of the
+library, and each plugin it lists must be one of the 17 core plugins of
+Rocq 8.18, named exactly and once, while `Lia`, `Ltac2`, `ssreflect` and
+`ExtrOcamlBasic` still pass. The toolchain's own files are trusted: a library
+added under its `theories`, or a plugin file replaced in place, is not seen by
+the first check, and the second reads a `coqc` that has already loaded the
+plugins. For Lean every `lean` call runs with an empty environment apart from
+`PATH`, so no `LEAN_PATH` module is imported unchecked, and the axiom audit is
+a separate program that imports the compiled module, so no syntax the source
+defines can reach it. For Agda the gate passes `--no-libraries`, so no
+`.agda-lib` file adds a source from elsewhere, and each module of the import
+cone must be a file under the source root or one of Agda's own primitive
+modules. A Lean source still runs its own code while it compiles (`#eval`,
+`initialize`); only a sandbox would stop that, and none is used. The header of the script gives the reasons. CI runs it
+in the pinned Guix shell through `just check-proofs`:
 
 [source,bash]
 ----

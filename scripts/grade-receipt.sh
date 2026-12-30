@@ -121,8 +121,16 @@ receipt_invocation() {
   esac
 }
 
-# The gated modules of a prover, from its MANIFEST (dir|module|gated|note).
-gated() { awk -F'|' '!/^[[:space:]]*#/ && $3=="gated"{print $1 "/" $2}' "$1/MANIFEST"; }
+# The gated modules of a prover (agda, coq or lean4), as the gate reads its
+# MANIFEST: check-proofs.sh is the one reader of a MANIFEST, so the input set
+# names the modules the gate checked, and a MANIFEST it refuses fails here too.
+# Until 2026-12-30 this read the MANIFEST with awk and the gate with bash's
+# read, and a NUL byte in a status made the two disagree (measured).
+gated() {
+  local entries
+  entries="$(bash scripts/check-proofs.sh "$1" --entries)" || return 1
+  awk -F'|' '$3=="gated"{print $1 "/" $2}' <<<"$entries"
+}
 
 # §8.5.1 input sets. Agda: the first-party cone of the graded roots. Rocq: each
 # file the gate compiles. Lean: each file the gate checks, and lean-toolchain.
@@ -130,8 +138,8 @@ receipt_inputs() {
   local r
   case "$1" in
     agda) for r in "${AGDA_ROOTS[@]}"; do receipt_agda_cone "$r" "$AGDA"; done ;;
-    rocq) gated "$COQ" ;;
-    lean) gated "$LEAN"; printf '%s/lean-toolchain\n' "$LEAN" ;;
+    rocq) gated coq ;;
+    lean) gated lean4 && printf '%s/lean-toolchain\n' "$LEAN" ;;
     *) printf 'grade-receipt.sh: no input set is known for the lane %s\n' "$1" >&2; return 1 ;;
   esac
 }

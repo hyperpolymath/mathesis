@@ -188,6 +188,15 @@ coq_refused_word() {
 # legacy method)", so these 17 lines, exactly, are what the audit accepts;
 # see the axiom audit below.
 COQ_CORE_PLUGINS="btauto cc derive extraction firstorder funind ltac ltac2 micromega nsatz number_string_notation ring rtauto ssreflect ssrmatching tauto zify"
+# Rocq 8.18.0's coq-core also installs the four plugins of its plugin tutorial,
+# coq-core.plugins.tutorial.p0 to p3, as tutorial/p<i>/tuto<i>_plugin
+# (doc/plugin_tutorial/tuto<i>/src/dune at V8.18.0). Debian leaves them out;
+# the pinned Guix coq has them (CI, 2026-12-30). They are Rocq's own, so the
+# toolchain check below lets their directories be on the ML path, each holding
+# only its own plugin. They are not among the 17, so a library that loads one
+# by a plain Require fails layer (b) of the audit (see the toolchain check for
+# what layer (b) cannot see).
+COQ_TUTORIAL_PLUGINS="0 1 2 3"
 # coq_ml_rest reads the output of a listing file that runs `Print ML Modules`
 # first. It prints what follows the list, or a reason, and fails, when the
 # list does not read, names a plugin that is not one of the 17, or names one
@@ -229,16 +238,21 @@ coq_ml_rest() {
 #   - every directory of `Print ML Path` is the directory coqc runs in,
 #     <COQCORELIB>/plugins/<name> for one of the 17 core plugins, the
 #     directory that holds <COQCORELIB>, or <COQLIB>/user-contrib/Ltac2 or
-#     below it, and each of the 17 is there once. A plugin directory beyond
-#     the 17 under coq-core/plugins fails here.
+#     below it, and each of the 17 is there once. The directories of Rocq's
+#     own plugin tutorial (<COQCORELIB>/plugins/tutorial and its p0 to p3,
+#     see COQ_TUTORIAL_PLUGINS) may also be there, once each, when each holds
+#     no OCaml plugin but the tutorial's own. Any other plugin directory under
+#     coq-core/plugins fails here.
 # COQLIB and COQCORELIB are read from `coqc -config` under coq_env. Paths are
 # compared with their links resolved (realpath -m), since Rocq prints the
 # directories it finds under them resolved (measured 2026-12-30). What this
 # cannot see is a toolchain whose own files were changed: a library added
 # under theories, or a core plugin's file replaced. Layer (b) still catches a
 # library under theories that loads a plugin by a name not among the 17, by
-# findlib, or a second time; a plugin that keeps a core basename is not seen.
-# The toolchain is trusted for that. coq_toolchain_ok sets LAST_OUT and fails
+# findlib, or a second time, when the gated source Requires it plainly; under
+# Succeed, Fail Fail or Timeout Succeed the listing is rolled back and the
+# plugin has already run, and a plugin that keeps a core basename is not seen
+# at all (measured 2026-12-30). The toolchain is trusted for that. coq_toolchain_ok sets LAST_OUT and fails
 # when the toolchain is refused.
 coq_toolchain_ok() {
   local dir cfg lib core out uc extra phys ml
@@ -252,6 +266,25 @@ coq_toolchain_ok() {
     extra="$(find "$lib/user-contrib" \( -name '*.cmxs' -o -name '*.cma' -o -name '*.cmxa' -o -name '*.so' \) 2>&1 | LC_ALL=C sort)"
     if [[ -n "$uc$extra" ]]; then
       LAST_OUT="the Rocq toolchain holds a library or plugin beyond its standard library and Ltac2, which a Require could reach: $(printf '%s ' $uc $extra)"; return 1
+    fi
+  fi
+  # The tutorial's directories, where the toolchain has them, hold no link and
+  # nothing loadable but the tutorial's own plugin; the ML path check below
+  # refuses a directory under tutorial other than p0 to p3. Names are tested
+  # with -name, never with a pattern built from a path.
+  if [[ -e "$core/plugins/tutorial" || -L "$core/plugins/tutorial" ]]; then
+    local i t
+    extra="$(find "$core/plugins/tutorial" -type l 2>&1)"
+    [[ -L "$core/plugins/tutorial" ]] && extra="$extra $core/plugins/tutorial"
+    extra="$extra$(find "$core/plugins/tutorial" -mindepth 1 -maxdepth 1 \( -name '*.cmxs' -o -name '*.cma' -o -name '*.cmxa' -o -name '*.so' \) 2>&1)"
+    for i in $COQ_TUTORIAL_PLUGINS; do
+      t="$core/plugins/tutorial/p$i"
+      [[ -e "$t" ]] || continue
+      extra="$extra$(find "$t" -mindepth 2 \( -name '*.cmxs' -o -name '*.cma' -o -name '*.cmxa' -o -name '*.so' \) 2>&1)"
+      extra="$extra$(find "$t" -mindepth 1 -maxdepth 1 \( -name '*.cmxs' -o -name '*.cma' -o -name '*.cmxa' -o -name '*.so' \) ! -name "tuto${i}_plugin.cmxs" ! -name "tuto${i}_plugin.cma" ! -name "tuto${i}_plugin.cmxa" 2>&1)"
+    done
+    if [[ -n "$extra" ]]; then
+      LAST_OUT="the Rocq toolchain's plugin tutorial holds a link, or an OCaml plugin that is not the tutorial's own: $(printf '%s ' $extra)"; return 1
     fi
   fi
   printf '%s\n' 'Print ML Path.' 'Print LoadPath.' >"$dir/MathesisGateToolchain.v"
@@ -274,15 +307,18 @@ coq_toolchain_ok() {
   mapfile -t ml < <(sed -n 's/^M //p' <<<"$phys")
   mapfile -t phys < <(sed -n 's/^L //p' <<<"$phys")
   if ! out="$( { printf 'M %s\n' "$(realpath -m -- "${ml[@]}" | tr '\n' ' ')"; realpath -m -- "${phys[@]}" | sed 's/^/L /'; } |
-      LC_ALL=C awk -v cwd="$(realpath -m -- "$dir")" -v lib="$lib" -v core="$core" -v allow="$COQ_CORE_PLUGINS" '
+      LC_ALL=C awk -v cwd="$(realpath -m -- "$dir")" -v lib="$lib" -v core="$core" -v allow="$COQ_CORE_PLUGINS" -v tuto="$COQ_TUTORIAL_PLUGINS" '
         function under(p, d) { return p == d || substr(p, 1, length(d) + 1) == d "/" }
         BEGIN { n = split(allow, a, " "); for (i = 1; i <= n; i++) plug[core "/plugins/" a[i]] = 1
+                tut[core "/plugins/tutorial"] = 1
+                n = split(tuto, a, " "); for (i = 1; i <= n; i++) tut[core "/plugins/tutorial/p" a[i]] = 1
                 up = core; sub(/\/[^\/]*$/, "", up) }
         $1 == "M" { for (i = 2; i <= NF; i++) {
             p = $i
             if (p in plug) { if (seen[p]++) { print "the ML path names " p " twice"; exit 1 } continue }
+            if (p in tut) { if (tseen[p]++) { print "the ML path names " p " twice"; exit 1 } continue }
             if (p == cwd || p == up || under(p, lib "/user-contrib/Ltac2")) continue
-            print "the ML path holds " p ", which is not a directory of the 17 core plugins, of coq-core or of Ltac2"; exit 1 }
+            print "the ML path holds " p ", which is not a directory of the 17 core plugins, of the 4 tutorial plugins, of coq-core or of Ltac2"; exit 1 }
           for (q in plug) if (!(q in seen)) { print "the ML path lacks the core plugin directory " q; exit 1 }
           next }
         $1 == "L" { p = substr($0, 3)

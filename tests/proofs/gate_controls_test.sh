@@ -384,6 +384,36 @@ $ok"; }
          # ML path, and is refused there, with no library to load it.
          tree_tc_plugin_dir() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_plugin "$scratch" btauto_plugin.cmxs lib/coq-core/plugins/gatefilt/gatefilt_plugin.cmxs
            gated "$pdir" TcPluginDir "$ok"; }
+         # Rocq 8.18.0's coq-core installs a plugin tutorial, which Debian
+         # leaves out and the pinned Guix coq has: tutorial/p<i> holding
+         # tuto<i>_plugin.cmxs, i = 0..3. fake_tutorial scratch [extra] puts
+         # it in the copy, each plugin a copy of a core plugin's file, and
+         # extra (a path under plugins/tutorial) beside it.
+         fake_tutorial() { local scratch="$1" extra="${2:-}" i
+           for i in 0 1 2 3; do fake_plugin "$scratch" btauto_plugin.cmxs "lib/coq-core/plugins/tutorial/p$i/tuto${i}_plugin.cmxs"; done
+           if [[ -n "$extra" ]]; then fake_plugin "$scratch" btauto_plugin.cmxs "lib/coq-core/plugins/tutorial/$extra"; fi; }
+         # The tutorial as Rocq installs it passes the toolchain check.
+         tree_tc_tutorial() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_tutorial "$scratch"
+           gated "$pdir" TcTutorial "From Coq Require Import Lia.
+$ok"; }
+         # A plugin beside a tutorial plugin, or a fifth tutorial directory,
+         # is refused before any compile.
+         tree_tc_tutorial_extra() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_tutorial "$scratch" p0/gatefilt_plugin.cmxs
+           gated "$pdir" TcTutorialExtra "$ok"; }
+         # A tutorial plugin that is a link (here, to a copy outside the
+         # toolchain) is refused, as any link under the tutorial is.
+         tree_tc_tutorial_link() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_tutorial "$scratch"
+           fake_plugin "$scratch" btauto_plugin.cmxs outside/tuto0_plugin.cmxs
+           ln -sf "$scratch/outside/tuto0_plugin.cmxs" "$scratch/lib/coq-core/plugins/tutorial/p0/tuto0_plugin.cmxs"
+           gated "$pdir" TcTutorialLink "$ok"; }
+         tree_tc_tutorial_p4() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_tutorial "$scratch" p4/tuto4_plugin.cmxs
+           gated "$pdir" TcTutorialP4 "$ok"; }
+         # A tutorial plugin is still not one a gated library may load: a
+         # library in theories that declares one fails layer (b).
+         tree_tc_tutorial_load() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; fake_tutorial "$scratch"
+           fake_evil "$scratch" theories tuto0_plugin:coq-core.plugins.tutorial.p0
+           gated "$pdir" TcTutorialLoad "From Coq Require Evil.
+$ok"; }
          # The same copy of the toolchain, with nothing added, passes.
          tree_tc_copy_clean() { local pdir="$1" scratch="$2"; fake_toolchain "$scratch"; gated "$pdir" TcCopyClean "From Coq Require Import Btauto Lia.
 $ok"; }
@@ -427,12 +457,12 @@ $ok"; }
          tree_write_debug() { local pdir="$1" scratch="$2"; mkdir -p "$scratch/bin"; printf '#!/bin/sh\necho dot ran >> "%s/ran"\n' "$scratch" > "$scratch/bin/dot"; chmod +x "$scratch/bin/dot"
            ctl_env=(PATH="$scratch/bin:$PATH"); gated "$pdir" WriteDebug "Set Debug \"all\".
 $ok"; }
-         tree_pass=(ChainClean CoqRcPrints GitClean EnvCoqCoreLibShadow TcCopyClean)
+         tree_pass=(ChainClean CoqRcPrints GitClean EnvCoqCoreLibShadow TcCopyClean TcTutorial)
          tree_fail=(StaleQuarantine StaleListedLater SourcelessLibrary EnvCoqPath EnvXdgDataHome EnvXdgDataDirs EnvOcamlPath LoadOutside
            LoadAfterNumeral EnvCoqLib EnvCoqCoreLib NulStatus NoFinalNewline DuplicateEntry UnknownStatus DotSegment
            GatedSymlink QuarantineNotSource GitIdent WriteCd WriteRedirect WriteExtraction WriteDebug GitUntracked GitDirElsewhere
            MLToolchainLegacy MLToolchainFindlib MLToolchainTwice TcSucceedRequire TcFailFailRequire TcTimeoutSucceed
-           TcSucceedFindlib TcAbsPathCoreName TcQuarantinedRequire TcPluginDir)
+           TcSucceedFindlib TcAbsPathCoreName TcQuarantinedRequire TcPluginDir TcTutorialExtra TcTutorialLink TcTutorialP4 TcTutorialLoad)
          must_say[StaleQuarantine]='logical path Q.'
          must_say[StaleListedLater]='logical path A.'
          must_say[SourcelessLibrary]='logical path Dep.'
@@ -449,6 +479,10 @@ $ok"; }
            must_say[$v]='which a Require could reach: '
          done
          must_say[TcPluginDir]='/plugins/gatefilt, which is not a directory of the 17 core plugins'
+         must_say[TcTutorialExtra]="the Rocq toolchain's plugin tutorial holds a link, or an OCaml plugin that is not the tutorial's own"
+         must_say[TcTutorialLink]="the Rocq toolchain's plugin tutorial holds a link, or an OCaml plugin that is not the tutorial's own"
+         must_say[TcTutorialP4]="/plugins/tutorial/p4, which is not a directory of the 17 core plugins, of the 4 tutorial plugins"
+         must_say[TcTutorialLoad]="\"tuto0_plugin.cmxs (using legacy method)\", which is not one of the 17 core plugins"
          must_say[NulStatus]='holds a control byte other than TAB and LF'
          must_say[NoFinalNewline]='has no newline'
          must_say[DuplicateEntry]='lists verification/proofs/coq/A.v again'

@@ -26,7 +26,12 @@ link:../../docs/theory/README.adoc[the theory shelf].
 == Checking
 
 `scripts/check-proofs.sh <prover>` compiles each gated module and then audits
-its axioms. CI runs it in the pinned Guix shell through `just check-proofs`:
+its axioms. For Rocq it compiles a private copy of the listed sources and
+refuses what its audit cannot name or pin: a gated module in a subdirectory, a
+functor or a declared, sealed or aliased module, a library name starting
+`MathesisGate`, a field kind it does not read, any warning or other output in
+its listing or audit, and the word `Load`. The header of the script gives the
+reasons. CI runs it in the pinned Guix shell through `just check-proofs`:
 
 [source,bash]
 ----

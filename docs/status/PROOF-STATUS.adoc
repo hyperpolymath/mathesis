@@ -123,7 +123,8 @@ missing crate as missing from every build.
   43498592499, with the inputs manifest and the axioms (none).
 * CI receipt (superseded on 2026-12-28): the same, at main `8c55804`, run 44190913019,
   under the gate of #107. The file SHA-256 is unchanged. `Print Assumptions`
-  reports all 11 declarations of the file closed under the global context,
+  reports the 11 theorems, definitions and fixpoints the source text named
+  closed under the global context,
   and the kernel checker `coqchk -o` reports no axiom, type-in-type, unsafe
   (co)fixpoint or assumed positivity in the library or its import cone.
 * CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
@@ -300,8 +301,8 @@ stated by no declaration (proof audit 2026-11-16, finding 33).
 |`PROVEN`, route `re-proved`. `verification/proofs/coq/Cohort.v`, Rocq
 8.18.0. The gate's `Print Assumptions` finds all 89 theorems closed under
 the global context, and since 2026-11-17 every definition and fixpoint as
-well. The current receipt (run 52402561779) covers all 172 declarations of the
-file, the theorems added for APP-2 and APP-3 on 2026-12-25 (#166) among them;
+well. The current receipt (run 52402561779) covers the 172 theorems, definitions
+and fixpoints the source text named, the theorems added for APP-2 and APP-3 on 2026-12-25 (#166) among them;
 the receipt before it (run 44190913019) covered 134, and run 43498592499
 covered 82 theorems, before the seven of APP-1's middle clause. The kernel
 checker `coqchk -o` finds no axiom, type-in-type, unsafe (co)fixpoint or
@@ -379,6 +380,25 @@ just receipt-record ROWS
 [cols="1,3",options="header"]
 |===
 |Date |Change
+
+|2026-12-30
+|The Rocq gate's `Print Assumptions` leg takes its names from Rocq's own
+list of every field of the compiled library, not from the source text, and
+an inductive's report names definitional UIP, which `coqchk -o` does not
+report. Four sources that rely on definitional UIP (an SProp inductive under
+`Set Definitional UIP` alone, after a declaration on the same line, in an
+Instance, or in a one-line Module) and a functor holding an Admitted passed
+main; they now fail, as planted controls. A source that prints its own
+`Print Assumptions` output (kyq's `KyqSpine.v`) passes, since that output is
+no longer counted. Rocq modules are compiled in a private copy of the listed
+sources, with no search path from the environment and no coqrc: a stale or
+source-less compiled library beside the sources, a library on `COQPATH` or
+under the XDG data directories, and an ML plugin on `OCAMLPATH` each let a
+module pass before (measured locally, Rocq 8.18.0). A gated Rocq source may
+not hold the word `Load`. The next Rocq receipt reports 693 declarations
+where the earlier ones said 479: the rise is scope (inductives, record
+projections and generated schemes), not new proofs. No receipt is earned by
+this change, and the lane has not yet run on the Guix pin.
 
 |2026-12-30
 |The claim pins of THY-1 and APP-1 to APP-4 name the receipt at main
@@ -477,8 +497,10 @@ results were never inspected. Review then found that the Rocq audit took
 its declaration names from the source text, so an unused
 `Local Definition planted : False. Admitted.` passed the gate (reproduced).
 The Rocq audit now also runs the kernel checker `coqchk -o` on the compiled
-library, which lists every assumption in the library and its import cone
-however the source spells it, and the name reader skips comments. The Lean
+library, which lists the axioms, type-in-type, unsafe (co)fixpoints and
+assumed positivity in the library and its import cone however the source
+spells it (not definitional UIP, nor an Admitted in a functor that is never
+applied; see 2026-12-30), and the name reader skips comments. The Lean
 audit now fails on any axiom the source declares, used or not; an unused
 `axiom planted : False` passed it before (reproduced). Seven planted escapes
 that passed the old gate (Rocq: Local, `#[local]`, Program, Instance, an

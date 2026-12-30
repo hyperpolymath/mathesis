@@ -591,4 +591,10 @@ for name in ${tree_fail[@]+"${tree_fail[@]}"}; do
   else echo "PASS: $prover tree control $name fails the gate (${must_say[$name]})"; fi
 done
 echo "$prover: $((${#must_pass[@]} + ${#tree_pass[@]})) control(s) must pass, $((${#must_fail[@]} + ${#tree_fail[@]})) must fail"
+# The canonical-form spine (D13) has its own negative controls, for Agda and
+# Rocq; each CI lane runs them through this script.
+case "$prover" in
+  agda|coq) bash "$root/tests/proofs/spine_controls_test.sh" "$prover" || fail=1 ;;
+  *) ;;
+esac
 exit "$fail"

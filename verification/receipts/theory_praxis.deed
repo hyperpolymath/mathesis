@@ -8,8 +8,9 @@
 ;; proof lanes in the pinned Guix shell is one row a prover; its current
 ;; receipt carries the inputs manifest of that prover and the axioms the run
 ;; reported (none). No row names a container image pinned by digest, so no
-;; claim is PWG-1 (§8.2, standards#1625): the generator and the reader derive
-;; PWG-2ii. Earlier receipts stay as superseded receipts, each with a reason.
+;; claim is PWG-1 (§8.2, standards#1625). Each claim below records the grade the
+;; generator and the reader derive for it; this header states none. Earlier
+;; receipts stay as superseded receipts, each with a reason.
 ;; The trusted base is each prover-supplied postulate that the Agda import
 ;; cones reach (agda --dependency-graph): the four of Agda.Primitive, and Char
 ;; and String, which Applied/IntLaws reaches through Agda.Builtin.Int. Agda
@@ -28,7 +29,7 @@
     (primitive :prover agda :module "Agda.Primitive" :name "_⊔_" :binding "BUILTIN LEVELMAX")
     (primitive :prover agda :module "Agda.Builtin.Char" :name "Char" :binding "BUILTIN CHAR")
     (primitive :prover agda :module "Agda.Builtin.String" :name "String" :binding "BUILTIN STRING"))
-  (claim :id "THY-1" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "THY-1" :pwg PWG-2i :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -99,25 +100,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "035388a3fbce5198fe564e2dfe884764661b83ac8e340dd95bda66f378007a75")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1")
-                 (file :path "verification/proofs/coq/TokenAlgebra.v" :sha256 "6154f327f7a28fe79f9a1b2006a5536d2af527bb859c9b7fa73c03cbaa68d6fc")
-                 (file :path "verification/proofs/coq/TokenDioid.v" :sha256 "4f9f2e4e1eb96a851e02cabe255958abc9c3336eed41c75d71d0e37bcf78584e")
-                 (file :path "verification/proofs/coq/TokenFree.v" :sha256 "813a502c3f946f063bf49d93d13ecced7701f735ee1d9d3c634d4683d6aca8df")
-                 (file :path "verification/proofs/coq/TokenLattice.v" :sha256 "f82c36a4dd775985ce1175e42dc6e29fe6eda78b1a9028c67e42814cad84500b")
-                 (file :path "verification/proofs/coq/TokenMonotone.v" :sha256 "7f07122f483a07e31e2ba5b3498151ca8591a039751d3c2804f2aead7f73d21b")
-                 (file :path "verification/proofs/coq/TokenSeven.v" :sha256 "64adbcaddb2220d403ffb54f31c9555b824df8351b22d8b6b81807c523de69c3")
-                 (file :path "verification/proofs/coq/TrustExpression.v" :sha256 "19a588638df8bde316f50c7db3475ef8c40ed9301fe92eabf1a6242ea0d902b1")
-                 (file :path "verification/proofs/coq/TrustGate.v" :sha256 "493af73c2cf03d22addf82b68c096b63319ccc3e11619b6990a61cb1fb1caab5"))
-               (axioms))
       ; the run reported: local run: compiles; Print Assumptions: closed under the global context for absent_under_all_features, reach_mono and edge_mono
       (receipt :run "local run, 2026-11-09"
                :commit "f1be654e69b23873ea40651cb40e0e095ac53680"
@@ -153,6 +135,15 @@
                :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
@@ -211,7 +202,7 @@
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
                (axioms))))
-  (claim :id "APP-1" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-1" :pwg PWG-2i :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -264,25 +255,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "035388a3fbce5198fe564e2dfe884764661b83ac8e340dd95bda66f378007a75")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1")
-                 (file :path "verification/proofs/coq/TokenAlgebra.v" :sha256 "6154f327f7a28fe79f9a1b2006a5536d2af527bb859c9b7fa73c03cbaa68d6fc")
-                 (file :path "verification/proofs/coq/TokenDioid.v" :sha256 "4f9f2e4e1eb96a851e02cabe255958abc9c3336eed41c75d71d0e37bcf78584e")
-                 (file :path "verification/proofs/coq/TokenFree.v" :sha256 "813a502c3f946f063bf49d93d13ecced7701f735ee1d9d3c634d4683d6aca8df")
-                 (file :path "verification/proofs/coq/TokenLattice.v" :sha256 "f82c36a4dd775985ce1175e42dc6e29fe6eda78b1a9028c67e42814cad84500b")
-                 (file :path "verification/proofs/coq/TokenMonotone.v" :sha256 "7f07122f483a07e31e2ba5b3498151ca8591a039751d3c2804f2aead7f73d21b")
-                 (file :path "verification/proofs/coq/TokenSeven.v" :sha256 "64adbcaddb2220d403ffb54f31c9555b824df8351b22d8b6b81807c523de69c3")
-                 (file :path "verification/proofs/coq/TrustExpression.v" :sha256 "19a588638df8bde316f50c7db3475ef8c40ed9301fe92eabf1a6242ea0d902b1")
-                 (file :path "verification/proofs/coq/TrustGate.v" :sha256 "493af73c2cf03d22addf82b68c096b63319ccc3e11619b6990a61cb1fb1caab5"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -300,6 +272,15 @@
                :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
@@ -340,7 +321,7 @@
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
                (axioms))))
-  (claim :id "APP-2" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-2" :pwg PWG-2i :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -393,25 +374,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "035388a3fbce5198fe564e2dfe884764661b83ac8e340dd95bda66f378007a75")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1")
-                 (file :path "verification/proofs/coq/TokenAlgebra.v" :sha256 "6154f327f7a28fe79f9a1b2006a5536d2af527bb859c9b7fa73c03cbaa68d6fc")
-                 (file :path "verification/proofs/coq/TokenDioid.v" :sha256 "4f9f2e4e1eb96a851e02cabe255958abc9c3336eed41c75d71d0e37bcf78584e")
-                 (file :path "verification/proofs/coq/TokenFree.v" :sha256 "813a502c3f946f063bf49d93d13ecced7701f735ee1d9d3c634d4683d6aca8df")
-                 (file :path "verification/proofs/coq/TokenLattice.v" :sha256 "f82c36a4dd775985ce1175e42dc6e29fe6eda78b1a9028c67e42814cad84500b")
-                 (file :path "verification/proofs/coq/TokenMonotone.v" :sha256 "7f07122f483a07e31e2ba5b3498151ca8591a039751d3c2804f2aead7f73d21b")
-                 (file :path "verification/proofs/coq/TokenSeven.v" :sha256 "64adbcaddb2220d403ffb54f31c9555b824df8351b22d8b6b81807c523de69c3")
-                 (file :path "verification/proofs/coq/TrustExpression.v" :sha256 "19a588638df8bde316f50c7db3475ef8c40ed9301fe92eabf1a6242ea0d902b1")
-                 (file :path "verification/proofs/coq/TrustGate.v" :sha256 "493af73c2cf03d22addf82b68c096b63319ccc3e11619b6990a61cb1fb1caab5"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -429,6 +391,15 @@
                :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
@@ -469,7 +440,7 @@
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
                (axioms))))
-  (claim :id "APP-3" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-3" :pwg PWG-2i :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -522,25 +493,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "035388a3fbce5198fe564e2dfe884764661b83ac8e340dd95bda66f378007a75")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1")
-                 (file :path "verification/proofs/coq/TokenAlgebra.v" :sha256 "6154f327f7a28fe79f9a1b2006a5536d2af527bb859c9b7fa73c03cbaa68d6fc")
-                 (file :path "verification/proofs/coq/TokenDioid.v" :sha256 "4f9f2e4e1eb96a851e02cabe255958abc9c3336eed41c75d71d0e37bcf78584e")
-                 (file :path "verification/proofs/coq/TokenFree.v" :sha256 "813a502c3f946f063bf49d93d13ecced7701f735ee1d9d3c634d4683d6aca8df")
-                 (file :path "verification/proofs/coq/TokenLattice.v" :sha256 "f82c36a4dd775985ce1175e42dc6e29fe6eda78b1a9028c67e42814cad84500b")
-                 (file :path "verification/proofs/coq/TokenMonotone.v" :sha256 "7f07122f483a07e31e2ba5b3498151ca8591a039751d3c2804f2aead7f73d21b")
-                 (file :path "verification/proofs/coq/TokenSeven.v" :sha256 "64adbcaddb2220d403ffb54f31c9555b824df8351b22d8b6b81807c523de69c3")
-                 (file :path "verification/proofs/coq/TrustExpression.v" :sha256 "19a588638df8bde316f50c7db3475ef8c40ed9301fe92eabf1a6242ea0d902b1")
-                 (file :path "verification/proofs/coq/TrustGate.v" :sha256 "493af73c2cf03d22addf82b68c096b63319ccc3e11619b6990a61cb1fb1caab5"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -558,6 +510,15 @@
                :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
@@ -598,7 +559,7 @@
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
                (axioms))))
-  (claim :id "APP-4" :pwg PWG-2ii :foundation-diverse #f
+  (claim :id "APP-4" :pwg PWG-2i :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -651,25 +612,6 @@
                  (file :path "verification/proofs/agda/FeatureReachability.agda" :sha256 "4e39d6ae751d97d3edf57720ccf844d90de3e9ee6603901a04f5eb6494d94564"))
                (axioms)))
     (leg :prover rocq :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "coqc 8.18.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
-               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/coq/Cohort.v" :sha256 "035388a3fbce5198fe564e2dfe884764661b83ac8e340dd95bda66f378007a75")
-                 (file :path "verification/proofs/coq/FeatureReachability.v" :sha256 "e2f90043366fb8061784da4cd12af3278e8a9ea0af78fdba4490f96f28b68cb1")
-                 (file :path "verification/proofs/coq/TokenAlgebra.v" :sha256 "6154f327f7a28fe79f9a1b2006a5536d2af527bb859c9b7fa73c03cbaa68d6fc")
-                 (file :path "verification/proofs/coq/TokenDioid.v" :sha256 "4f9f2e4e1eb96a851e02cabe255958abc9c3336eed41c75d71d0e37bcf78584e")
-                 (file :path "verification/proofs/coq/TokenFree.v" :sha256 "813a502c3f946f063bf49d93d13ecced7701f735ee1d9d3c634d4683d6aca8df")
-                 (file :path "verification/proofs/coq/TokenLattice.v" :sha256 "f82c36a4dd775985ce1175e42dc6e29fe6eda78b1a9028c67e42814cad84500b")
-                 (file :path "verification/proofs/coq/TokenMonotone.v" :sha256 "7f07122f483a07e31e2ba5b3498151ca8591a039751d3c2804f2aead7f73d21b")
-                 (file :path "verification/proofs/coq/TokenSeven.v" :sha256 "64adbcaddb2220d403ffb54f31c9555b824df8351b22d8b6b81807c523de69c3")
-                 (file :path "verification/proofs/coq/TrustExpression.v" :sha256 "19a588638df8bde316f50c7db3475ef8c40ed9301fe92eabf1a6242ea0d902b1")
-                 (file :path "verification/proofs/coq/TrustGate.v" :sha256 "493af73c2cf03d22addf82b68c096b63319ccc3e11619b6990a61cb1fb1caab5"))
-               (axioms))
       ; the run reported: check-proofs.sh coq: RESULT: PASS; Print Assumptions: closed under the global context for 1 theorem(s) of FeatureReachability.v and 82 of Cohort.v
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -687,6 +629,15 @@
                :inputs-sha256 "212ebaa375caa0cd2259cfd337ddcaae769c0bd0a14d4f169ad31581c74a15c9"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh coq: RESULT: PASS; coqchk -o: no axiom, type-in-type, unsafe (co)fixpoint or assumed positivity in the library or its import cone; Print Assumptions: closed under the global context for 479 declaration(s) in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "coqc 8.18.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh coq: coqc, Print Assumptions and coqchk -o on each gated module of verification/proofs/coq"
+               :inputs-sha256 "2d139cf5f51804e6ff7f356eb4853ec7e5155e90ec300ee76e29520637a7bc88"
+               :state stale
+               :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)

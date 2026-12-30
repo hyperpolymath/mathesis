@@ -101,7 +101,10 @@ rm -f "$lean_dir"/*.lean
   for i in $(seq -w 1 60); do echo "verification/proofs/lean4|M$i.lean|gated| control"; touch "$lean_dir/M$i.lean"; done
 } >"$lean_dir/MANIFEST"
 mkdir -p "$t/lean-bin" "$t/lean-capped" "$t/lean-whole"
-printf '#!/bin/sh\n[ "$1" = --version ] && { echo "Lean (version 4.29.0, control)"; exit 0; }\necho "GATE-AUDIT-DONE 1 0"\n' >"$t/lean-bin/lean"
+# The control lean follows the gate's two-step audit: `lean -o FILE src`
+# writes the .olean, and `lean --run MathesisGateAudit.lean M` prints the one
+# GATE-AUDIT-DONE line (theorems, definitions, bad) that the audit reads.
+printf '#!/bin/sh\n[ "$1" = --version ] && { echo "Lean (version 4.29.0, control)"; exit 0; }\n[ "$1" = -o ] && { echo control >"$2"; exit 0; }\n[ "$1" = --run ] && { echo "GATE-AUDIT-DONE 1 0 0"; exit 0; }\nexit 0\n' >"$t/lean-bin/lean"
 chmod +x "$t/lean-bin/lean"
 if out=$( (trap '' XFSZ; ulimit -f 4; PATH="$t/lean-bin:$PATH" PROOF_REPORT_DIR="$t/lean-capped" bash "$d/scripts/check-proofs.sh" lean4) 2>&1); then
   echo "FAIL: partial report: a run whose report write failed passed"; fail=1

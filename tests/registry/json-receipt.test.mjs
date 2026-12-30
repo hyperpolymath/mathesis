@@ -32,7 +32,17 @@ const echoImages = [['agda', 'agda 2.6.4.3'], ['rocq', 'rocq 9.0.0'], ['lean', '
 beforeAll(async () => { readProofReceipt = await readerWithList(echoImages); });
 
 const standards = rel => readFileSync(path.join(process.env.MATHESIS_STANDARDS, rel), 'utf8');
-const ownReceipt = readFileSync(new URL('../../verification/receipts/theory_praxis.deed', import.meta.url), 'utf8');
+// Two copies of this repository's receipt, kept apart on purpose.
+// FROZEN is the receipt as it stood at aac02e5 (THY-1 and APP-1 to APP-4, the
+// first claim THY-1 with its current Agda receipt first), committed under
+// tests/registry/fixtures/. Every fixture the refusal cases edit is built from
+// it, so they depend on its shape (firstReceipt, claims[1], receipts[1]) and a
+// later receipt (a new run, a new claim, a claim that moves here) cannot break
+// them. LIVE is verification/receipts/theory_praxis.deed as it is now; only the
+// test headed "the live receipt" reads it, and that test assumes nothing of its
+// shape: it checks that the JSON route reads it to the canon reader's record.
+const FROZEN = readFileSync(new URL('./fixtures/aac02e5/theory_praxis.deed', import.meta.url), 'utf8');
+const LIVE = readFileSync(new URL('../../verification/receipts/theory_praxis.deed', import.meta.url), 'utf8');
 
 // The JSON form of a record the canon reader returned: the inverse of the
 // projection, used to build fixtures from real deeds. `result` has no deed
@@ -56,7 +66,7 @@ function fromRecord(rec) {
   };
 }
 const canon = v => jcs(v) + '\n';
-const good = () => fromRecord(readProofReceipt(ownReceipt, 'theory_praxis.deed'));
+const good = () => fromRecord(readProofReceipt(FROZEN, 'theory_praxis.deed'));
 // The first receipt of the first leg of the first claim (THY-1, Agda, current).
 const firstReceipt = v => v.claims[0].legs[0].receipts[0];
 const edit = f => { const v = good(); f(v); return canon(v); };
@@ -85,13 +95,29 @@ function withImportAndControl(example) {
 // ── Equivalence: the JSON route gives the canon reader's own record ─────────
 
 test('a JSON receipt reads to the same record as its deed, for every worked receipt', () => {
-  for (const [name, text] of [['theory_praxis.deed', ownReceipt],
+  for (const [name, text] of [['theory_praxis.deed', FROZEN],
     ['example_praxis.deed', standards('1-formats/deed/tools/fixtures/proof-receipt/example_praxis.deed')],
     ['echo_praxis.deed', standards('1-formats/deed/tools/fixtures/proof-receipt/echo_praxis.deed')],
     ['import_control_praxis.deed', withImportAndControl(standards('1-formats/deed/tools/fixtures/proof-receipt/echo_praxis.deed'))]]) {
     const record = readProofReceipt(text, name);
     expect(jcs(readJson(canon(fromRecord(record))))).toBe(jcs(record));
   }
+});
+
+// The one test that tracks the live receipt: whatever claims and runs it holds
+// now, the JSON route must read it to the same record as the deed.
+test('the live receipt (verification/receipts/theory_praxis.deed) reads to the same record by the JSON route', () => {
+  const record = readProofReceipt(LIVE, 'theory_praxis.deed');
+  expect(record.claims.length).toBeGreaterThan(0);
+  expect(jcs(readJson(canon(fromRecord(record))))).toBe(jcs(record));
+});
+
+test('the frozen fixture has the shape the refusal cases assume', () => {
+  const v = good();
+  expect(v.claims.map(c => c.id)).toEqual(['THY-1', 'APP-1', 'APP-2', 'APP-3', 'APP-4']);
+  expect(v.claims[0].legs[0].prover).toBe('agda');
+  expect(firstReceipt(v).state).toBe('current');
+  expect(v.claims[0].legs[0].receipts[1].reason).toBeTruthy();
 });
 
 test('the import-and-control deed really carries an import, a control and an image', () => {

@@ -26,3 +26,8 @@ verification/proofs/agda|Applied/CashMissing.agda|gated| applied shelf: APP-2 th
 verification/proofs/agda|Applied/GapVerdict.agda|gated| applied shelf: APP-1 meets APP-3, the cash verdict is yes exactly when the gap is given and at most zero
 verification/proofs/agda|TrustExpression.agda|gated| theory shelf: Q-1.2 and Q-2.5, scenarios, a computed check and every distributive lattice agree on trust expressions, only distributive lattices have this, critical assumptions, three recheck arrangements (imports TokenMonotone, TokenSeven, TokenLattice)
 verification/proofs/agda|TrustGate.agda|gated| theory shelf: a threshold gate commutes with composition exactly when it is join-prime; every token gate is, and on the seven values every gate but the one at `both` (imports TrustExpression and its cone)
+verification/proofs/agda|CodecPrelude.agda|gated| theory shelf (D13): canonical-form spine, moved from metadatastician/kyq a06ff204 under provenance/d13-rename.sed; binds BUILTIN EQUALITY and NATURAL itself, no Agda.Builtin import; never import it alongside Agda.Builtin.Nat or Agda.Builtin.Equality
+verification/proofs/agda|CodecOrder.agda|gated| theory shelf (D13): canonical-form spine, moved from metadatastician/kyq a06ff204 under provenance/d13-rename.sed
+verification/proofs/agda|CodecValue.agda|gated| theory shelf (D13): canonical-form spine, moved from metadatastician/kyq a06ff204 under provenance/d13-rename.sed
+verification/proofs/agda|CodecUnique.agda|gated| theory shelf (D13): canonical-form spine, moved from metadatastician/kyq a06ff204 under provenance/d13-rename.sed
+verification/proofs/agda|CodecRecursive.agda|gated| theory shelf (D13): canonical-form spine, moved from metadatastician/kyq a06ff204 under provenance/d13-rename.sed

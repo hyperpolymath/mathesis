@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Lost routes: a statement of direction
+:revdate: 2026-12-31
+:toc: preamble
+
+This note says where a line of work across several repositories is heading, on
+the date above. It is a direction, not a result. Nothing here is claimed as new.
+Each part has a status, and the weaknesses already known are listed with it.
+
+== The idea
+
+When a process forgets how it reached an answer, the answer survives and the
+route does not. The set of routes that could have led there is the fibre over
+the answer. The proposal is to use that one object, the fibre, to connect work
+that has so far been separate: loss (`echo-types`), property-instances and their
+bearers (`trope-particularity-workbench`), and two parties who each hold part of
+a script (`choreographic-types`).
+
+== Parts and status
+
+Status words: STANDARD, a known result; SKETCH, checked in scratch Agda with no
+registered receipt; CONJECTURE; OPEN.
+
+[cols="1,4,1",options="header"]
+|===
+|Part |Statement |Status
+
+|D1
+|Two routes to one answer can differ, and nothing that sees only the answer can
+tell which was taken.
+|STANDARD, SKETCH
+
+|D2
+|Take the map from each property-instance to its bearer. The instances that occur
+together on a bearer are its fibre, so compresence can be read as a fibre.
+|CONJECTURE
+
+|D3
+|The dependence that nuclear theories place between tropes can be written with
+dependent types: a property that exists only given others.
+|CONJECTURE
+
+|D4
+|A representation splits cleanly into independent properties only when the
+corresponding bundle is trivial.
+|Largely prior work, see below
+
+|D5
+|A system that absorbs many sources by merging them loses the routes, unless it
+keeps a record of them.
+|CONJECTURE as a claim about real systems
+
+|D6
+|Two parties can receive every message intact and still hold different intents
+that neither can see. A logic whose `tell` step is always understood misses this.
+|SKETCH for the model; OPEN for real conversation
+
+|D7
+|A hope can be stated, and can change what someone does, although nothing could
+ever fulfil it: a type that is used but has no inhabitant.
+|OPEN
+|===
+
+The sketches are the four Agda files beside this note. They pass Agda 2.6.3 with
+`--safe --without-K --cubical-compatible` and use no postulate. Each file in
+`controls/` is wrong on purpose and must be refused. `claims-log.jsonl` lists each
+claim with its status, who raised it, what it rests on and the hash of its file.
+It is a log beside the claims pilot, not part of the registry, and no entry in it
+is a receipt.
+
+== Known weaknesses
+
+These were known when this note was written.
+
+D2:: The map to a bearer takes the object as given. A bundle theorist wants the
+object to be made from the tropes, so D2 does not by itself answer the regress
+about what binds a bundle.
+D3:: In nuclear theories the core tropes depend on each other. A dependent type
+is built in order, so mutual dependence does not fit directly. Rigid dependence
+(on that very trope) and generic dependence (on some trope of a kind) also need
+different types.
+D3 and D4:: Existing only given something else is not the same as a twisted
+bundle. A dependent sum can still be trivial. The two must not be run together.
+D5:: It is conditional. A system that stores provenance does not lose it.
+D6:: The model lists its own faults. Whether they are the ones that occur in
+practice needs an experiment.
+Homotopy:: Telling two routes apart needs only the fibre. Homotopy would be needed
+to compare ways of rewriting one route into another. That is untested. "Because"
+also has a direction, which ordinary paths do not.
+
+== Prior work to be measured against
+
+* Tropes and dependence: Simons (1994), nuclear theory; Keinänen (2011), strong
+  nuclear theory; Garcia's criticism of nuclear theory.
+* Disentangled representations: Higgins et al.,
+  https://arxiv.org/abs/1812.02230[arXiv:1812.02230]; a fibre-bundle picture, Dong
+  and Zhou, https://arxiv.org/abs/1906.10545[arXiv:1906.10545]; a topological
+  obstruction, Bouchacourt, Ibrahim and Deny,
+  https://arxiv.org/abs/2102.05623[arXiv:2102.05623].
+* Several parties' types fitting together: coherence, Carbone, Lindley, Montesi,
+  Schürmann and Wadler, CONCUR 2016.
+* Knowledge and coordination: Halpern and Moses,
+  https://arxiv.org/abs/cs/0006009[arXiv:cs/0006009]; `tell`, Garcia and Martens,
+  _Epistemic Logic for Polyglots_, PEPM 2026.
+
+These were read as abstracts or in part, not in full.
+
+== Where the parts come from
+
+* The trope reading of learned features, with compresence as the binding problem,
+  has been public since 2026-07-03: `trope-particularity-workbench` commit
+  `52e3cf5`, `docs/theory/computing/trope-theory-and-neural-representation.adoc`.
+* Fibres as retained loss are the subject of `echo-types`.
+* D2 to D5 were joined up in conversation on 2026-12-31 by Jonathan D.A. Jewell,
+  working with an AI assistant. The assistant supplied references and part of the
+  wording.
+* D7 is Jonathan's earlier idea. An Agda file on it was not found on the day.
+
+== What would settle it
+
+. D3: write one nuclear theory as an Agda type, core included, or show that it
+  cannot be done without a cyclic or coinductive definition.
+. D2: state the regress and check whether the fibre reading avoids it or only
+  moves it.
+. D4: find a case where a property exists only given others and the bundle is
+  still trivial. That would confirm that the two notions are separate.
+. D6: compare the two-script model with coherence, then test it on recorded
+  misunderstandings.
+
+A failure in any of these will be recorded here, with its date.

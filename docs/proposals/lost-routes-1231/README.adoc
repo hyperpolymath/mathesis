@@ -112,6 +112,16 @@ These were read as abstracts or in part, not in full.
   has been public since 2026-07-03: `trope-particularity-workbench` commit
   `52e3cf5`, `docs/theory/computing/trope-theory-and-neural-representation.adoc`.
 * Fibres as retained loss are the subject of `echo-types`.
+* A working form of D6 has been public since 2026-07-16 in the game
+  `catachresis-colloquium/Chronicles-of-Slavia`. Its Epistemic State Machine (commit
+  `e250985`, `engine/slavia-core/src/esm`) gives each character only what it has
+  seen, heard or been told, and lets it stay wrong. The design (commit `867f548`,
+  `docs/design/20-cognitive-npcs-and-theory-of-mind.md`) includes a merchant who
+  listens carefully and still fetches the wrong flower. The engine is tested, not
+  proved.
+* The same game treats an animal's species as an essence that a particular animal
+  can carry, lose or personify (commit `9276d91`, 2026-07-07,
+  `docs/design/07-species-essence-and-control.md`).
 * D2 to D5 were joined up in conversation on 2026-12-31 by Jonathan D.A. Jewell,
   working with an AI assistant. The assistant supplied references and part of the
   wording.

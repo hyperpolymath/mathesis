@@ -14,8 +14,8 @@ Nothing here is claimed as new, and nothing is a registered result.
 
 == What is checked
 
-Two Agda files, checked in scratch with Agda 2.6.3 and 2.8.0 under
-`--safe --without-K --cubical-compatible`, with no postulates. The three files in
+Three Agda files, checked in scratch with Agda 2.6.3 and 2.8.0 under
+`--safe --without-K --cubical-compatible`, with no postulates. The four files in
 `controls/` are wrong on purpose, and each is refused.
 
 === `StrippedLinks.agda`
@@ -48,6 +48,16 @@ what the reader already has.
 
 So a warrant needs three things, not one: where it came from, when it was good,
 and what it rests on.
+
+=== `Approval.agda`
+
+[cols="1,6",options="header"]
+|===
+| Part | In plain words
+| A1, A2 | A checklist of headings can pass although a clause has been rewritten, so approval must not carry over on headings alone.
+| A3 | Approval of the exact text is safe to carry to that same text.
+| A4 | A fingerprint can stand in for the text only if no two texts share it. Real hashes make a clash hard to find, not impossible.
+|===
 
 == What joins them
 
@@ -114,7 +124,7 @@ conversation.
 | Q5
 | Can approval be tied to the exact text approved, so that a changed document does not inherit it?
 | `choreographic-types`, `epistemic-types`
-| Model approval of a title and approval of a text. Show that the first carries over to an edit and the second does not.
+| `Approval.agda` covers the static case. Next: an edit made by someone entitled to make it, with a fresh approval.
 
 | Q6
 | When a program carries on past a fault and marks what the fault touched, is everything unmarked exactly what a correct run would give?

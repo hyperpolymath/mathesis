@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Cut the link, keep the record: first sketches
+:revdate: 2026-12-31
+:toc: preamble
+
+A leaked file cannot be called back. But suppose that what leaked never said
+whose it was, because the link to the owner had been cut before it left. This
+note asks when that works, when it only looks as if it works, and what the
+answer has in common with a proof that quietly rests on something nobody checked.
+
+It is a dated first draft: small checked sketches and a list of questions.
+Nothing here is claimed as new, and nothing is a registered result.
+
+== What is checked
+
+Two Agda files, checked in scratch with Agda 2.6.3 and 2.8.0 under
+`--safe --without-K --cubical-compatible`, with no postulates. The three files in
+`controls/` are wrong on purpose, and each is refused.
+
+=== `StrippedLinks.agda`
+
+[cols="1,6",options="header"]
+|===
+| Part | In plain words
+| S1, S2 | If every trace could also have come from someone else, no reader is right about both people it fits.
+| S3 | Processing the trace afterwards cannot undo that.
+| S4 | Two releases can each be safe alone and point to one person when joined.
+| S5 | A trace that fits everybody still gives you away if only one of them is likely.
+| S6 | A hash left behind can be guessed, if the secret is on the guesser's list and the hash separates that list.
+| S7 | At a boundary whose outside form has no place for a secret, what crosses is the same whatever the secrets are, and nothing is lost at home.
+|===
+
+S4 and S5 are the warnings. Removing a name is not enough, and neither is a large
+number of possible owners. What counts is how many _likely_ ones remain, given
+what the reader already has.
+
+=== `DatedWarrants.agda`
+
+[cols="1,6",options="header"]
+|===
+| Part | In plain words
+| W1, W2 | A true statement from a perfect source can be out of date.
+| W3 | It carries forward only for claims of a kind that lasts.
+| W4, W5 | If some accepted links are withdrawn, a conclusion survives when the links it used are kept.
+| W6 | A bare label, "proved", does not say whether any such link was used.
+|===
+
+So a warrant needs three things, not one: where it came from, when it was good,
+and what it rests on.
+
+== What joins them
+
+Both are about the same missing arrow. A stripped record has lost the way back to
+its owner, and here that is the aim. A bare "proved" has lost the way back to
+what it assumed, and there that is the fault. Whether losing the route is
+protection or damage depends on who needs it.
+
+== Known weaknesses
+
+* These are statements about functions on sets. They say nothing about timing,
+  traffic, access logs, encryption, or a person who already knows the answer.
+* "Likely" is a yes-or-no label in S5. Real likelihood comes in degrees and
+  depends on the reader.
+* S7 protects only programs that use the type. A password pasted into ordinary
+  text goes round it, so a scanner is still needed.
+* W4 is a toy: one premise per step, and links that are only accepted or not.
+
+== Prior work to be measured against
+
+Listed from general knowledge, not yet read for this note.
+
+* k-anonymity (Samarati, Sweeney), l-diversity (Machanavajjhala and others) and
+  differential privacy (Dwork and others). S4 and S5 are close to known attacks
+  on the first.
+* Crypto-shredding and tokenisation: cutting the link in practice.
+* Information-flow typing, already used in
+  https://github.com/hyperpolymath/secret-types[secret-types]. S7 is a small
+  relative of noninterference.
+* Truth maintenance (Doyle, de Kleer): keeping the reasons with the conclusions,
+  as in W4 and W5.
+* Git's clean and smudge filters: stripping on the way in and refilling on the way
+  out.
+
+== Questions for closer examination
+
+Each has a home and a first test, so that none depends on anyone remembering the
+conversation.
+
+[cols="1,5,2,4",options="header"]
+|===
+| | Question | Home | First test
+
+| Q1
+| Can "how many likely owners remain" be a grade that adds up over several releases?
+| `echo-types`, `resource-algebra`
+| Find two releases whose grades do not combine. S4 suggests that a plain count will not.
+
+| Q2
+| Can a type stop a secret from reaching a public place, including through logs and error messages?
+| `secret-types`
+| Try to leak one in ten ways, and count what the compiler refuses.
+
+| Q3
+| Is a dated warrant a new modality, or an ordinary one indexed by time?
+| `epistemic-types`
+| Restate W2 and W3 there. If they follow at once, nothing new is needed.
+
+| Q4
+| Should a proof report the unproved links it used, beside its answer?
+| `autoformal-fidelity`
+| Collect the links used in _correct_ answers and have people judge them blind.
+
+| Q5
+| Can approval be tied to the exact text approved, so that a changed document does not inherit it?
+| `choreographic-types`, `epistemic-types`
+| Model approval of a title and approval of a text. Show that the first carries over to an edit and the second does not.
+
+| Q6
+| When a program carries on past a fault and marks what the fault touched, is everything unmarked exactly what a correct run would give?
+| `wokelang`, `residual-evidence-types`
+| State it for a tiny language and look for a counterexample, starting with a skipped branch.
+
+| Q7
+| Agreement counts for more when the parties could not have coordinated. Can the type of the evidence record that?
+| `residual-evidence-types`, `choreographic-types`
+| Two agreeing witnesses with a shared source, and two without. Find a rule that tells them apart.
+
+| Q8
+| More observations shrink random error and leave systematic error alone. Can evidence types tell the two apart?
+| `residual-evidence-types`
+| One source with a constant offset. Show that no number of its own readings reveals it.
+|===
+
+== Where the parts come from
+
+The questions are Jonathan D.A. Jewell's, raised in conversation on 2026-12-31:
+stripping the link so that a leaked record is useless; stripping at the moment
+something is about to be published; and warrants that are genuine but out of date.
+An AI assistant wrote the Agda, supplied the counterexamples in S4 to S6 and most
+of the wording. The deniability case that this extends was already in
+`echo-types` (`EchoDeniability.agda`).

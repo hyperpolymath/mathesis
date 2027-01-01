@@ -24,9 +24,15 @@ env:
   # OpenPGP signature (key A28BF40C3E551372662D14F741AAE7DCCA3D8351, a Guix
   # maintainer) was verified when this digest was taken, 2026-11-10.
   GUIX_SHA256: "aa41025489c5061543e9c48873eaa829b900b2da75d40f9648913622f5f47817"
-  # The versions the pinned channel gives. A different version fails the run:
-  # a new version means each receipt is earned again (WO 1.4).
+  # The versions the toolchain gives. Rocq and Lean come from the pinned
+  # channel. Agda comes from the official release binary, packaged in
+  # build/agda-release.scm, whose fixed-output origin pins its SHA-256
+  # (AGDA_RELEASE_SHA256 below; owner ruling 2026-12-28). A different version
+  # fails the run: a new version means each receipt is earned again (WO 1.4).
   AGDA_VERSION: "2.7.0.1"
+  # Hex SHA-256 of Agda-v2.7.0.1-linux.tar.xz; the package holds the same
+  # digest in nix-base32. Recorded in the Agda ledger rows as the checker.
+  AGDA_RELEASE_SHA256: "975b515a14877ab6bce5bfc641e16c4a3ee52ca5d7f846577dee80aa2145db8a"
   ROCQ_VERSION: "8.18.0"
   LEAN_VERSION: "4.29.0"
   JUST_VERSION: "1.56.0"
@@ -124,6 +130,10 @@ jobs:
           retry 3 1800 guix time-machine -C build/channels.scm -- describe || exit 1
           retry 2 1800 guix time-machine -C build/channels.scm -- shell -m build/manifest.scm -- sh -euc '
             agda --version | tee /dev/stderr | grep -qF "Agda version ${AGDA_VERSION}"
+            case "$(readlink -f "$(command -v agda)")" in
+              *-agda-release-${AGDA_VERSION}/*) ;;
+              *) echo "agda is not the release-binary package (build/agda-release.scm)" >&2; exit 1 ;;
+            esac
             coqc --version | tee /dev/stderr | grep -qF "version ${ROCQ_VERSION}"
             lean --version | tee /dev/stderr | grep -qF "version ${LEAN_VERSION}"' || exit 1
 
@@ -231,13 +241,15 @@ jobs:
           : > "$rows"
           for lane in agda:agda coq:rocq lean4:lean; do
             gate="${lane%%:*}"; prover="${lane#*:}"; f="$report/$gate"
+            how="Guix ${guix:0:7}"
+            [ "$gate" = agda ] && how="release binary ${AGDA_RELEASE_SHA256:0:12}, Guix ${guix:0:7}"
             if [ ! -f "$f" ] || [ "$(wc -l < "$f")" -ne 3 ]; then
               echo "::error::the $gate gate wrote no receipt report"; exit 1
             fi
             [ "$(sed -n 2p "$f")" = none ] || { echo "::error::the $gate gate reported axioms: $(sed -n 2p "$f")"; exit 1; }
             reported="$(bash scripts/receipt-reported.sh "$f")"
             bash scripts/grade-receipt.sh --run-row "$prover" --run "$run" --commit "$GITHUB_SHA" \
-              --checker "$(sed -n 1p "$f") (Guix ${guix:0:7})" --reported "$reported" --axioms none >> "$rows"
+              --checker "$(sed -n 1p "$f") ($how)" --reported "$reported" --axioms none >> "$rows"
           done
           bash scripts/grade-receipt.sh --emit-run "$rows" --out "$RUNNER_TEMP/receipt/theory_praxis.deed"
           {

@@ -566,7 +566,7 @@
         ; CONSTRAINT HINTS: help Phase 0 find the critical chain faster.
         ; Updated at session end with newly discovered constraints.
         (known-constraints
-          :constraints ("The proof checks need the pinned Guix shell (build/channels.scm, build/manifest.scm): Agda 2.7.0.1, Rocq 8.18.0, Lean 4.29.0. CI runs them there."
+          :constraints ("The proof checks need the pinned Guix shell (build/channels.scm, build/manifest.scm): Agda 2.7.0.1 (the official release binary, packaged in build/agda-release.scm), Rocq 8.18.0, Lean 4.29.0. CI runs them there."
                         "just check-views needs Bun, network access for the receipts, and a standards checkout in MATHESIS_STANDARDS."
                         "just validate-claude-md and just validate-coapt need Nickel (CI pins 1.18.0)."
                         "The open findings of each session are in docs/status/ROADMAP.adoc."))

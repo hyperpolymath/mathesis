@@ -15,7 +15,7 @@ reader of PROOF-POLICY §8.5.1.
 
 |THY-1
 |Discharged
-|`PWG-2i`
+|`PWG-3`
 |The receipt `verification/receipts/theory_praxis.deed`; the record below
 
 |The token-lattice theorems (next on the theory shelf)
@@ -25,17 +25,20 @@ reader of PROOF-POLICY §8.5.1.
 
 |APP-1 to APP-4, the cohort model of the applied shelf (WO 4.2)
 |Proved in Agda, Rocq and Lean
-|`PWG-2i`
+|`PWG-3`
 |The receipt `verification/receipts/theory_praxis.deed`; the record below.
 Claim pins at main `aac02e5` (2026-12-30)
 |===
 
 *Overall*: 5 of 6 obligations are proved in all three provers, and each of the
-5 has a receipt and a derived grade, `PWG-2i`: the D13 move added
-`verification/proofs/coq/CodecSpine.v` to the inputs of the Rocq lane, so the
-Rocq receipt of run 52402561779 is `stale` (§8.4) until a run of the new
-inputs is recorded. The registry still shows `PWG-2ii`, because it reads the
-receipt at its claim pin. None is `PWG-1`: since
+5 has a receipt and a derived grade, `PWG-3`: the D13 move added
+`verification/proofs/coq/CodecSpine.v`, then (M1b)
+`verification/proofs/coq/CodecSpineOwed.v` to the inputs of the Rocq lane and
+`verification/proofs/lean4/CodecCanon.lean` to the inputs of the Lean lane, so
+the Rocq and Lean receipts of run 52402561779 are `stale` (§8.4) until a run of
+the new inputs is recorded. The Agda receipt is current. From M1 (D13,
+`CodecSpine.v`) until M1b the grade was `PWG-2i`. The registry still shows
+`PWG-2ii`, because it reads the receipt at its claim pin. None is `PWG-1`: since
 standards#1625 (2026-11-17), `PWG-1` needs every counted checker to have run
 in a container image pinned by digest, and the proof lanes run in the pinned
 Guix shell, which the receipt cannot name as such an image. The token-lattice theorems
@@ -131,7 +134,7 @@ missing crate as missing from every build.
   closed under the global context,
   and the kernel checker `coqchk -o` reports no axiom, type-in-type, unsafe
   (co)fixpoint or assumed positivity in the library or its import cone.
-* CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
+* CI receipt (2026-12-28, `stale` since D13 M1 added `CodecSpine.v` to the inputs): the same, at main `4c3076c`, run 52402561779.
   The file is unchanged; the inputs of the lane gained #164, #166 and #177.
 
 |Lean leg
@@ -164,7 +167,7 @@ missing crate as missing from every build.
   under the gate of #107, with the propositional theorems. The log reports
   "axioms: none for 8 theorem(s) and 48 definition(s) with a source range",
   and the file declares no axiom.
-* CI receipt (current, 2026-12-28): the same, at main `4c3076c`, run 52402561779.
+* CI receipt (2026-12-28, `stale` since D13 M1b added `CodecCanon.lean` to the inputs): the same, at main `4c3076c`, run 52402561779.
   The file is unchanged; the inputs of the lane gained #164, #166 and #177.
 * Axiom evidence, corrected 2026-11-17. Every THY-1 result in this file is a
   `def` (the leg is Type-valued, like the Agda), and until 2026-11-17 the
@@ -186,7 +189,8 @@ missing crate as missing from every build.
   definition in their own `#print axioms` cone as well. No axiom was found, so none had
   to be removed. The CI receipt under the fixed gate was earned on
   2026-11-17 (run 44190913019, main `8c55804`, above), so the axiom evidence for
-  this leg is no longer the vacuous one, in that receipt or the current one.
+  this leg is no longer the vacuous one, in that receipt or the latest recorded
+one (run 52402561779, now `stale`).
 
 |Why neither leg is transported
 |Lambdapi's Rocq and Lean exports translate before elaboration and drop
@@ -253,19 +257,23 @@ Residual assumptions: none in any leg.
 generator of standards (`scripts/grade-receipt.sh`) from the run ledger
 `verification/receipts/theory_runs.ledger`. The canon reader
 (`deed_lint.js --proof-receipt-json`, standards `b8b20d6`) derives
-`PWG-2i` from it, the grade below, and CI runs that reader on each change. The claims registry lists
+`PWG-3` from it, the grade below, and CI runs that reader on each change. The claims registry lists
 the claim as `hyperpolymath/mathesis#THY-1` and shows the grade that the
 same reader derives
 (link:../atlas/generated/registry.adoc[`docs/atlas/generated/registry.adoc`]).
 
 |`pwg`
-|`2i` at this tree: the Rocq receipt is `stale` since `CodecSpine.v` joined
-the Rocq inputs (D13). From 2026-11-18 until then it was `2ii`. From 2026-11-10 to 2026-11-17 it was `1`:
+|`3` at this tree: the Rocq receipt is `stale` since D13 M1 (2026-12-30), when
+`CodecSpine.v` joined the Rocq inputs, and the Lean receipt since D13 M1b
+(2026-12-31), when `CodecCanon.lean` joined the Lean inputs (`CodecSpineOwed.v`
+joined the Rocq inputs then too). In order: `2ii` from 2026-11-18 to
+2026-12-25, `3` from 2026-12-25 to 2026-12-28 (below), `2ii` from 2026-12-28
+to M1, `2i` from M1 to M1b, and `3` since M1b. From 2026-11-10 to 2026-11-17 it was `1`:
 `PWG-2ii`, and every counted witness had a current receipt from one headless,
 pinned CI run on the exact source commit (PROOF-POLICY §8.2). Standards#1625
 then required the checker's image, pinned by digest, on each receipt; the
 pinned Guix shell is not such an image, so the reader derives `PWG-2ii`.
-The receipts are unchanged. The commits: `336768958d01` until 2026-11-13, `034f215` until 2026-11-17, `8c55804` until 2026-12-28, `4c3076c` since. From 2026-12-25 to 2026-12-28 the grade was `3`: the Rocq and Lean receipts were `stale` (§8.4). The grade holds while those receipts stay
+The receipts are unchanged. The commits: `336768958d01` until 2026-11-13, `034f215` until 2026-11-17, `8c55804` until 2026-12-28, `4c3076c` since. From 2026-12-25 to 2026-12-28 the grade was `3`: the Rocq and Lean receipts were `stale` (§8.4). A grade holds while the receipts it counts stay
 current: a later commit that breaks a leg, or a run that cannot be repeated,
 drops it (§8.4). Before 2026-11-10 it was `2ii`, because each receipt came
 from a local run.
@@ -306,7 +314,7 @@ stated by no declaration (proof audit 2026-11-16, finding 33).
 |`PROVEN`, route `re-proved`. `verification/proofs/coq/Cohort.v`, Rocq
 8.18.0. The gate's `Print Assumptions` finds all 89 theorems closed under
 the global context, and since 2026-11-17 every definition and fixpoint as
-well. The current receipt (run 52402561779) covers the 172 theorems, definitions
+well. The latest recorded receipt (run 52402561779, `stale` since D13 M1) covers the 172 theorems, definitions
 and fixpoints the source text named, the theorems added for APP-2 and APP-3 on 2026-12-25 (#166) among them;
 the receipt before it (run 44190913019) covered 134, and run 43498592499
 covered 82 theorems, before the seven of APP-1's middle clause. The kernel
@@ -320,7 +328,7 @@ file.
 |`PROVEN`, route `re-proved`. `verification/proofs/lean4/Cohort.lean`,
 Lean 4.29.0, core only. The gate's audit finds no axiom in any of the 137
 theorems or in the 135 definitions with a source range, and the file
-declares no axiom of its own. The current receipt (run 52402561779) covers all of
+declares no axiom of its own. The latest recorded receipt (run 52402561779, `stale` since D13 M1b) covers all of
 them; the receipt before it (run 44190913019) covered 102 theorems and 128
 definitions, before #166, and run 43498592499 covered 95 theorems. No `simp`, `omega` or `ac_rfl`: each brings `propext` in.
 
@@ -348,13 +356,15 @@ is `cash_identity`, and so on). The differences are encoding only:
 Residual assumptions: none in any leg.
 
 |Machine receipt (§8.5.1)
-|`verification/receipts/theory_praxis.deed`, with THY-1. The current receipts
+|`verification/receipts/theory_praxis.deed`, with THY-1. The latest recorded receipts
 come from CI run 52402561779 on main `4c3076c` (Agda 2.7.0.1, Rocq 8.18.0,
 Lean 4.29.0, pinned Guix `8edb9da`); the receipts of runs 43498592499 on
-main `034f215` and 44190913019 on main `8c55804` are superseded. Each records the inputs manifest of its
-prover and no axiom. The canon reader at standards `b8b20d6` derives `PWG-2i`
-for each of APP-1 to APP-4: the Rocq receipt is `stale` since `CodecSpine.v`
-joined the Rocq inputs (D13); until then it derived `PWG-2ii`. `just receipt-check`
+main `034f215` and 44190913019 on main `8c55804` are superseded. Of run 52402561779, the Agda receipt is current and the Rocq and Lean receipts are `stale`. Each records the inputs manifest of its
+prover and no axiom. The canon reader at standards `b8b20d6` derives `PWG-3`
+for each of APP-1 to APP-4: the Rocq receipt is `stale` since D13 M1
+(`CodecSpine.v`), and the Lean receipt since D13 M1b (`CodecCanon.lean`). It
+derived `PWG-2i` from M1 to M1b, and `PWG-2ii` from 2026-12-28 to M1 (THY-1
+gives the earlier history). `just receipt-check`
 (the shared generator: the receipt regenerated from the run ledger, the git
 checks of §8.5.3, the reader with a negative control) passes. The Rocq and Lean legs are `RECONCILED` by the comparison above, done
 by reading. The trusted base gains `Char` and `String`, the postulates that
@@ -386,6 +396,19 @@ just receipt-record ROWS
 [cols="1,3",options="header"]
 |===
 |Date |Change
+
+|2026-12-31
+|D13 M1b: two more proof files moved unchanged from `metadatastician/kyq`: the
+Lean leg `CodecCanon.lean` (THY-2 to THY-7, 20 of 20 names) and the Rocq leg
+`CodecSpineOwed.v` (the 9 names that `CodecSpine.v` leaves owed, THY-4 and
+THY-7). They are new inputs of the Lean and Rocq lanes. The Rocq receipt of
+run 52402561779 was already `stale` since M1; now its Lean receipt is too, so
+the reader derives `PWG-3` for THY-1 and APP-1 to APP-4 from the receipt at
+this tree (`PWG-2i` from M1 to here).
+The Agda receipt is current. No proof of theirs changed. A recorded green run
+of the new inputs makes both receipts current. The registry reads the receipt
+at its claim pin, so it still shows `PWG-2ii`. The moved theorems are not
+claims of this receipt, and no grade is asserted for them.
 
 |2026-12-30
 |D13: the canonical-form spine moved here from `metadatastician/kyq`. Its Rocq

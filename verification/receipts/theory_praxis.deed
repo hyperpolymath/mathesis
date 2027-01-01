@@ -29,7 +29,7 @@
     (primitive :prover agda :module "Agda.Primitive" :name "_⊔_" :binding "BUILTIN LEVELMAX")
     (primitive :prover agda :module "Agda.Builtin.Char" :name "Char" :binding "BUILTIN CHAR")
     (primitive :prover agda :module "Agda.Builtin.String" :name "String" :binding "BUILTIN STRING"))
-  (claim :id "THY-1" :pwg PWG-2i :foundation-diverse #f
+  (claim :id "THY-1" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -146,26 +146,6 @@
                :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "002ea2006f75511ada046ce523b4d4a0ab8655096883709accfaf761e38bc9a9")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/TokenAlgebra.lean" :sha256 "1cd038e4f732ac9c2ac72bdf16212c0b25016581760487f7ee01c7874323a6ad")
-                 (file :path "verification/proofs/lean4/TokenDioid.lean" :sha256 "56e0722f2b5037deec196d23c37ba9d5ac79170002524d2651f7c23e856cdce6")
-                 (file :path "verification/proofs/lean4/TokenFree.lean" :sha256 "e8fedd8a7efdd512849154b1cb3ab6fb398199725bd6e022f58bcdc447278450")
-                 (file :path "verification/proofs/lean4/TokenLattice.lean" :sha256 "9fb3b3b3881106619f9bd4f8d1e154cfeb3f8dbdc9f8e24693f71e3fe048fdb8")
-                 (file :path "verification/proofs/lean4/TokenMonotone.lean" :sha256 "fee63e21a73909655a4113c83cd4946300b07fb1dffbd89e156f299fc9bd044a")
-                 (file :path "verification/proofs/lean4/TokenSeven.lean" :sha256 "1b6802d65490eff5602dfce498496472e8f8fbaec3c8c58ce9b4178eee4f6251")
-                 (file :path "verification/proofs/lean4/TrustExpression.lean" :sha256 "14350bb5046276ca3bcb44142fe79a53215e078c454d404cc84526d030f68133")
-                 (file :path "verification/proofs/lean4/TrustGate.lean" :sha256 "8232142e449a86b06f878ae878b508f1ef54f8d50cca69a378acb4fb6a1da4a1")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
       ; the run reported: local run: compiles; #print axioms: none for absentUnderAllFeatures, reachMono and onMono
       (receipt :run "local run, 2026-11-09"
                :commit "f1be654e69b23873ea40651cb40e0e095ac53680"
@@ -201,8 +181,17 @@
                :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-1" :pwg PWG-2i :foundation-diverse #f
+  (claim :id "APP-1" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -283,26 +272,6 @@
                :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "002ea2006f75511ada046ce523b4d4a0ab8655096883709accfaf761e38bc9a9")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/TokenAlgebra.lean" :sha256 "1cd038e4f732ac9c2ac72bdf16212c0b25016581760487f7ee01c7874323a6ad")
-                 (file :path "verification/proofs/lean4/TokenDioid.lean" :sha256 "56e0722f2b5037deec196d23c37ba9d5ac79170002524d2651f7c23e856cdce6")
-                 (file :path "verification/proofs/lean4/TokenFree.lean" :sha256 "e8fedd8a7efdd512849154b1cb3ab6fb398199725bd6e022f58bcdc447278450")
-                 (file :path "verification/proofs/lean4/TokenLattice.lean" :sha256 "9fb3b3b3881106619f9bd4f8d1e154cfeb3f8dbdc9f8e24693f71e3fe048fdb8")
-                 (file :path "verification/proofs/lean4/TokenMonotone.lean" :sha256 "fee63e21a73909655a4113c83cd4946300b07fb1dffbd89e156f299fc9bd044a")
-                 (file :path "verification/proofs/lean4/TokenSeven.lean" :sha256 "1b6802d65490eff5602dfce498496472e8f8fbaec3c8c58ce9b4178eee4f6251")
-                 (file :path "verification/proofs/lean4/TrustExpression.lean" :sha256 "14350bb5046276ca3bcb44142fe79a53215e078c454d404cc84526d030f68133")
-                 (file :path "verification/proofs/lean4/TrustGate.lean" :sha256 "8232142e449a86b06f878ae878b508f1ef54f8d50cca69a378acb4fb6a1da4a1")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -320,8 +289,17 @@
                :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-2" :pwg PWG-2i :foundation-diverse #f
+  (claim :id "APP-2" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -402,26 +380,6 @@
                :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "002ea2006f75511ada046ce523b4d4a0ab8655096883709accfaf761e38bc9a9")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/TokenAlgebra.lean" :sha256 "1cd038e4f732ac9c2ac72bdf16212c0b25016581760487f7ee01c7874323a6ad")
-                 (file :path "verification/proofs/lean4/TokenDioid.lean" :sha256 "56e0722f2b5037deec196d23c37ba9d5ac79170002524d2651f7c23e856cdce6")
-                 (file :path "verification/proofs/lean4/TokenFree.lean" :sha256 "e8fedd8a7efdd512849154b1cb3ab6fb398199725bd6e022f58bcdc447278450")
-                 (file :path "verification/proofs/lean4/TokenLattice.lean" :sha256 "9fb3b3b3881106619f9bd4f8d1e154cfeb3f8dbdc9f8e24693f71e3fe048fdb8")
-                 (file :path "verification/proofs/lean4/TokenMonotone.lean" :sha256 "fee63e21a73909655a4113c83cd4946300b07fb1dffbd89e156f299fc9bd044a")
-                 (file :path "verification/proofs/lean4/TokenSeven.lean" :sha256 "1b6802d65490eff5602dfce498496472e8f8fbaec3c8c58ce9b4178eee4f6251")
-                 (file :path "verification/proofs/lean4/TrustExpression.lean" :sha256 "14350bb5046276ca3bcb44142fe79a53215e078c454d404cc84526d030f68133")
-                 (file :path "verification/proofs/lean4/TrustGate.lean" :sha256 "8232142e449a86b06f878ae878b508f1ef54f8d50cca69a378acb4fb6a1da4a1")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -439,8 +397,17 @@
                :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-3" :pwg PWG-2i :foundation-diverse #f
+  (claim :id "APP-3" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -521,26 +488,6 @@
                :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "002ea2006f75511ada046ce523b4d4a0ab8655096883709accfaf761e38bc9a9")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/TokenAlgebra.lean" :sha256 "1cd038e4f732ac9c2ac72bdf16212c0b25016581760487f7ee01c7874323a6ad")
-                 (file :path "verification/proofs/lean4/TokenDioid.lean" :sha256 "56e0722f2b5037deec196d23c37ba9d5ac79170002524d2651f7c23e856cdce6")
-                 (file :path "verification/proofs/lean4/TokenFree.lean" :sha256 "e8fedd8a7efdd512849154b1cb3ab6fb398199725bd6e022f58bcdc447278450")
-                 (file :path "verification/proofs/lean4/TokenLattice.lean" :sha256 "9fb3b3b3881106619f9bd4f8d1e154cfeb3f8dbdc9f8e24693f71e3fe048fdb8")
-                 (file :path "verification/proofs/lean4/TokenMonotone.lean" :sha256 "fee63e21a73909655a4113c83cd4946300b07fb1dffbd89e156f299fc9bd044a")
-                 (file :path "verification/proofs/lean4/TokenSeven.lean" :sha256 "1b6802d65490eff5602dfce498496472e8f8fbaec3c8c58ce9b4178eee4f6251")
-                 (file :path "verification/proofs/lean4/TrustExpression.lean" :sha256 "14350bb5046276ca3bcb44142fe79a53215e078c454d404cc84526d030f68133")
-                 (file :path "verification/proofs/lean4/TrustGate.lean" :sha256 "8232142e449a86b06f878ae878b508f1ef54f8d50cca69a378acb4fb6a1da4a1")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -558,8 +505,17 @@
                :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
-  (claim :id "APP-4" :pwg PWG-2i :foundation-diverse #f
+  (claim :id "APP-4" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
       ; the run reported: check-proofs.sh agda: RESULT: PASS; postulates: none in the first-party import cone of any of the 25 gated module(s)
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
@@ -640,26 +596,6 @@
                :reason "the rocq leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms)))
     (leg :prover lean :route re-proved :token proven :state RECONCILED
-      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
-      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
-               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
-               :checker "lean 4.29.0 (Guix 8edb9da)"
-               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
-               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
-               :state current
-               (inputs-manifest
-                 (file :path "verification/proofs/lean4/Cohort.lean" :sha256 "002ea2006f75511ada046ce523b4d4a0ab8655096883709accfaf761e38bc9a9")
-                 (file :path "verification/proofs/lean4/FeatureReachability.lean" :sha256 "55a4116e84cb8d6a230bcc3d85fa9cef1e74fe1520b652830f6e2cb1ce26e39b")
-                 (file :path "verification/proofs/lean4/TokenAlgebra.lean" :sha256 "1cd038e4f732ac9c2ac72bdf16212c0b25016581760487f7ee01c7874323a6ad")
-                 (file :path "verification/proofs/lean4/TokenDioid.lean" :sha256 "56e0722f2b5037deec196d23c37ba9d5ac79170002524d2651f7c23e856cdce6")
-                 (file :path "verification/proofs/lean4/TokenFree.lean" :sha256 "e8fedd8a7efdd512849154b1cb3ab6fb398199725bd6e022f58bcdc447278450")
-                 (file :path "verification/proofs/lean4/TokenLattice.lean" :sha256 "9fb3b3b3881106619f9bd4f8d1e154cfeb3f8dbdc9f8e24693f71e3fe048fdb8")
-                 (file :path "verification/proofs/lean4/TokenMonotone.lean" :sha256 "fee63e21a73909655a4113c83cd4946300b07fb1dffbd89e156f299fc9bd044a")
-                 (file :path "verification/proofs/lean4/TokenSeven.lean" :sha256 "1b6802d65490eff5602dfce498496472e8f8fbaec3c8c58ce9b4178eee4f6251")
-                 (file :path "verification/proofs/lean4/TrustExpression.lean" :sha256 "14350bb5046276ca3bcb44142fe79a53215e078c454d404cc84526d030f68133")
-                 (file :path "verification/proofs/lean4/TrustGate.lean" :sha256 "8232142e449a86b06f878ae878b508f1ef54f8d50cca69a378acb4fb6a1da4a1")
-                 (file :path "verification/proofs/lean4/lean-toolchain" :sha256 "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"))
-               (axioms))
       ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 2 declared theorem(s) of FeatureReachability.lean and 95 of Cohort.lean
       (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/43498592499/job/132138258520"
                :commit "034f215b3b601aa6bdde7471bdc650bc62c0f56c"
@@ -677,5 +613,14 @@
                :inputs-sha256 "24d292acc71fd0f7ece8dd21a0f355f101b63513a66f41b0ba4a9364ac64aa0b"
                :state superseded
                :reason "replaced by the later run https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               (axioms))
+      ; the run reported: check-proofs.sh lean4: RESULT: PASS; axioms: none for 565 theorem(s) and 688 definition(s) with a source range in 10 gated module(s)
+      (receipt :run "https://github.com/hyperpolymath/mathesis/actions/runs/52402561779/attempts/1"
+               :commit "4c3076cf97cb015d45cecf36e04bd73d615f8d9b"
+               :checker "lean 4.29.0 (Guix 8edb9da)"
+               :invocation "bash scripts/check-proofs.sh lean4: lean and the axiom audit on each gated module of verification/proofs/lean4"
+               :inputs-sha256 "55a61e85fdd1bcaad9bdb0630c8b91cca807bb2fd8ca3d77ba06839c912f4052"
+               :state stale
+               :reason "the lean leg's inputs changed after commit 4c3076cf97cb, so this run no longer describes the tree; no run of the new inputs is recorded yet"
                (axioms))))
 )

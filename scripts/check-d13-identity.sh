@@ -8,8 +8,9 @@
 # of `just check`: a later cleanup of these files will diverge on purpose.
 # The table and the sed programs are pinned below by SHA-256: without that, an
 # edit to a moved file would pass when the same edit is added to its program,
-# and a row could name another revision. A change to one of the four is a
-# change to the witness, and is made here.
+# and a row could name another revision. A change to one of the five is a
+# change to the witness, and is made here. d13-identity.sed changes nothing: it
+# is the program of a file that moved unchanged.
 # Usage: bash scripts/check-d13-identity.sh [KYQ_CLONE]
 # KYQ_CLONE (or the KYQ_CLONE variable) is a clone of kyq holding the listed
 # revisions; with neither, one is cloned into a temporary directory.
@@ -23,7 +24,8 @@ provenance=verification/proofs/provenance
 table=$provenance/d13-identity.tsv
 [[ -f "$table" ]] || { echo "ERROR: no $table" >&2; exit 2; }
 # file under $provenance <space> its SHA-256
-pins='d13-identity.tsv 8865ebb00fca2ce4546a565fe0ce444e09ee2ec313af25f463787fe3bb6610fa
+pins='d13-identity.sed f63086c07c5e535b9a8e86b8fb48c4ee38983e72ce827f078ee372f42cc63b4d
+d13-identity.tsv 0181e710cbedfba3e314604b2d1a59a2009fdc19db1373388197b352f4894308
 d13-rename.sed e1e4218e278a3614f845109ea4b0252684859a3455999e5053b2321bb23c51bb
 d13-rocq-control.sed 39a04a258a7a89ab1b036c349523c5b3a1cd5f0627f72a56e3925051ff2c40b9
 d13-spine.sed 1f08a96be8aab5ae029b24a9043734ae4191b24103d4de325a10312a4e8742ce'
@@ -61,7 +63,7 @@ while IFS=$'\t' read -r old rev new transform extra; do
 done <"$table"
 
 shopt -s nullglob
-on_disk=(verification/proofs/agda/Codec*.agda verification/proofs/coq/Codec*.v \
+on_disk=(verification/proofs/agda/Codec*.agda verification/proofs/coq/Codec*.v verification/proofs/lean4/Codec*.lean \
   tests/proofs/controls/agda/*.agda tests/proofs/controls/coq/*.v)
 if ! diff <(sort "$t/listed") <(printf '%s\n' "${on_disk[@]}" | sort) >"$t/diff"; then
   echo "DIFFER: the moved files on disk are not the new paths of $table (< listed only, > on disk only):"

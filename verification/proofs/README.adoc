@@ -36,6 +36,11 @@ by hand and is not part of `just check`. Their negative controls are in
 requires each to be refused with its own message, and
 `tests/proofs/gate_controls_test.sh` runs it in the Agda and Rocq lanes.
 
+Two of the `Codec*` files, `coq/CodecSpineOwed.v` and `lean4/CodecCanon.lean`
+(D13 M1b), moved unchanged from kyq `c3522c9` (`session/d13-mapping/owed-legs`,
+kyq #76) under `d13-identity.sed`, which changes nothing. The witness now
+checks 12 files.
+
 == Checking
 
 `scripts/check-proofs.sh <prover>` compiles each gated module and then audits
